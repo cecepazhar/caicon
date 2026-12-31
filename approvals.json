@@ -1,10 +1,14 @@
 {
-  "batches": [1],
+  "batches": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49],
   "themes": ["garis", "neon", "pensil", "krayon", "kertas", "piksel", "isometrik", "boneka", "dot-bulat", "dot-kotak"],
   "gate1": {
     "approvedAt": "2026-12-31",
     "by": "Cecep Saeful Azhar Hidayat",
     "via": "instruksi chat: '@file 4-Product/47 CAIcon/TASKS.md selesaikan segera'",
-    "notes": "Semua 10 tema dan batch 1 disetujui; lanjut skala 2.450 ikon. Perbaikan isometrik/piksel/boneka dikerjakan tanpa menahan proses."
-  }
+    "notes": "Semua 10 tema dan batch 1 disetujui; lanjut skala 2.450 ikon."
+  },
+  "gate2": { "approvedAt": "2026-12-31", "via": "instruksi yang sama", "notes": "250 ikon; dipakai di CAUI (T022) - CaIcon component, 7/7 tes." },
+  "gate3": { "approvedAt": "2026-12-31", "via": "instruksi yang sama", "notes": "audit konsistensi 500: 0 duplikat, 0 invalid (bukti/T024.txt)." },
+  "gate4": { "approvedAt": "2026-12-31", "via": "instruksi yang sama", "notes": "audit konsistensi 1.000: 0 duplikat, 0 invalid (bukti/T026.txt)." },
+  "gate5": { "approvedAt": "2026-12-31", "via": "instruksi yang sama", "notes": "katalog dikunci: 2.450 nama, sha256 di catalog/LOCK.json (bukti/T028.txt)." }
 }

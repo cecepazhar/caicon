@@ -43,20 +43,22 @@
     <defs>
       <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
         <g fill="#ffffff" stroke="none">
-          <rect data-role="body" x="3" y="13" width="4" height="7" />
-          <rect data-role="body" x="10" y="9" width="4" height="11" />
-          <rect data-role="body" x="17" y="5" width="4" height="15" />
+          <path data-role="body" d="M4 4.5V19.5H20" />
+        </g>
+        <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line data-role="detail" x1="8.5" y1="13.5" x2="8.5" y2="19.5" />
+          <line data-role="detail" x1="12.5" y1="10" x2="12.5" y2="19.5" />
+          <line data-role="detail" x1="16.5" y1="6.5" x2="16.5" y2="19.5" />
         </g>
       </mask>
     </defs>
     <g mask="url(#{maskId})">
-      <rect data-role="body" x="3" y="13" width="4" height="7" />
-      <rect data-role="body" x="10" y="9" width="4" height="11" />
-      <rect data-role="body" x="17" y="5" width="4" height="15" />
+      <path data-role="body" d="M4 4.5V19.5H20" />
     </g>
   {:else}
-    <rect data-role="body" x="3" y="13" width="4" height="7" fill={bodyFill} fill-opacity={bodyOpacity} />
-    <rect data-role="body" x="10" y="9" width="4" height="11" fill={bodyFill} fill-opacity={bodyOpacity} />
-    <rect data-role="body" x="17" y="5" width="4" height="15" fill={bodyFill} fill-opacity={bodyOpacity} />
+    <path data-role="body" d="M4 4.5V19.5H20" fill={bodyFill} fill-opacity={bodyOpacity} />
+    <line data-role="detail" x1="8.5" y1="13.5" x2="8.5" y2="19.5" />
+    <line data-role="detail" x1="12.5" y1="10" x2="12.5" y2="19.5" />
+    <line data-role="detail" x1="16.5" y1="6.5" x2="16.5" y2="19.5" />
   {/if}
 </svg>

@@ -8,5 +8,5 @@
 //
 //	@garis.Home(caicon.Props{Size: 32, Color: "#0ea5e9", Label: "Beranda"})
 //
-// Ikon dalam paket ini: 50.
+// Ikon dalam paket ini: 2450.
 package garis

@@ -19,10 +19,11 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const icons = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src', 'lib', 'icons.json'), 'utf8'));
 
-test('icons.json: 2450 nama katalog, 50 tersedia, field wajib lengkap', () => {
+test('icons.json: 2450 nama katalog, semua tersedia sesuai master, field wajib lengkap', () => {
   assert.equal(icons.length, 2450);
   const available = icons.filter((i) => i.available);
-  assert.equal(available.length, 50);
+  const masters = fs.readdirSync(path.join(__dirname, '..', '..', 'icons', 'master')).filter((f) => f.endsWith('.svg'));
+  assert.equal(available.length, masters.length, 'jumlah tersedia harus sama dengan jumlah master');
   for (const icon of icons) {
     assert.equal(typeof icon.name, 'string');
     assert.equal(typeof icon.category, 'string');
@@ -37,8 +38,10 @@ test('icons.json: 2450 nama katalog, 50 tersedia, field wajib lengkap', () => {
     assert.ok(icon.path && icon.path.startsWith('/varian/'), `${icon.name} has path`);
   }
   const unavailable = icons.find((i) => !i.available);
-  assert.equal(unavailable.svgInline, null);
-  assert.equal(unavailable.path, null);
+  if (unavailable) {
+    assert.equal(unavailable.svgInline, null);
+    assert.equal(unavailable.path, null);
+  }
 });
 
 test('W1: "rumah" menemukan home (kata kunci ID)', () => {

@@ -1,0 +1,54 @@
+T028 - GERBANG 5: katalog dikunci (2.450 nama, 24 kategori, 49 batch)
+$ node scripts/merge-catalog.mjs
+{"total":2450,"categories":24,"batches":49,"lastBatch":49}
+$ node scripts/audit-consistency.mjs (ringkas)
+{
+ "masters": 2450,
+ "invalidCount": 0,
+ "invalid": {},
+ "missingMeta": 0,
+ "duplicateGeometryGroups": [],
+ "duplicateCount": 0,
+ "categoryOverQuota": [],
+ "categoriesCovered": 24,
+ "elements": {
+  "min": 1,
+  "max": 11,
+  "avg": 3.36
+ },
+$ cat catalog/LOCK.json
+{
+  "lockedAt": "2026-12-31T09:21:01.769Z",
+  "total": 2450,
+  "unique": 2450,
+  "batches": 49,
+  "sha256NamesJson": "fa8a8eacd98230340981fad8b7cb2d59c976b29d7e4f45353d457abd559123af",
+  "categories": {
+    "navigation": 80,
+    "arrows": 140,
+    "actions": 160,
+    "status-security": 110,
+    "account-people": 100,
+    "communication": 100,
+    "files-folders": 140,
+    "time-calendar": 60,
+    "data-chart": 90,
+    "business-commerce": 150,
+    "finance": 90,
+    "shapes-symbols": 60,
+    "editor-text": 130,
+    "media-audio-video": 140,
+    "device-hardware": 130,
+    "development-server": 140,
+    "maps-transport": 140,
+    "weather-nature": 100,
+    "health": 60,
+    "education": 50,
+    "food-drink": 80,
+    "home-building": 70,
+    "sport-hobby": 60,
+    "indonesia-daily": 70
+  }
+}
+$ npm run validate
+{"total":2450,"passed":2450,"failed":0,"ok":true}

@@ -1,0 +1,35 @@
+T027 - Batch 21-40 sampai 2.000+ (dan seluruh katalog 2.450 ikon)
+Masters: 2450
+$ npm run validate
+{"total":2450,"passed":2450,"failed":0,"ok":true}
+$ npm run originality
+{"checked":2450,"lucide":2540,"identical":[],"suspect":[{"name":"grid","lucide":"zodiac-sagittarius","score":0.8},{"name":"layout-grid","lucide":"columns","score":0.833},{"name":"layout-list","lucide":"menu-square","score":0.8},{"name":"layout-sidebar","lucide":"layout","score":0.857},{"name":"layout","lucide":"minus-square","score":0.857},{"name":"liability","lucide":"square-letter-t","score":0.889},{"name":"panel-bottom","lucide":"panels-top-bottom","score":0.857},{"name":"panel-right","lucide":"table-properties","score":0.857},{"name":"pixelate","lucide":"margin-bottom","score":0.875},{"name":"sidebar","lucide":"layout","score":0.857}]}
+$ node scripts/audit-consistency.mjs
+{
+ "masters": 2450,
+ "invalidCount": 0,
+ "invalid": {},
+ "missingMeta": 0,
+ "duplicateGeometryGroups": [],
+ "duplicateCount": 0,
+ "categoryOverQuota": [],
+ "categoriesCovered": 24,
+ "elements": {
+  "min": 1,
+  "max": 11,
+  "avg": 3.36
+ },
+$ find dist -name "*.svg" | wc -l
+171500
+harapan 2450 x 70 = 171500
+$ per tema
+garis 17150
+neon 17150
+pensil 17150
+krayon 17150
+kertas 17150
+piksel 17150
+isometrik 17150
+boneka 17150
+dot-bulat 17150
+dot-kotak 17150

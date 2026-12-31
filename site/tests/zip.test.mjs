@@ -69,8 +69,7 @@ test('W7: planZipEntries memilih berkas sesuai ikon terpilih dan tema/gaya', () 
   assert.deepEqual(entries.map((e) => e.icon), [available[0].name, available[1].name]);
 
   const unavailable = icons.find((i) => !i.available);
-  assert.ok(unavailable, 'ada ikon tanpa master');
-  assert.deepEqual(planZipEntries({ icons: [unavailable] }), []);
+  if (unavailable) assert.deepEqual(planZipEntries({ icons: [unavailable] }), []);
   assert.deepEqual(planZipEntries({ icons: [available[0]], theme: 'garis', style: 'bukan-gaya' }), []);
 });
 

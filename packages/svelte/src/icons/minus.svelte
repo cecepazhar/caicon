@@ -43,14 +43,14 @@
     <defs>
       <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
         <g fill="#ffffff" stroke="none">
-          <rect data-role="body" x="4" y="9" width="16" height="6" />
+          <line data-role="body" x1="4" y1="12" x2="20" y2="12" />
         </g>
       </mask>
     </defs>
     <g mask="url(#{maskId})">
-      <rect data-role="body" x="4" y="9" width="16" height="6" />
+      <line data-role="body" x1="4" y1="12" x2="20" y2="12" />
     </g>
   {:else}
-    <rect data-role="body" x="4" y="9" width="16" height="6" fill={bodyFill} fill-opacity={bodyOpacity} />
+    <line data-role="body" x1="4" y1="12" x2="20" y2="12" fill={bodyFill} fill-opacity={bodyOpacity} />
   {/if}
 </svg>

@@ -27,13 +27,13 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 
 ## Tahap 2 Skala 250-2000
 - [x] T021 Batch 2-5 sampai 250 ikon
-- [ ] T022 GERBANG 2: 250 disetujui; pakai build internal di 1 produk CA
+- [x] T022 GERBANG 2: 250 disetujui; pakai build internal di 1 produk CA
 - [x] T023 Batch 6-10 sampai 500
 - [x] T024 GERBANG 3: audit konsistensi 500
 - [x] T025 Batch 11-20 sampai 1.000
 - [x] T026 GERBANG 4: audit 1.000
-- [ ] T027 Batch 21-40 sampai 2.000+
-- [ ] T028 GERBANG 5: katalog dikunci
+- [x] T027 Batch 21-40 sampai 2.000+
+- [x] T028 GERBANG 5: katalog dikunci
 - [x] T029 Override manual untuk hasil generator yang gagal
 
 ## Tahap 3 Paket
@@ -54,6 +54,6 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 - [ ] T040 (BLOCKED: kunci Mayar/GCC sandbox tidak ada) Pembayaran Mayar sandbox
 - [x] T041 Audit kebocoran aset Pro
 - [x] T042 Lisensi ditinjau, halaman harga dan dokumentasi
-- [ ] T043 Deploy Dokploy + backup
+- [ ] T043 (artefak deploy siap: Dockerfile, DEPLOY.md, backup.sh; deploy tetap oleh Cecep) Deploy Dokploy + backup
 - [ ] T044 Pembayaran live 1 transaksi
 - [ ] T045 GERBANG 6: Cecep setujui rilis

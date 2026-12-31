@@ -77,8 +77,19 @@ function renderShape(shape, extraAttrs = []) {
 
 function renderShapeDynamicBody(shape, { bodyFill, bodyOpacity }) {
   // Bentuk body mendapat fill dinamis (duotone); detail tidak.
-  const attrs = shape.attrs.map(([k, v]) => `${k}="${v}"`).join(' ');
-  return `<${shape.tag} ${attrs} fill={bodyFill} fill-opacity={bodyOpacity} />`;
+  // Bila master sudah punya fill/fill-opacity sendiri, jangan duplikasi atribut
+  // (Svelte menolak atribut ganda) — pakai nilai master sebagai fallback saat bukan duotone.
+  const ownFill = shape.attrs.find(([k]) => k === 'fill');
+  const ownOpacity = shape.attrs.find(([k]) => k === 'fill-opacity');
+  const attrs = shape.attrs
+    .filter(([k]) => k !== 'fill' && k !== 'fill-opacity')
+    .map(([k, v]) => `${k}="${v}"`)
+    .join(' ');
+  const fillVar = bodyFill.replace(/[{}]/g, '');
+  const opacityVar = bodyOpacity.replace(/[{}]/g, '');
+  const fillExpr = ownFill ? `${fillVar} ?? '${ownFill[1]}'` : fillVar;
+  const opacityExpr = ownOpacity ? `${opacityVar} ?? '${ownOpacity[1]}'` : opacityVar;
+  return `<${shape.tag} ${attrs} fill={${fillExpr}} fill-opacity={${opacityExpr}} />`;
 }
 
 function buildComponent(name, category, shapes) {

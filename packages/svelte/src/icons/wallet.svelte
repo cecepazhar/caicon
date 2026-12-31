@@ -43,20 +43,22 @@
     <defs>
       <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
         <g fill="#ffffff" stroke="none">
-          <rect data-role="body" x="3" y="7" width="18" height="12.5" />
+          <rect data-role="body" x="3" y="7" width="18" height="13" />
         </g>
         <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path data-role="detail" d="M5 7V4.5h9V7" />
-          <path data-role="detail" d="M21 11.5h-4.5v4H21" />
+          <path data-role="detail" d="M5.5 7L8 3.5H15.5L13 7" />
+          <path data-role="detail" d="M21 10H14.5V16H21" />
+          <circle data-role="detail" cx="17.5" cy="13" r="0.5" />
         </g>
       </mask>
     </defs>
     <g mask="url(#{maskId})">
-      <rect data-role="body" x="3" y="7" width="18" height="12.5" />
+      <rect data-role="body" x="3" y="7" width="18" height="13" />
     </g>
   {:else}
-    <rect data-role="body" x="3" y="7" width="18" height="12.5" fill={bodyFill} fill-opacity={bodyOpacity} />
-    <path data-role="detail" d="M5 7V4.5h9V7" />
-    <path data-role="detail" d="M21 11.5h-4.5v4H21" />
+    <rect data-role="body" x="3" y="7" width="18" height="13" fill={bodyFill} fill-opacity={bodyOpacity} />
+    <path data-role="detail" d="M5.5 7L8 3.5H15.5L13 7" />
+    <path data-role="detail" d="M21 10H14.5V16H21" />
+    <circle data-role="detail" cx="17.5" cy="13" r="0.5" />
   {/if}
 </svg>

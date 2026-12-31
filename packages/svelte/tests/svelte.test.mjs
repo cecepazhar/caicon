@@ -50,14 +50,14 @@ function attrs(html) {
   return map;
 }
 
-test('T030: generator menghasilkan 50 komponen + indeks ekspor per ikon', () => {
+test('T030: generator menghasilkan satu komponen + ekspor per master', () => {
   const names = iconNames();
   const masters = fs
     .readdirSync(path.resolve(PKG, '..', '..', 'icons', 'master'))
     .filter((f) => f.endsWith('.svg'))
     .map((f) => f.slice(0, -'.svg'.length))
     .sort();
-  assert.equal(names.length, 50);
+  assert.ok(names.length > 0, 'tidak ada komponen');
   assert.deepEqual(names, masters);
 
   const index = fs.readFileSync(path.join(SRC, 'index.js'), 'utf8');
@@ -70,8 +70,8 @@ test('T030: generator menghasilkan 50 komponen + indeks ekspor per ikon', () => 
     assert.match(index, new RegExp(`export \\{ default as ${component} \\} from '\\./icons/${name}\\.svelte';`));
     assert.match(garis, new RegExp(`export \\{ default as ${component} \\} from '\\.\\./icons/${name}\\.svelte';`));
   }
-  assert.equal((index.match(/^export /gm) || []).length, 50);
-  assert.equal((garis.match(/^export /gm) || []).length, 50);
+  assert.equal((index.match(/^export /gm) || []).length, names.length);
+  assert.equal((garis.match(/^export /gm) || []).length, names.length);
 });
 
 test('T030/P3: props size, color, weight, strokeWidth', async () => {

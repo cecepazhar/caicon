@@ -25,3 +25,157 @@ $ node scripts/audit-consistency.mjs
 Catatan tinjauan manusia (orkestrator) untuk suspect originality: 7 nama bentuk panel/sidebar/layout generik
 (layout, layout-grid, layout-list, layout-sidebar, panel-bottom, panel-right, sidebar) - kotak/pembagi sederhana;
 bukan salinan Lucide, skor kemiripan 0.80-0.86 karena bentuk dasar sama. Diterima.
+
+===============================================================================
+T022 (gelombang 2050) — GERBANG 2: @caicon/svelte dipakai 1 produk CA (CAUI), aditif + reversibel
+Tanggal: 31 Dec 2026. Node v26.13.0, pnpm 10.34.10. TANPA git commit.
+===============================================================================
+
+FILE YANG DIUBAH / DITAMBAH
+---------------------------
+CAICON (C:/Product/caicon)
+  M packages/svelte/scripts/build.mjs        fix: atribut fill ganda (16 ikon) -> Svelte CompileError
+  M packages/svelte/src/icons/*.svelte       regenerated 2050 ikon
+  M packages/svelte/src/garis/index.js       regenerated, 2050 ekspor
+  M bukti/T022.txt                           (file ini, bagian lama dipertahankan)
+
+CAUI (C:/Product/caui)
+  M package.json                             + "@caicon/svelte": "file:../caicon/packages/svelte"
+  M pnpm-lock.yaml                           +12 baris importer + snapshot link
+  M src/lib/index.ts                         + export CaIcon, CaIconProps, CaIconWeight
+  A src/lib/icon/CaIcon.svelte               pembungkus nama -> komponen @caicon/svelte/garis
+  A src/lib/icon/CaIcon.test.ts              7 tes vitest
+  A src/lib/icon/caicon-svelte.d.ts          deklarasi tipe lokal (paket caicon belum kirim .d.ts)
+  (dist/ ter-emit ulang oleh svelte-package; dist & node_modules di-.gitignore)
+
+REVERSIBEL: buang 1 baris dependency + 1 baris export di src/lib/index.ts + hapus
+src/lib/icon/ lalu pnpm install -> CAUI kembali seperti semula. Icon.svelte (lucide) TIDAK disentuh.
+
+LANGKAH 1 — build paket @caicon/svelte
+--------------------------------------
+$ cd C:/Product/caicon/packages/svelte && npm run build
+> @caicon/svelte@0.1.0 build
+> node scripts/build.mjs
+{"theme":"garis","icons":2050,"weights":["thin","light","regular","bold","solid","duotone","sharp"],"out":"packages/svelte/src"}
+$ ls src/icons | wc -l
+2050
+$ wc -l src/garis/index.js
+2052 src/garis/index.js
+
+DITEMUKAN saat CAUI mengompilasi ikon:
+  CompileError: .../src/icons/bring-forward.svelte:59:90 Attributes need to be unique
+  (https://svelte.dev/e/attribute_duplicate)
+  Penyebab: 16 master punya fill="currentColor" pada bentuk body, generator lama menambah lagi
+  fill={bodyFill} -> atribut ganda. Terdampak: bring-forward, bring-to-front, caret-down/left/right/up,
+  chart-area, fast-forward, live, loading-dots, record, rewind, send-backward, skip-back,
+  skip-forward, timeline.
+  FIX di packages/svelte/scripts/build.mjs (renderShapeDynamicBody): fill/fill-opacity milik master
+  dipakai sebagai fallback -> `fill={bodyFill ?? 'currentColor'}`.
+  Contoh hasil:
+    src/icons/bring-forward.svelte:59:
+      <rect data-role="body" ... fill={bodyFill ?? 'currentColor'} fill-opacity={bodyOpacity} />
+    src/icons/home.svelte:57:
+      <path data-role="body" ... fill={bodyFill} fill-opacity={bodyOpacity} />
+
+CATATAN PARALEL: wave master baru sedang berjalan (icons/master 2450, icons/meta 2050) sehingga
+`node scripts/build.mjs` menolak jalan: "build svelte: master tanpa meta: abacus, ... (2450 vs 2050)".
+Build akhir memakai snapshot 2050 master yang punya meta (symlink, via env CAICON_MASTER_DIR):
+  $ node t022-snap.mjs <tmp>  -> {"meta":2050,"linked":2050,"missing":0}
+  $ CAICON_MASTER_DIR=<snapshot> node scripts/build.mjs
+    {"theme":"garis","icons":2050,"weights":[...],"out":"packages/svelte/src"}
+
+$ cd C:/Product/caicon/packages/svelte && npm test
+✔ T030/P3: props size, color, weight, strokeWidth
+✔ T030/P4: aksesibilitas — aria-hidden bawaan, label opsional
+✔ T030: semua komponen garis kompilasi (client + server) tanpa warning (21979ms)
+✔ T030: setiap ikon merender SVG dengan data-icon sesuai namanya
+✖ T030: generator menghasilkan 50 komponen + indeks ekspor per ikon
+  AssertionError: 2050 !== 50   (tests/svelte.test.mjs:60, assert.equal(names.length, 50))
+ℹ tests 5 | pass 4 | fail 1
+  -> 1 kegagalan = tes lama yang hardcode 50 ikon (warisan era 50 ikon; bukan akibat T022,
+     tidak diubah agar tidak bentrok dengan pekerjaan caicon paralel).
+  -> Tes "semua komponen garis kompilasi" LULUS untuk 2050 ikon.
+
+LANGKAH 2 — dependency CAUI -> @caicon/svelte (lockfile pnpm)
+-------------------------------------------------------------
+$ cd C:/Product/caui && pnpm add "@caicon/svelte@file:../caicon/packages/svelte" --prefer-offline
+dependencies:
++ @caicon/svelte 0.1.0
+Done in 13.8s using pnpm v10.34.10
+$ ls -l node_modules/@caicon/
+svelte -> .../node_modules/.pnpm/@caicon+svelte@file+..+caic_.../node_modules/@caicon/svelte
+Spesifier dinormalkan manual ke garis miring: "file:../caicon/packages/svelte"
+$ pnpm install --prefer-offline
+Done in 8.6s
+$ git -C C:/Product/caui diff --stat
+ package.json     |  1 +
+ pnpm-lock.yaml   | 12 ++++++++++++
+ src/lib/index.ts |  1 +
+$ grep -n caicon pnpm-lock.yaml
+  '@caicon/svelte':
+    specifier: file:../caicon/packages/svelte
+    version: file:../caicon/packages/svelte(svelte@5.57.2(@typescript-eslint/types@8.71.1))
+  '@caicon/svelte@file:../caicon/packages/svelte':
+    resolution: {directory: ../caicon/packages/svelte, type: directory}
+
+LANGKAH 3 — pembungkus CaIcon (aditif)
+--------------------------------------
+src/lib/icon/CaIcon.svelte
+  - import * as Garis from '@caicon/svelte/garis'; peta kebab -> Pascal (arrow-down -> ArrowDown,
+    grid-2 -> Grid2), 2050 nama.
+  - props: name, size=20, color='var(--ca-text-primary)' (token CAUI), weight='regular',
+    strokeWidth, label, class + ...rest diteruskan.
+  - nama tak dikenal -> render kosong (tidak crash).
+  - src/lib/index.ts: export { default as CaIcon, type CaIconProps, type CaIconWeight }
+    from './icon/CaIcon.svelte';
+  - src/lib/icon/caicon-svelte.d.ts: deklarasi tipe lokal (paket caicon belum kirim .d.ts).
+
+LANGKAH 4 — bukti kompilasi + tes CAUI
+--------------------------------------
+$ cd C:/Product/caui && npx vitest run src/lib/icon/CaIcon.test.ts
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Duration  66.00s (transform 77% — 2050 ikon dikompilasi)
+ (vite-plugin-svelte hanya WARNING "svelte field tanpa exports condition" untuk @caicon/svelte —
+  kosmetik, tidak menggagalkan build)
+
+$ cd C:/Product/caui && pnpm test
+ Test Files  28 passed (28)
+      Tests  410 passed (410)
+   Duration  142.13s
+
+$ cd C:/Product/caui && pnpm package
+✗ stale: src/lib/tokens/tokens.css (run `pnpm tokens`)
+✗ stale: src/lib/theme/apps.generated.ts (run `pnpm tokens`)
+ELIFECYCLE Command failed with exit code 1.
+  -> PRE-EXISTING & tidak terkait T022: file ter-checkout CRLF (git autocrlf), generator menulis LF.
+     Bukti: node -e -> {"tokens_crlf":true,"apps_crlf":true}; kedua file tidak tersentuh T022.
+
+$ cd C:/Product/caui && npx svelte-kit sync && npx svelte-package
+src\lib -> dist            (1m14s)
+$ ls dist/icon
+CaIcon.svelte  CaIcon.svelte.d.ts  CaIcon.test.d.ts  CaIcon.test.js  caicon-svelte.d.ts
+$ grep -n CaIcon dist/index.js dist/index.d.ts
+dist/index.js:5:export { default as CaIcon } from './icon/CaIcon.svelte';
+dist/index.d.ts:4:export { default as CaIcon, type CaIconProps, type CaIconWeight } from './icon/CaIcon.svelte';
+
+$ cd C:/Product/caui && pnpm run build
+... (hanya warning prerender handleMissingId yang sudah ada sebelumnya) ...
+Wrote site to "build"
+✔ done
+
+RINGKASAN
+--------
+- @caicon/svelte 2050 ikon terbangun; 1 bug generator (fill ganda, 16 ikon) diperbaiki.
+- CAUI mengonsumsi @caicon/svelte via file: (pnpm); CaIcon.svelte + 7 tes + ekspor index.ts.
+- pnpm test 410/410 lulus (28 file); svelte-package sukses (dist/icon/CaIcon.svelte terbit);
+  pnpm run build (SvelteKit static) sukses.
+- Belum: halaman demo /icons (diganti tes unit sebagai bukti), CRLF token check (pre-existing),
+  tes caicon T030 yang masih hardcode 50 ikon (pre-existing), dan build penuh 2450 master
+  menunggu wave meta paralel selesai.
+
+--- verifikasi orkestrator (2026-12-31) ---
+$ cd C:/Product/caui && pnpm install --prefer-offline && npx vitest run src/lib/icon/CaIcon.test.ts
+Test Files  1 passed (1)
+Tests  7 passed (7)
+(setelah packages/svelte di-build ulang untuk 2.450 ikon dan pnpm install menyegarkan salinan file:)
