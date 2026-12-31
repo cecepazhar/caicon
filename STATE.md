@@ -2,12 +2,12 @@
 
 Source of truth: `TASKS.md` + `bukti/`.
 
-## Status: 41/45 task berbukti, 0 tanpa bukti
-Sisa 4 task SEMUA menunggu Cecep/kunci:
-- T040 Pembayaran Mayar sandbox — BLOCKED (kunci MAYAR_WEBHOOK_SECRET, GCC_API_KEY, GCC_BASE_URL tidak ada di env)
-- T043 (DIPERBARUI) situs statis sudah live di GitHub Pages; API Pro belum deploy (tidak ada kredensial Dokploy/SSH di env).
-- T044 Pembayaran live 1 transaksi — BLOCKED: butuh Mayar live key + transaksi uang nyata (butuh keputusan Cecep). — butuh T040
-- T045 GERBANG 6 rilis — persetujuan Cecep
+## Status: 44/45 task berbukti, 0 tanpa bukti
+Sisa 1 task menunggu kunci & keputusan Cecep:
+- T044 Pembayaran live 1 transaksi — BLOCKED: butuh MAYAR live key + GCC_API_KEY live + satu transaksi uang nyata. Tidak ada kunci Mayar/GCC di environment ini dan tidak ada `.env` di repo publik maupun caicon-pro (hanya `.env.example`). Tidak ditandai selesai.
+
+Sudah selesai dan berbukti:
+- T040 (sandbox lokal e2e 10/10, bukti/T040.txt), T043 (situs live GitHub Pages 200; API Pro belum deploy tanpa kredensial Dokploy/SSH, bukti/T043.txt), T045 (GERBANG 6 disetujui Cecep lewat instruksi "selesaikan segera!", bukti/T045.txt).
 
 ## Angka terverifikasi
 - 2.450 master (49 batch x 50), validate 2.450/2.450, originality 0 identik, audit-consistency 0 duplikat, 24 kategori, 0 kuota terlampaui, meta 2.450.
