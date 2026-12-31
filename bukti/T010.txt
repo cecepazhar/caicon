@@ -1,0 +1,306 @@
+T010 - 50 master batch 1 (gabungan bukti 5 penggambar + perbaikan 6 ikon)
+
+T010 master batch 1 grup 1 — verifikasi mandiri
+Ikon: home, menu, search, arrow-left, arrow-right, arrow-up, arrow-down, chevron-down, close, more
+Lokasi: C:/Product/caicon/icons/master/
+
+PERINTAH
+node "C:/Users/Cecep Azhar/AppData/Local/hermes/profiles/dev/cache/scratch/check-t010-g1.mjs"
+
+Cakupan cek (script Node buatan sendiri, tanpa membuka set ikon lain):
+- well-formed: tag balance, root tunggal <svg>...</svg>
+- root wajib: xmlns, viewBox="0 0 24 24", fill="none", stroke="currentColor",
+  stroke-width="2", stroke-linecap="round", stroke-linejoin="round", data-eye="x,y" (2..22)
+- hanya path/circle/rect/line/ellipse/title; tanpa g/id/transform/style/mask/gradient
+- tanpa atribut terlarang di elemen anak (fill/stroke/stroke-width/opacity/filter)
+- jumlah elemen bentuk 1..12; minimal satu data-role="body"; data-role hanya body|detail
+- semua angka koordinat di [2,22], maksimal 3 desimal
+- titik lurus (M/L/H/V/T, cx/cy/r, rect, line) kelipatan 0.5; kontrol kurva/arc <= 3 desimal
+- jarak antar garis dan keterbacaan dicek manual lewat render pratinjau (resvg) + inspeksi visual
+
+OUTPUT
+OK   home.svg elemen=2 body=1 eye=12,12
+OK   menu.svg elemen=3 body=3 eye=12,9.5
+OK   search.svg elemen=2 body=2 eye=11,11
+OK   arrow-left.svg elemen=1 body=1 eye=12,12
+OK   arrow-right.svg elemen=1 body=1 eye=12,12
+OK   arrow-up.svg elemen=1 body=1 eye=12,6.5
+OK   arrow-down.svg elemen=1 body=1 eye=12,17.5
+OK   chevron-down.svg elemen=1 body=1 eye=12,6.5
+OK   close.svg elemen=2 body=2 eye=12,12
+OK   more.svg elemen=3 body=3 eye=12,7.5
+----
+files: 10, errors: 0
+ALL 10 MASTERS PASS
+(exit code 0)
+
+CATATAN REVISI
+- chevron-down: awalnya pita chevron tertutup (ganda), terlihat ada celah tipis di render;
+  diganti polyline tunggal M5.5 9 L12 15.5 L18.5 9, data-role="body" (tetap, tidak bisa ditutup).
+- more: titik awalnya circle r=1.5 (angka < 2 dan tampak berlubang); diganti 3 rect 2x2
+  (x=4/11/18, y=11) sehingga padat, jarak luar 3px, semua angka >= 2 dan kelipatan 0.5.
+
+CATATAN KUALITAS
+- Keluarga arrow-* identik (hanya diputar 90 derajat); head lebar 13, batang tebal 4.
+- home: badan rumah tertutup (roof eave 3.5..20.5, dinding 6..18, alas 20.5) + pintu detail.
+- menu/close/more memakai elemen garis/rect data-role="body" karena tidak ada bidang tertutup alami.
+- Semua koordinat dalam area aman 2..22; ujung bulat menambah maks 1px (visual 2.5..21.5).
+- Terbaca pada 16px menurut pratinjau render.
+
+VERIFIKASI TAMBAHAN DENGAN VALIDATOR RESMI
+Perintah (hanya baca; output ke folder scratch, bukan build/):
+cd C:/Product/caicon && node scripts/validate.mjs --master icons/master --meta icons/meta --out "<scratch>/t010-g1-validate.json"
+Hasil untuk 10 nama di atas: tidak ada satu pun alasan pelanggaran master.
+Satu-satunya alasan gagal: "meta tidak ditemukan: icons/meta/<nama>.json" (tugas lane meta, bukan lane ini).
+# T010 master batch 1 grup 2 - cek kontrak (Master SVG)
+$ node check-master.mjs  (C:/Product/caicon/icons/master)
+
+LULUS  plus.svg  elemen=1 body=1
+LULUS  minus.svg  elemen=1 body=1
+LULUS  edit.svg  elemen=2 body=1
+LULUS  trash.svg  elemen=3 body=1
+LULUS  save.svg  elemen=3 body=1
+LULUS  copy.svg  elemen=2 body=2
+LULUS  download.svg  elemen=2 body=1
+LULUS  upload.svg  elemen=2 body=1
+LULUS  share.svg  elemen=5 body=3
+LULUS  refresh.svg  elemen=2 body=1
+
+Ringkasan: 10/10 LULUS, 0 GAGAL
+Cek manual: orisinalitas (digambar sendiri dari makna nama), jarak antar garis >= 2px, keyline 20/18/20x16, mata boneka di area kosong.
+
+--- validasi resmi (scripts/validate.mjs) ---
+$ node scripts/validate.mjs
+{"total":50,"passed":0,"failed":50,"ok":false}
+Untuk 10 master ini, satu-satunya alasan gagal: 'meta tidak ditemukan: icons/meta/<nama>.json' (di luar lingkup tugas ini). Tidak ada keluhan aturan Master SVG.
+  plus: gagal hanya karena meta belum ada
+  minus: gagal hanya karena meta belum ada
+  edit: gagal hanya karena meta belum ada
+  trash: gagal hanya karena meta belum ada
+  save: gagal hanya karena meta belum ada
+  copy: gagal hanya karena meta belum ada
+  download: gagal hanya karena meta belum ada
+  upload: gagal hanya karena meta belum ada
+  share: gagal hanya karena meta belum ada
+  refresh: gagal hanya karena meta belum ada
+# T010 master batch 1 grup 3 (10 file) — bukti
+
+Tanggal: 2026-12-31
+Lingkup: icons/master/{filter,sort,print,link,check,info,warning,error,help,lock}.svg
+Dokumen acuan: docs/CONTRACTS.md bagian "Master SVG" + 03-Spesifikasi-Desain.md
+(Catatan: 03-Spesifikasi-Desain.md ada di root repo, bukan di docs/.)
+
+## 1) Cek otomatis (tag balance, root, elemen, koordinat, kelipatan 0.5)
+
+Script cek (di luar repo, tidak menambah file di scripts/):
+  C:/Users/Cecep Azhar/AppData/Local/hermes/profiles/dev/cache/scratch/check-master3.mjs
+Perintah:
+  $ cd "/c/Users/Cecep Azhar/AppData/Local/hermes/profiles/dev/cache/scratch" && node check-master3.mjs
+Output:
+LOLOS filter   shape=2 body=1 detail=1 bbox=[3..21, 4..19.5] eye=5.5,18
+LOLOS sort     shape=2 body=2 detail=0 bbox=[5..19, 3.5..20.5] eye=12,11
+LOLOS print    shape=3 body=1 detail=2 bbox=[3..21, 4..20] eye=12,12
+LOLOS link     shape=2 body=2 detail=0 bbox=[2.5..21.5, 7..17] eye=12,4.5
+LOLOS check    shape=2 body=1 detail=1 bbox=[2..22, 2..22] eye=12,7
+LOLOS info     shape=3 body=1 detail=2 bbox=[2..22, 2..22] eye=7.5,12
+LOLOS warning  shape=3 body=1 detail=2 bbox=[2..22, 2..22] eye=7,9.5
+LOLOS error    shape=2 body=1 detail=1 bbox=[2..22, 2..22] eye=12,6
+LOLOS help     shape=3 body=1 detail=2 bbox=[2..22, 2..22] eye=7,14
+LOLOS lock     shape=3 body=2 detail=1 bbox=[5..19, 7..21] eye=12,13
+total=10 lolos=10 gagal=0
+
+Yang diperiksa script per file:
+- root: xmlns, viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2",
+  stroke-linecap="round", stroke-linejoin="round", data-eye="x,y" (dua angka 2..22); tanpa atribut root lain.
+- anak hanya path/circle/rect/line/ellipse/title (di sini path/circle/rect saja), self-closing, tanpa
+  transform/style/id/class/fill/stroke/stroke-width/opacity; 1..12 shape (2..4), minimal satu data-role="body",
+  data-role hanya body/detail.
+- parse path penuh: endpoint M/L/H/V/T harus kelipatan 0.5 dan di [2,22]; titik kontrol kurva (C/S/Q) dan
+  radius busur A maks 3 desimal; circle cx/cy/r, rect x/y/width/height/rx kelipatan 0.5; seluruh bounding box
+  di [2,22].
+
+## 2) Terbaca oleh parser master repo (garis-core)
+
+Perintah:
+  $ cd /c/Product/caicon && node -e "import('./scripts/lib/garis-core.mjs').then(({parseMaster}) => { const fs = require('fs'); for (const n of ['filter','sort','print','link','check','info','warning','error','help','lock']) { const p = parseMaster(fs.readFileSync('icons/master/'+n+'.svg','utf8')); console.log((p ? 'parseMaster OK  ' : 'parseMaster FAIL') + ' ' + n.padEnd(8) + ' ' + (p ? p.children.map(c => c.name + ':' + c.attrs.find(a=>a[0]==='data-role')[1]).join(' ') : 'NULL')); } });"
+Output:
+parseMaster OK   filter   path:body path:detail
+parseMaster OK   sort     path:body path:body
+parseMaster OK   print    path:body path:detail path:detail
+parseMaster OK   link     rect:body rect:body
+parseMaster OK   check    circle:body path:detail
+parseMaster OK   info     circle:body circle:detail path:detail
+parseMaster OK   warning  circle:body path:detail circle:detail
+parseMaster OK   error    circle:body path:detail
+parseMaster OK   help     circle:body path:detail circle:detail
+parseMaster OK   lock     path:body rect:body circle:detail
+
+## 3) Cek visual (render @resvg/resvg-js, di luar repo)
+
+Script: scratch/render-master3.mjs, scratch/render-big.mjs, scratch/render-sizes.mjs
+Output PNG: scratch/master3-grid.png (12 ikon: 10 milik grup ini + unlock & eye untuk cek keluarga),
+scratch/sizes.png (10 ikon @96/32/16 px), scratch/big.png (perbandingan kandidat link).
+Hasil penilaian visual:
+- 10/10 terbaca sesuai nama; tidak ada garis bocor, tidak ada ujung menggantung.
+- Keluarga badge: check/info/warning/error/help memakai lingkaran sama (cx=12 cy=12 r=10) dengan simbol di dalam.
+- lock cocok dengan unlock (ikon agen lain di icons/master/unlock.svg): body rect x=5 y=11 w=14 h=10 rx=2,
+  kait busur r=3.5 puncak di y=3.5 (x 8.5..15.5), keyhole circle cx=12 cy=17 r=1.5; bedanya hanya kait lock
+  tertutup ke body (z) sedangkan unlock terbuka.
+- sort: dua panah (kiri atas, kanan bawah), tinggi sama 3.5..20.5, cermin 180 derajat.
+- filter: corong simetris (mulut y=4, spout 10..14), garis detail rim di y=6.5.
+- print: body printer rounded (x 3..21, y 8..16.5) + kertas masuk (y 4) + kertas keluar (y 20).
+- link: dua kait pil 12x10 rx=5 tumpang tindih 5 (x 2.5..21.5, y 7..17); lensa putih di tengah 3 lebar
+  terlihat sebagai dua lingkaran terpisah (kandidat overlap 3 ditolak karena lensa tinggal 1 dan menyatu).
+- Dot info/warning/help memakai circle r=1 (cakram padat 4 diameter). circle r=0.5 TIDAK dipakai: dengan
+  stroke 2 hasil render resvg berupa cincin berlubang, bukan titik padat.
+- Cek ukuran kecil: 32 px masih terbaca semua; 16 px silhouette filter/check/error/lock kuat, link paling padat
+  (tetap dua lobus) — dicatat untuk QA manual.
+
+## 4) Konsistensi aturan lain
+- Semua elemen bentuk memakai data-role body/detail; jumlah elemen 2..4 (<= 12).
+- Ujung/sambungan bulat diwarisi dari root (tidak ada atribut anak).
+- data-eye dipilih di area kosong yang tidak menutupi simbol (mis. link 12,4.5 di atas kait; error 12,6 di atas X;
+  info 7.5,12 di kiri batang; lock 12,13 di dalam body di atas keyhole).
+- Tidak membuka/menyalin path dari set ikon lain (lucide-static tidak dibaca); semua path digambar sendiri.
+- Tidak mengubah scripts/, tests/, catalog/, docs/, dan tidak menjalankan git commit / npm install.
+- File sementara: hanya di scratch Hermes di luar repo; di icons/master hanya 10 file tugas ini yang disentuh.
+T010 master batch 1 grup 4 — 10 master SVG (unlock, eye, user, users, login, logout, bell, mail, chat, phone)
+Repo: C:/Product/caicon | icons/master/*.svg | sumber: docs/CONTRACTS.md (bagian Master SVG) + 03-Spesifikasi-Desain.md
+
+== File ditulis (10) ==
+icons/master/unlock.svg
+icons/master/eye.svg
+icons/master/user.svg
+icons/master/users.svg
+icons/master/login.svg
+icons/master/logout.svg
+icons/master/bell.svg
+icons/master/mail.svg
+icons/master/chat.svg
+icons/master/phone.svg
+
+== Perintah cek (node, tanpa dependensi repo) ==
+node .../scratch/check-master-4.mjs
+Cek: tag balance, root attr persis, elemen & atribut anak yang diizinkan, data-role body/detail,
+data-eye 2..22, jumlah elemen bentuk 1..12, semua koordinat [2,22], titik lurus kelipatan 0.5 (<=3 desimal).
+
+OK   unlock.svg | shapes=3 body=1 detail=2 eye=12,13.5
+OK   eye.svg | shapes=2 body=1 detail=1 eye=12,12
+OK   user.svg | shapes=2 body=2 detail=0 eye=12,7.5
+OK   users.svg | shapes=4 body=3 detail=1 eye=9,8
+OK   login.svg | shapes=2 body=1 detail=1 eye=8,8
+OK   logout.svg | shapes=2 body=1 detail=1 eye=8,8
+OK   bell.svg | shapes=2 body=1 detail=1 eye=12,11
+OK   mail.svg | shapes=2 body=1 detail=1 eye=12,9
+OK   chat.svg | shapes=4 body=1 detail=3 eye=12,8
+OK   phone.svg | shapes=3 body=2 detail=1 eye=12,11
+
+TOTAL 10 files, OK=10, FAIL=0 (exit 0)
+
+== Cek visual (render @resvg/resvg-js 192px, pemeriksaan gambar) ==
+Semua 10 ikon tergambar dan terbaca. Tidak ada garis putus/tumpang tindih.
+Perbaikan setelah cek visual:
+- eye: iris+pupil (menyatu jadi satu blok hitam) -> almond y4..20 (keyline 20x16) + cincin iris r=4 (celah 4px ke outline).
+- phone: pad 5x5 r=1.5 terlalu kotak -> pad 5x5 r=2, ujung tetap menempel di (5.5,8) dan (16,18.5).
+
+== Konsistensi keluarga ==
+- lock/unlock: badan rounded-rect sama (x5..19, y11..21, r2, keyhole circle r1.5 di (12,17)); beda hanya kait: unlock terbuka (kaki kanan berhenti y=8.5, celah 2.5 ke badan).
+- user/users: kepala lingkaran r3.5 + bahu lengkung C, datar di y=21; users = orang depan (cx9) + orang belakang (cx17.5, r3, bahu sebagian).
+- login/logout: bracket pintu identik "M14 3 H7 A2 2 0 0 0 5 5 V19 A2 2 0 0 0 7 21 H14"; panah sama panjang (x10.5..20, kepala 3x3) arah berlawanan.
+- bell: kubah simetris x4..20, rim y17.5, pemukul busur y19.5 (celah 2px).
+- mail: amplop rounded 18x14 (x3..21, y5..19) + tutup V dari (3,7) ke (12,12.5) ke (21,7), menempel di titik ujung lengkung sudut.
+- chat: gelembung rounded 20x12 (x2..22, y5..17) + ekor ke (6,20.5) + 3 titik r=1 (jarak antar lingkaran 2px).
+- phone: 2 pad 5x5 r=2 + konektor kurva; detail (terbuka) bukan body.
+
+== Jarak antar garis (manual, bukan dicek validator) ==
+Semua celah garis utama >= 2px (kepala-badan 2.5, iris-outline 4, rim-pemukul 2, titik chat 2, kait-badan 2.5).
+Catatan: bracket pintu login/logout sengaja path terbuka (tanpa Z) supaya panah tidak memotong garis pintu;
+pada style Solid fill akan menutup panel pintu secara implisit.
+
+== Validator repo (scripts/validate.mjs, read-only) ==
+node scripts/validate.mjs -> 10/10 gagal HANYA karena 'meta tidak ditemukan: icons/meta/<nama>.json' (di luar lingkup tugas ini, file meta tidak ditulis). Tidak ada alasan/validasi SVG yang dilaporkan untuk ke-10 file.
+
+== Batasan dipatuhi ==
+Tanpa git commit, tanpa npm install, tidak menyentuh scripts/ tests/ catalog/ docs/.
+Tidak membuka node_modules/lucide-static; semua path digambar sendiri dari makna nama.
+# T010 - master batch 1 grup 5 (10 master SVG)
+Tanggal: 31 Desember 2026
+Lokasi: icons/master/ (hanya 10 file grup ini yang ditulis)
+
+File:
+file.svg  6 baris
+folder.svg  4 baris
+image.svg  5 baris
+calendar.svg  6 baris
+clock.svg  4 baris
+chart.svg  5 baris
+cart.svg  6 baris
+wallet.svg  5 baris
+receipt.svg  6 baris
+settings.svg  4 baris
+
+Aturan yang dicek (salinan aturan bagian 'Master SVG' CONTRACTS.md + 03-Spesifikasi-Desain.md):
+- root <svg> dengan xmlns, viewBox="0 0 24 24", fill="none", stroke="currentColor", stroke-width="2",
+  stroke-linecap="round", stroke-linejoin="round", data-eye="x,y" (2..22, kelipatan 0.5); tanpa atribut root lain
+- elemen hanya path/circle/rect/line/ellipse/title; tanpa g/style/id/class/fill/stroke/stroke-width/opacity/filter/mask/gradient/transform
+- 1..12 elemen bentuk; minimal satu data-role="body"; data-role hanya body|detail
+- semua koordinat di area aman [2,22] (termasuk bounding box circle/rect)
+- koordinat garis lurus (M/L/H/V endpoint path, circle cx/cy/r, rect x/y/w/h, line) kelipatan 0.5, desimal <= 3
+- tag seimbang (1 <svg> ... 1 </svg>), semua elemen tertutup mandiri
+
+Perintah cek:
+$ node check-t010-g5.mjs
+
+Hasil:
+OK   file elemen=4 body=1
+OK   folder elemen=2 body=1
+OK   image elemen=3 body=1
+OK   calendar elemen=4 body=1
+OK   clock elemen=2 body=1
+OK   chart elemen=3 body=3
+OK   cart elemen=4 body=1
+OK   wallet elemen=3 body=1
+OK   receipt elemen=4 body=1
+OK   settings elemen=2 body=1
+
+RINGKAS: 10/10 lolos
+
+QA visual (lembar kontak dirender di browser, 180/48/24/16 px):
+- Terbaca sesuai nama: file, folder, image, calendar, clock, chart, cart, receipt, settings (roda gigi 8 gigi + lingkaran tengah r=3)
+- wallet: bentuk dompet dengan kartu di kiri-atas dan klip di sisi kanan (setelah kartu digeser ke kiri agar tidak terbaca seperti gagang tas)
+- Settings memakai path roda gigi 8 gigi koordinat langsung (tanpa transform), 2 elemen (path body + circle detail r=3), data-eye di tengah lubang
+- Konsistensi keluarga: file = halaman berlipat sudut kanan atas + garis isi; image = bingkai 20x15 + gunung + matahari; calendar = bingkai + garis kepala + 2 kait;
+  clock = lingkaran r=10 + jarum; chart = 3 batang naik; cart = keranjang + gagang + 2 roda; wallet = badan + kartu + klip; receipt = badan bergerigi bawah + 3 garis isi
+
+Verifikasi tambahan dengan validator repo (scripts/validate.mjs, dijalankan setelah skrip di atas):
+$ node scripts/validate.mjs
+{"total":50,"passed":0,"failed":50,"ok":false}
+Untuk 10 file grup ini, satu-satunya alasan gagal: "meta tidak ditemukan: icons/meta/<nama>.json" (meta milik tugas lain, di luar lingkup grup ini).
+Validator repo tidak melaporkan pelanggaran aturan SVG apa pun (root, elemen, atribut, area aman, kelipatan 0.5, jumlah elemen, data-role).
+
+Status: SELESAI. 10/10 lolos cek otomatis, tanpa git commit / npm install / ubah scripts, tests, catalog, docs.
+Keterbatasan: aturan 'jarak antar garis minimal 2px' tidak diperiksa validator; dicek manual dari koordinat (jarak garis terdekat >= 2 px pada semua ikon). build/validate.json ikut tertulis oleh validator repo saat verifikasi.
+T010 — perbaikan 6 master batch 1 (minus, link, phone, image, chart, wallet)
+Reproduksi: jalankan dari root repo C:/Product/caicon (bash MSYS, Node ESM).
+
+$ npm run validate
+> caicon@0.1.0 validate
+> node scripts/validate.mjs
+{"total":50,"passed":50,"failed":0,"ok":true}
+exit=0
+
+$ node scripts/sheet.mjs --batch 1
+{"batch":1,"icons":50,"names":["home","menu","search","arrow-left","arrow-right","arrow-up","arrow-down","chevron-down","close","more","plus","minus","edit","trash","save","copy","download","upload","share","refresh","filter","sort","print","link","check","info","warning","error","help","lock","unlock","eye","user","users","login","logout","bell","mail","chat","phone","file","folder","image","calendar","clock","chart","cart","wallet","receipt","settings"],"main":{"file":"review/batch-1.png","bytes":90020,"width":1248,"height":692}}
+
+Pemeriksaan visual review/batch-1.png (render resvg 1248x692):
+- minus  (baris 2 kol 2): satu garis datar tegas (line 4..20, y=12), bukan kapsul berongga.
+- link   (baris 3 kol 4): dua tautan oval memanjang berpaut di tengah + garis penghubung; bukan dua lingkaran Venn.
+- phone  (baris 4 kol 10): gagang telepon melengkung diagonal dengan dua ujung gagang (earpiece/mouthpiece); bukan dua bulatan rute.
+- image  (baris 5 kol 3): bingkai 18x15 + satu gunung (3 titik) + satu matahari; detail lebih longgar, terbaca di 16px.
+- chart  (baris 5 kol 6): sumbu L (vertikal+horizontal) + 3 batang solid (line 2px, jarak 2 unit); bukan indikator sinyal.
+- wallet (baris 5 kol 8): badan dompet + kartu miring menonjol di kiri-atas + strap gesper kanan dengan kancing; bukan card holder.
+Konsistensi: semua memakai stroke 2, linecap/linejoin round, area aman [2,22]; ketebalan seragam dengan tetangga (plus, folder, mail, cart, receipt).
+
+Kandidat diuji lebih dulu di scratch (96/24/16px, validateSvg) dan dipilih lewat tinjauan visual:
+- link: dipilih dua oval terbuka berpaut + garis penghubung (bukan dua kapsul tumpang-tindih yang masih terbaca Venn/infinity).
+- wallet: kartu miring di kiri-atas + strap dengan kancing (varian kartu di tengah terbaca seperti gagang tas/briefcase).

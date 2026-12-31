@@ -1,0 +1,93 @@
+T016 — Generator tema PIKSEL (caicon-pro)
+=========================================
+Status  : SELESAI, terverifikasi
+Generator : C:/Product/caicon-pro/generators/piksel.mjs
+Tes       : C:/Product/caicon-pro/tests/piksel.test.mjs
+Preview   : C:/Product/caicon-pro/review/piksel.png
+Kontrak   : export const GENERATOR_VERSION = '1.0.0'; export function generate(masterSvg, style) -> string SVG
+
+RINGKASAN
+- 7 gaya: thin, light, regular, bold, solid, duotone, sharp.
+- Master dirasterkan dengan @resvg/resvg-js (di-resolve via createRequire dari C:/Product/caicon/package.json;
+  fallback CAICON_DIR / ../caicon), lalu sel ber-cakupan >= ambang diubah menjadi persegi maksimal
+  (greedy merge) dan ditulis sebagai SATU <path> (dua untuk duotone) dengan perintah relatif h/v — tidak ada <rect>.
+- Grid internal: 48 (thin), 32 (light, sharp), 24 (regular, bold, solid, duotone). Semua tetap/deterministik.
+- Root SVG: xmlns, viewBox="0 0 24 24", fill="currentColor", stroke="none", shape-rendering="crispEdges",
+  data-theme="piksel", data-style="<gaya>", data-eye dipertahankan dari master.
+- Duotone: path utama currentColor + path detail fill="var(--ca-accent,currentColor)".
+- Tidak ada <image>, tidak acak, tidak bergantung waktu / lingkungan selain resvg + master.
+
+PARAMETER TIAP GAYA (deterministik)
+- thin    : grid 48, stroke-width 0.9,  ambang cakupan 0.42
+- light   : grid 32, stroke-width 1.35, ambang cakupan 0.45
+- regular : grid 24, stroke-width 2,    ambang cakupan 0.40
+- bold    : grid 24, stroke-width 3.2,  ambang cakupan 0.40
+- solid   : grid 24, stroke-width 2,    ambang cakupan 0.40 -> dilate 1 sel, isi rongga tertutup,
+            lalu lubangi sel detail (data-role="detail") — bila hasil kosong kembali ke bidang penuh
+- duotone : grid 24, ambang 0.40; sel detail (ambang 0.45) jadi aksen; untuk ikon tanpa detail,
+            inti currentColor + tepi (rim) aksen; bila inti kosong, badan currentColor + halo aksen
+- sharp   : grid 32 (lebih halus dari regular 24), stroke-width 2.5, linecap="butt", linejoin="miter",
+            ambang cakupan 0.50
+
+VERIFIKASI 1 — BUILD PUBLIK (dari C:/Product/caicon)
+Perintah: node scripts/build.mjs --theme piksel
+Run pertama setelah implementasi:
+  {"built":350,"skipped":0,"failed":0}   (exit 0)
+Run ulang (cache hash master+versi+isi dist cocok):
+  {"built":0,"skipped":350,"failed":0}   (exit 0)
+Jumlah berkas dist/piksel/**/*.svg = 350
+Per gaya: thin 50, light 50, regular 50, bold 50, solid 50, duotone 50, sharp 50
+Berkas mengandung "<image": 0
+Total byte dist/piksel (350 berkas): rata-rata 661.3 B, maks 1883 B
+Contoh ukuran: regular/home.svg 534 B; thin/settings.svg 1883 B; duotone/home.svg 613 B;
+               solid/clock.svg 473 B; sharp/more.svg 272 B
+
+VERIFIKASI 2 — TES (dari C:/Product/caicon-pro)
+Perintah: node --test tests/piksel.test.mjs
+Hasil (nyata, ringkasan stdout):
+  Beda minimum vs regular (%): thin=1.30@chevron-down, light=1.78@chevron-down,
+    bold=5.56@chevron-down, solid=7.64@minus, duotone=2.08@bell, sharp=2.21@more;
+    maksimum beda = 59.20%
+  Ukuran: rata-rata=661.3B maks=1883B (settings/thin);
+    per gaya: thin ~906B/max1883, light ~822B/max1682, regular ~483B/max794,
+    bold ~482B/max823, solid ~446B/max659, duotone ~610B/max1164, sharp ~879B/max1718
+  Preview: C:\Product\caicon-pro\review\piksel.png (1410x1016, 116652 byte)
+  OK kontrak ekspor generator piksel (GENERATOR_VERSION '1.0.0', 7 gaya, 50 master, error input salah)
+  OK validitas SVG, bentuk tidak kosong, dan 7 gaya untuk 50 master (350 output:
+     viewBox 0 0 24 24, crispEdges, tanpa <image>/<rect>, 1 path (2 untuk duotone),
+     minimal 1 kotak terisi, area > 0, dirender resvg 48 px tidak kosong)
+  OK determinisme mutlak: urutan terbalik (master & gaya dibalik) menghasilkan keluaran identik;
+     dua panggilan berurutan identik
+  OK 7 gaya berbeda nyata: render PNG 96 px via resvg, tiap gaya vs regular >= 0.5% piksel beda
+     untuk seluruh 50 master (minimum 1.30%)
+  OK anggaran ukuran: rata-rata 661.3 B <= 6144 B; maks 1883 B <= 12288 B (350 berkas)
+  OK preview review/piksel.png: 10 ikon x 7 gaya berlabel, PNG valid 116652 byte
+  tests 6, pass 6, fail 0, duration_ms ~2398
+
+  Catatan metode tes: piksel perbandingan disalin dari render resvg (Buffer.from(img.pixels))
+  sebelum render berikutnya karena memori wasm resvg dipakai ulang; render tanpa system font
+  (font.loadSystemFonts=false) agar cepat dan deterministik. Untuk duotone, var(--ca-accent)
+  diganti #e11d48 saat render tes/preview (di browser tetap memakai variabel CSS).
+
+VERIFIKASI 3 — PREVIEW
+review/piksel.png = 1410 x 1016 px, 116652 byte, PNG signature valid.
+Isi: 10 ikon (home, search, clock, settings, bell, folder, user, lock, check, cart)
+     x 7 gaya (baris berlabel thin..sharp; kolom berlabel nama ikon; judul "CAIcon — tema piksel").
+Diperiksa visual: 70 sel terisi, label terbaca, gaya terlihat berbeda, tidak ada ikon rusak/terpotong.
+
+CATATAN JUJUR MUTU
+- Keterbatasan tema: grid 24 untuk regular/bold/solid/duotone membuat lingkaran/lengkung bergerigi
+  (mis. clock, search, settings); grid 32 untuk light/sharp sedikit lebih halus; grid 48 untuk thin.
+  Ini konsekuensi pikselisasi, bukan bug.
+- Duotone memakai aksen pada sel data-role="detail" (pintu rumah, jarum jam, dll.). 16 master tidak
+  punya elemen detail (mis. arrow-*, chart, plus, minus, close, menu, user, link, copy, search, sort, more):
+  untuk itu duotone memakai cincin dua tingkat (inti currentColor + tepi aksen) atau halo aksen bila
+  intinya kosong, sehingga tetap berbeda nyata dari regular (min 2.08%).
+- sharp memakai grid 32 (bukan 48) dan stroke 2.5 agar selalu berbeda nyata dari regular pada semua
+  50 master (min 2.21%); konsekuensinya bobot sharp sedikit lebih berat dari regular.
+- solid pada ikon tanpa rongga tertutup (mis. minus) hanya menebal + melubangi detail; tetap terisi penuh.
+- Perbedaan thin vs light terlihat jelas pada lengkung/diagonal, tetapi pada garis lurus sejajar grid
+  bisa mirip (perbedaan minimum thin vs light 1.09% pada chevron-down dari probe pengembangan).
+- Tidak ada perubahan pada repo publik selain keluaran build di dist/piksel (dan cache
+  build/cache.json yang ditulis oleh scripts/build.mjs saat verifikasi). Tidak ada git commit.
+  Tidak ada npm install.

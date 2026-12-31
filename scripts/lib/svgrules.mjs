@@ -34,7 +34,14 @@ const ROOT_REQUIRED = {
 };
 const ROOT_ALLOWED = new Set([...Object.keys(ROOT_REQUIRED), 'data-eye', 'width', 'height', 'class']);
 const ROOT_FORBIDDEN = new Set(['transform', 'style', 'id', 'opacity', 'filter']);
-const CHILD_FORBIDDEN = new Set(['transform', 'style', 'id', 'class', 'opacity', 'filter']);
+const CHILD_FORBIDDEN = new Set(['transform', 'style', 'id', 'class', 'opacity', 'filter', 'stroke', 'stroke-width']);
+// Whitelist atribut anak (shape): selain ini ditolak, termasuk onclick, vector-effect, stroke-dasharray, dll.
+const CHILD_ALLOWED = new Set([
+  'd', 'cx', 'cy', 'r', 'rx', 'ry', 'x', 'y', 'x1', 'y1', 'x2', 'y2',
+  'width', 'height', 'points', 'data-role', 'data-depth',
+  'fill', 'fill-rule', 'clip-rule',
+]);
+const CHILD_FILL_ALLOWED = new Set(['none', 'currentColor']);
 const NUM_RE = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/;
 
 /** Parse a numeric attribute string. Returns {v, dec} or null. */
@@ -103,6 +110,7 @@ export function validateSvg(text) {
 
   let shapeCount = 0;
   let bodyCount = 0;
+  let titleCount = 0;
   for (const child of root.children) {
     const tag = child.name;
     if (!ALLOWED_ELEMENTS.includes(tag)) {
@@ -112,14 +120,22 @@ export function validateSvg(text) {
     }
     for (const [a, val] of Object.entries(child.attrs)) {
       if (CHILD_FORBIDDEN.has(a)) { reasons.push(`atribut terlarang di <${tag}>: ${a}`); continue; }
-      if (a === 'stroke' || a === 'stroke-width') {
-        reasons.push(`atribut terlarang di <${tag}>: ${a}`);
-      } else if (a === 'fill' && val.trim() !== 'none') {
-        reasons.push(`atribut terlarang di <${tag}>: fill (hanya fill="none" yang boleh)`);
+      if (!CHILD_ALLOWED.has(a)) {
+        reasons.push(`atribut tidak diizinkan di <${tag}>: ${a}`);
+        continue;
+      }
+      if (a === 'fill' && !CHILD_FILL_ALLOWED.has(val.trim())) {
+        reasons.push(`atribut terlarang di <${tag}>: fill (hanya fill="none" atau fill="currentColor" yang boleh)`);
       }
     }
     if (tag === 'title') {
+      titleCount++;
+      if (titleCount > 1) reasons.push(`elemen <title> ganda (maksimal 1)`);
+      if (Object.keys(child.attrs).length) {
+        reasons.push(`elemen <title> tidak boleh punya atribut: ${Object.keys(child.attrs).join(', ')}`);
+      }
       if (child.children.length) reasons.push('elemen <title> tidak boleh punya elemen anak');
+      if (!child.text.trim()) reasons.push('elemen <title> harus berisi teks');
       continue;
     }
 

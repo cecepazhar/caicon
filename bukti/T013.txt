@@ -1,0 +1,19 @@
+T013 - generator tema neon (verifikasi orkestrator)
+$ cd /c/Product/caicon && node scripts/build.mjs --theme neon
+{"built":0,"skipped":350,"failed":0}
+$ ls dist/neon/*/*.svg | wc -l
+350
+$ cd /c/Product/caicon-pro && node --test tests/neon.test.mjs
+✔ kontrak modul: versi 1.0.0, 7 gaya, generate menolak input salah (5.6016ms)
+✔ validitas 350 berkas: viewBox 24, tag seimbang, tanpa <image>/resource eksternal (67.2691ms)
+✔ determinisme: generate 2x menghasilkan string identik (350 varian) (57.29ms)
+✔ gaya khusus: ketebalan inti, sharp butt/miter, solid terisi, duotone aksen (2.0018ms)
+✔ render resvg: 8 master x 7 gaya valid dan tidak kosong (145.0706ms)
+✔ 7 gaya tidak identik: beda piksel vs regular >= 0.5% pada 96 px (semua 50 ikon) (2546.5832ms)
+✔ anggaran ukuran: rata-rata <= 6 KB, tidak ada yang > 12 KB (350 berkas) (1.4477ms)
+✔ preview review/neon.png: matriks 10 ikon x 7 gaya berlabel (12.3361ms)
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+$ ls -l review/neon.png
+-rw-r--r-- 1 Cecep Azhar 197121 368242 Dec 31 11:14 review/neon.png

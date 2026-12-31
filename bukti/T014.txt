@@ -1,0 +1,213 @@
+T014 — GENERATOR TEMA PENSIL (caicon-pro) — BUKTI NYATA
+========================================================
+Waktu eksekusi : 2026-12-31 (WIB), sesi subagent Hermes (profil dev)
+Repo publik    : C:/Product/caicon   (TIDAK diubah sumbernya; hanya dist/pensil + build/cache.json lewat scripts/build.mjs)
+Repo privat    : C:/Product/caicon-pro
+
+Berkas yang ditulis
+-------------------
+- generators/pensil.mjs      12.382 B   generator tema pensil (GENERATOR_VERSION '1.0.0')
+- tests/pensil.test.mjs      13.006 B   tes node:test (8 tes)
+- bukti/T014-pensil.txt      berkas ini
+- review/pensil.png          506.874 B  pratinjau 10 ikon x 7 gaya berlabel, 1916x2504 px (lembar 958x1252 @2x)
+
+Kontrak generator
+-----------------
+- export const GENERATOR_VERSION = '1.0.0'
+- export function generate(masterSvg, style) -> string SVG viewBox "0 0 24 24", tanpa <image>/<script>
+- style: thin|light|regular|bold|solid|duotone|sharp (gaya asing -> throw "gaya tidak dikenal")
+- Impor bersama: ../../caicon/scripts/lib/garis-core.mjs (parseMaster, SHAPE_ELEMENTS, preservedRootAttrs, escapeAttr)
+- Deterministik: seed = FNV-1a 32-bit atas `${style}\0${masterSvg}` + mulberry32. Tidak ada Math.random/Date
+  (dibuktikan tes: keduanya diganti fungsi yang melempar error selama generate).
+- id topeng/filter per berkas = `p<seed base36>` (t + m) sehingga 350 berkas aman dirangkai dalam satu dokumen.
+
+Ciri tema
+---------
+- Goresan tangan: koordinat path/atribut bentuk dijitter dengan noise ber-seed (amplitudo 0,10-0,30 satuan grid
+  tergantung gaya), lalu seluruh grup dilewatkan <filter> feTurbulence fractalNoise (baseFrequency 0,72-1,05,
+  numOctaves 1-2, seed 1..97) + feDisplacementMap (scale 0,42-1,0) -> tepi bergetar/bertekstur seperti pensil.
+- Ujung lembut: stroke-linecap/linejoin round (kecuali sharp: butt/miter).
+- solid   : arsir silang (dua arah) berwarna currentColor, dibatasi <mask> bentuk body; detail dilubangi (hitam di mask),
+            garis luar + detail tetap digores di atas arsir. Bukan isian datar.
+- duotone : arsir satu arah + sapuan tipis (fill-opacity 0,16) berwarna var(--ca-accent,currentColor),
+            garis luar currentColor. Warna kedua memakai var(--ca-accent,currentColor) sesuai spesifikasi 02.
+- Tujuh gaya: tebal pena thin 0,8 / light 1,3 / regular 1,9 / bold 2,8 / sharp 2,1 (butt+miter, jitter &
+  displacement paling kecil = paling tegas) / solid 1,6 (arsir silang) / duotone 1,9 (arsir aksen).
+
+VERIFIKASI 1 — build dari C:/Product/caicon
+-------------------------------------------
+Perintah : node scripts/build.mjs --theme pensil
+
+  Bangun penuh (dist/pensil dihapus dulu agar cache hash lama tidak melewati berkas):
+    {"built":350,"skipped":0,"failed":0}
+  Jalankan ulang (cache sehat):
+    {"built":0,"skipped":350,"failed":0}
+
+  Berkas keluar : dist/pensil/<gaya>/<nama>.svg = 350 berkas (7 gaya x 50 master)
+  Cocokkan isi  : 350/350 berkas dist identik dengan generate(master, gaya)  -> mismatchVsGenerate: 0
+
+  Catatan: cache build memakai kunci (outRel + versi generator + isi master). Karena versi tetap '1.0.0',
+  perubahan kode generator TIDAK Menginvalidasi cache; saat pengembangan dist/pensil hasil lama harus dihapus
+  (atau naikkan versi) supaya 350 berkas benar-benar dibangun ulang. Ini perilaku scripts/build.mjs publik.
+
+  Catatan 2: di tengah tugas, 6 master publik (chart, phone, link, image, minus, wallet) berubah mtime
+  (10:55-10:56) oleh proses lain; build penuh diulang setelahnya sehingga dist sinkron dengan master terbaru.
+
+VERIFIKASI 2 — anggaran ukuran (350 berkas, byte UTF-8)
+-------------------------------------------------------
+  Jumlah berkas : 350
+  Rata-rata     : 1.395 B  (1,36 KB)  -> <= 15 KB  LULUS (11x di bawah anggaran)
+  Terkecil      :   673 B
+  Terbesar      : 3.532 B  (chat/solid)
+  Rata-rata per gaya: thin 803 | light 805 | regular 808 | bold 802 | sharp 804 | duotone 2.629 | solid 3.112
+
+VERIFIKASI 3 — tes node:test
+----------------------------
+Perintah : cd C:/Product/caicon-pro && node --test tests/pensil.test.mjs   (exit 0)
+
+  ukuran: berkas=350 rata-rata=1395 B maks=3532 B (chat/solid)
+  ✔ kontrak: GENERATOR_VERSION 1.0.0 dan generate() menolak masukan salah (5.6ms)
+  ✔ semua master (50) x 7 gaya menghasilkan SVG tidak kosong (95.6ms)
+  ✔ determinisme: pengulangan identik dan bebas Math.random/Date (124.7ms)
+  ✔ validitas 350 keluaran: viewBox 0 0 24 24, tanpa image/script, dapat dirender (1471.9ms)
+  ✔ anggaran ukuran: rata-rata dan maksimum <= 15 KB (13.9ms)
+  ✔ 7 gaya berbeda nyata (render 96 px, >= 0,5% piksel beda vs regular) (1152.9ms)
+  ✔ ciri per gaya: tebal pena, ujung sharp, arsiran solid/duotone, var accent (4.0ms)
+  ✔ bentuk selain path (circle, rect, line, ellipse) dan <title> terolah (106.6ms)
+  ℹ tests 8 | pass 8 | fail 0 | duration_ms 3426.68
+
+  Isi tes (ringkas):
+   - resvg diambil via createRequire('C:/Product/caicon/package.json') -> @resvg/resvg-js
+   - renderImage(): fitTo width, background #fff, font.loadSystemFonts=false (mempercepat 0,4 dtk/render)
+   - perbandingan piksel: RGBA dari RenderedImage.pixels (di-cache sekali per render), beda bila salah satu
+     kanal RGB selisih > 8 (toleransi anti-alias); ambang lulus >= 0,5%
+   - validitas: struktur (viewBox, penutup, keseimbangan tag svg/defs/g/mask/filter/title, tanpa NaN/undefined/
+     Infinity, tanpa elemen terlarang), id unik antar berkas, dan render resvg 48 px untuk semua 350 keluaran
+   - determinisme: dua panggilan identik untuk 350 kombinasi + Math.random & Date.now diganti pelepar error
+   - 7 gaya: 10 ikon dibandingkan ke regular; 2 ikon diuji semua 21 pasangan gaya
+   - bentuk non-path: master sintetis circle+line+<title> dan rect+ellipse
+
+VERIFIKASI 4 — persen piksel beda vs regular (render 96 px, toleransi kanal 8)
+------------------------------------------------------------------------------
+  ikon      thin   light  bold   solid  duotone sharp
+  home      17.86  11.63  16.22  18.40  24.13   10.18
+  search    13.00   8.95  11.27  15.55  21.35    7.32
+  user      13.89   9.33  11.86  16.16  22.61    9.08
+  bell      15.12  10.64  13.08  18.12  25.23    8.37
+  check     20.99  14.32  20.52  35.07  45.95   11.46
+  mail      21.70  13.73  17.37  21.79  28.61   12.42
+  calendar  23.32  16.13  17.05  29.01  37.39   12.21
+  settings  28.30  20.45  22.83  24.78  31.45   18.21
+  folder    18.67  11.92  16.30  27.28  36.96    8.87
+  trash     16.37  11.46  14.84  17.05  22.44    9.09
+  minimum per gaya : thin 13,00% | light 8,95% | bold 11,27% | solid 15,55% | duotone 21,35% | sharp 7,32%
+  semua ambang >= 0,5% (terendah 7,32% = search regular vs sharp)
+  pasangan gaya mana pun (10 ikon x 21 pasangan): minimum 7,32%
+
+VERIFIKASI 5 — pratinjau review/pensil.png
+------------------------------------------
+  10 ikon (home, search, user, bell, check, mail, calendar, settings, folder, trash) x 7 gaya, sel 96 px,
+  dirender resvg 2x lalu dirangkai jadi lembar SVG (958x1252 @2x -> PNG 1916x2504, 506.874 B).
+  Header: judul + nama gaya + keterangan tebal/arsir; kolom kiri: nama ikon; footer: versi generator + catatan.
+  Pemeriksaan visual (vision): 10 baris x 7 kolom lengkap, label terbaca, tidak ada sel kosong/terpotong,
+  7 gaya terlihat berbeda; solid = arsir silang, duotone = arsir oranye + garis hitam.
+  Pratinjau duotone mengganti var(--ca-accent,currentColor) -> #c2410c karena resvg tidak mengevaluasi var()
+  pada atribut stroke/var tanpa nilai variabel; di peramban, --ca-accent mendefinisikan warnanya.
+
+CATATAN JUJUR / KETERBATASAN
+----------------------------
+1. resvg (usvg) TIDAK menggambar stroke="var(...)" (stroke hilang), tetapi menggambar fill="var(...)"
+   dengan fallback currentColor. Karena itu arsiran solid/duotone dibuat sebagai bidang tipis (path
+   parallelogram ber-fill) dan bukan garis ber-stroke: warna aksen duotone jadi bekerja di resvg maupun
+   peramban (fill="var(--ca-accent,currentColor)"). Efek samping: aturan var() pada fill garis luar tidak
+   dipakai; garis luar tetap currentColor.
+2. Pada 96 px, aksen duotone di resvg tampil abu-abu (fallback currentColor utk fill, opacity 0,16 + arsir
+   hitam), bukan dua warna. Uji piksel tetap membedakan duotone (21-46%). Warna kedua baru terlihat bila
+   --ca-accent disetel (pratinjau memakai #c2410c).
+3. Solid pada ikon padat (settings/gear, chat) cukup ramai pada ukuran kecil; arsir silang terbaca sebagai
+   tekstur arsir, bukan bidang rata. Pada 16 px tekstur cenderung hilang menjadi abu-abu.
+4. Huruf/teks tidak dipakai di SVG ikon (hanya di lembar pratinjau).
+5. dist/pensil dan entri cache build/cache.json di repo publik ikut ditulis oleh scripts/build.mjs (keluaran
+   build yang diwajibkan); tidak ada berkas sumber repo publik yang diubah, tidak ada git commit, tidak ada npm install.
+# T014 - bukti generator tema krayon (caicon-pro)
+tanggal   : 2026-12-31T10:59:50+07:00
+node      : v26.13.0
+generator : C:/Product/caicon-pro/generators/krayon.mjs
+sha256    : d1a40a8a4ef6d72be837d08d4b252db5722e01e47a1e1a7a8bb265861ede9d6c
+tes       : C:/Product/caicon-pro/tests/krayon.test.mjs
+sha256    : 3cf8df4481750d1dfcccf6449ed766e2f75801aa55e08ae65aa98a6528ca06ac
+master    : 50 berkas di C:/Product/caicon/icons/master
+sha256 isi 50 master: 43984c137eee5f792f5a670b66fd8278de01ee6bad914c1e5a20ed7a80dd74c5
+catatan   : isi icons/master bisa berubah oleh tugas lain yang berjalan paralel; angka di bawah snapshot saat skrip ini jalan.
+
+## 1. Build tema krayon dari repo publik (350 varian = 50 master x 7 gaya)
+$ cd C:/Product/caicon
+$ rm -rf dist/krayon && node scripts/build.mjs --theme krayon
+{"built":350,"skipped":0,"failed":0}
+exit=0
+berkas SVG di dist/krayon: 350
+  dist/krayon/thin: 50 berkas
+  dist/krayon/light: 50 berkas
+  dist/krayon/regular: 50 berkas
+  dist/krayon/bold: 50 berkas
+  dist/krayon/solid: 50 berkas
+  dist/krayon/duotone: 50 berkas
+  dist/krayon/sharp: 50 berkas
+
+$ node scripts/build.mjs --theme krayon   # jalankan ulang: cache harus melewati semua
+{"built":0,"skipped":350,"failed":0}
+exit=0
+
+## 2. Ukuran keluaran (anggaran rata-rata <= 15 KB = 15360 B)
+semua : 350 berkas, rata-rata 1162.5 B, min 946 B, max 2324 B
+bold    : 50 berkas, rata-rata 1050 B, max 1184 B
+duotone : 50 berkas, rata-rata 1128 B, max 1324 B
+light   : 50 berkas, rata-rata 1050 B, max 1185 B
+regular : 50 berkas, rata-rata 1054 B, max 1189 B
+sharp   : 50 berkas, rata-rata 1051 B, max 1186 B
+solid   : 50 berkas, rata-rata 1761 B, max 2324 B
+thin    : 50 berkas, rata-rata 1045 B, max 1179 B
+
+## 3. Tes caicon-pro (validitas, determinisme, 7 gaya, ukuran, pratinjau)
+$ cd C:/Product/caicon-pro && node --test tests/krayon.test.mjs
+[T014] validitas: 50 master x 7 gaya = 350 SVG valid, semua ter-render resvg
+[T014] determinisme: hash gabungan 350 berkas = e85f6de2d12b1f61…, identik di dua lintasan
+[T014] piksel 96px: 50 ikon x 21 pasangan gaya; minimum vs regular = 4.48% (duotone/minus); minimum semua pasangan = 3.87% (thin vs solid/more)
+[T014] beda minimum vs regular per gaya: thin 6.5%, light 5.7%, bold 8.7%, solid 5.3%, duotone 4.5%, sharp 5.1%
+[T014] ukuran: 350 SVG, rata-rata 1162 B (1.14 KB), min 946 B, max 2324 B, anggaran 15360 B -> lolos
+[T014] ukuran per gaya: thin avg 1045 B max 1179 B; light avg 1050 B max 1185 B; regular avg 1054 B max 1189 B; bold avg 1050 B max 1184 B; solid avg 1761 B max 2324 B; duotone avg 1128 B max 1324 B; sharp avg 1051 B max 1186 B
+[T014] pratinjau: review/krayon.png 886x1158, 10 ikon x 7 gaya = 70 sel, 291836 B
+[T014] sha256 review/krayon.png = 3bd69212d106f5351e967ce621ad6024d0ab25c1220948db6284657ce8dcafd6
+✔ T014: kontrak generator — versi, daftar gaya, validitas SVG 50 master x 7 gaya (1618.6433ms)
+✔ T014: determinisme — seed dari hash isi master + gaya, keluaran identik antar panggilan (202.2685ms)
+✔ T014: 7 gaya berbeda nyata — render 96px, tiap pasangan >= 0,5% piksel beda (5379.3108ms)
+✔ T014: anggaran ukuran — rata-rata <= 15 KB per SVG (46.1277ms)
+✔ T014: pratinjau review/krayon.png — 10 ikon x 7 gaya berlabel (1379.7549ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8962.4675
+exit=0
+
+## 4. Pratinjau dan berkas
+review/krayon.png: 291836 B, sha256 3bd69212d106f5351e967ce621ad6024d0ab25c1220948db6284657ce8dcafd6
+berkas yang ditulis T014:
+  generators/krayon.mjs: 9572 B
+  tests/krayon.test.mjs: 16573 B
+  review/krayon.png: 291836 B
+  bukti/T014-krayon.txt: berkas ini sendiri
+
+## 5. Catatan mutu (jujur)
+- Butiran krayon dibuat lewat <filter>: feTurbulence frekuensi rendah + feDisplacementMap untuk tepi kasar,
+  feTurbulence frekuensi tinggi + feColorMatrix sebagai topeng butiran, feComposite operator=in melubangi tinta.
+  Seed filter = 16 bit pertama sha256('caicon-krayon' + gaya + isi master) -> deterministik.
+- Keterbatasan: (a) tampilan bergantung pada dukungan <filter> perender (resvg & peramban mendukung;
+  perender tanpa filter akan menggambar versi datar tanpa bintik); (b) gaya solid menyederhanakan detail
+  kecil (mis. titik chat, roda keranjang) menjadi lubang/tepi tebal sehingga lebih kasar daripada gaya garis;
+  (c) sharp berbeda dari regular terutama pada ujung butt/sudut miter dan tepi lebih rata (kedip 5-6% piksel),
+  secara visual lebih halus daripada beda tebal antar gaya.
+- Berkas di repo publik yang tersentuh hanya artefak build (dist/krayon/**, build/cache.json); sumber tidak diubah.

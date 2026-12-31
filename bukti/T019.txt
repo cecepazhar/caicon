@@ -1,0 +1,108 @@
+T019 - Ukur ukuran berkas, waktu build, waktu generate per ikon
+$ node scripts/measure.mjs
+{
+ "masters": 50,
+ "styles": 7,
+ "rows": [
+  {
+   "theme": "garis",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 413,
+   "maxBytes": 941,
+   "totalMs": 50,
+   "msPerIcon": 1,
+   "msPerVariant": 0.14
+  },
+  {
+   "theme": "neon",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 1165,
+   "maxBytes": 2363,
+   "totalMs": 68,
+   "msPerIcon": 1.4,
+   "msPerVariant": 0.2
+  },
+  {
+   "theme": "pensil",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 1395,
+   "maxBytes": 3532,
+   "totalMs": 68,
+   "msPerIcon": 1.4,
+   "msPerVariant": 0.19
+  },
+  {
+   "theme": "krayon",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 1162,
+   "maxBytes": 2324,
+   "totalMs": 56,
+   "msPerIcon": 1.1,
+   "msPerVariant": 0.16
+  },
+  {
+   "theme": "kertas",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 806,
+   "maxBytes": 1718,
+   "totalMs": 37,
+   "msPerIcon": 0.7,
+   "msPerVariant": 0.11
+  },
+  {
+   "theme": "piksel",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 661,
+   "maxBytes": 1883,
+   "totalMs": 268,
+   "msPerIcon": 5.4,
+   "msPerVariant": 0.77
+  },
+  {
+   "theme": "isometrik",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 3568,
+   "maxBytes": 7026,
+   "totalMs": 130,
+   "msPerIcon": 2.6,
+   "msPerVariant": 0.37
+  },
+  {
+   "theme": "boneka",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 846,
+   "maxBytes": 1473,
+   "totalMs": 452,
+   "msPerIcon": 9,
+   "msPerVariant": 1.29
+  },
+  {
+   "theme": "dot-bulat",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 3629,
+   "maxBytes": 11136,
+   "totalMs": 176,
+   "msPerIcon": 3.5,
+   "msPerVariant": 0.5
+  },
+  {
+   "theme": "dot-kotak",
+   "version": "1.0.0",
+   "variants": 350,
+   "avgBytes": 4699,
+   "maxBytes": 19260,
+   "totalMs": 118,
+   "msPerIcon": 2.4,
+   "msPerVariant": 0.34
+  }
+ ]
+}

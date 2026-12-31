@@ -1,0 +1,271 @@
+QA-1 — Audit baca-saja lane G (T003, T004, T005, T006, T008, T009, T010, T011)
+Auditor: subagen QA (bukan pembuat pekerjaan). Repo: C:/Product/caicon, bash MSYS, Windows 10.
+Tanggal audit: 2026-12-31. Semua perintah dijalankan ulang sendiri oleh auditor.
+Catatan lingkungan: repo hidup — saat audit berjalan, lane lain meng-commit 93aa67c dan menulis dist/pensil + packages/svelte.
+Satu-satunya berkas yang ditulis auditor: bukti/QA-1.txt ini. (dashboard/index.html sempat tertulis ulang oleh `npm run dashboard`,
+lalu dikembalikan persis ke HEAD dengan `git checkout -- dashboard/index.html`.)
+
+Ringkasan angka (dicek ulang):
+  icons/master = 50 svg | icons/meta = 50 json | dist/garis = 350 (7 gaya x 50)
+  katalog = 2450 nama, 2450 unik, 0 duplikat, 24 kategori, kuota persis, 49 batch
+  npm test = 31 lulus / 0 gagal
+
+======================================================================
+T003 — Kerangka monorepo dan perintah kontrak (04)
+======================================================================
+Kriteria: struktur repo + 6 perintah kontrak (validate, build, sheet, originality, dashboard, test) ada dan jalan; build deterministik, cache, filter, gerbang Pro.
+HASIL: PASS (dengan catatan)
+
+Perintah + output asli (ringkas):
+$ npm test
+  ℹ tests 31  ℹ pass 31  ℹ fail 0  (5.56 s)
+
+$ node scripts/build.mjs
+  {"built":0,"skipped":100,"failed":0}            exit=0   (dist garis/regular+solid sudah ada & cocok cache)
+$ node scripts/build.mjs --theme garis --style thin,light,regular,bold,solid,duotone,sharp
+  {"built":35,"skipped":315,"failed":0}           exit=0
+$ find dist/garis -type f | wc -l
+  350
+$ find dist/garis -mindepth 1 -maxdepth 1 -type d | sort
+  bold duotone light regular sharp solid thin   (7)
+
+Determinisme (build bersih ke dua direktori sementara berbeda, CAICON_DIST_DIR/CAICON_CACHE_FILE):
+$ CAICON_DIST_DIR=$A/dist CAICON_CACHE_FILE=$A/cache.json node scripts/build.mjs --theme garis --style thin,light,regular,bold,solid,duotone,sharp
+  {"built":350,"skipped":0,"failed":0}   filesA=350
+$ (sama ke direktori B)
+  {"built":350,"skipped":0,"failed":0}   filesB=350
+  hA=39080913514c9c06799fb1a81e5ecd478bee46f926a269868d94ef7acfa08168
+  hB=39080913514c9c06799fb1a81e5ecd478bee46f926a269868d94ef7acfa08168  -> IDENTIK
+
+Gerbang Pro (folder generator Pro diarahkan ke yang tidak ada):
+$ CAICON_PRO_DIR="C:/Product/tidak-ada" node scripts/build.mjs --style bold
+  CAIcon build: varian Pro diminta (garis/bold), tetapi folder generator Pro ... tidak ditemukan. ...
+  exit=2
+
+Kontrak perintah di package.json: validate, build, sheet, originality, dashboard, dashboard:serve, test — semuanya ada.
+6 perintah kontrak benar-benar jalan (validate/build/sheet/originality/dashboard/test dijalankan di audit ini).
+
+CATATAN/KELEMAHAN T003:
+- "Monorepo": belum ada workspaces di package.json; packages/ baru muncul belakangan (packages/svelte dari lane T030, di luar T003).
+  Kerangka repo nyata = scripts/ dashboard/ icons/ catalog/ tests/ fixtures/. Tipis tapi memenuhi kontrak perintah 04.
+- build TIDAK digerbang oleh validator (lihat bukti probe di bagian KELEMAHAN no.1).
+- dist tidak punya langkah bersih: saat audit, build lane lain menambah dist/pensil (350 berkas) → total dist 700; dashboard ikut menghitung 700.
+
+======================================================================
+T004 — Skema metadata dan aturan master (03)
+======================================================================
+Kriteria: aturan master + skema meta ditegakkan; 24 kategori; contoh valid/invalid.
+HASIL: PASS
+
+$ node -e "import('./scripts/lib/svgrules.mjs')..."  ->  kategori 24, ALLOWED_ELEMENTS path/circle/rect/line/ellipse/title,
+  SHAPE_ELEMENTS 5, MAX_SHAPES 12, SAFE 2..22, KNOWN_FORBIDDEN_ELEMENTS 21 (bukti T004) — dicek ulang: cocok dengan 12-Katalog-2000.md (24 kategori) dan docs/CONTRACTS.md.
+Baca kode: scripts/lib/svgrules.mjs (443 baris) memeriksa root wajib/terlarang, whitelist root, elemen anak, atribut anak terlarang,
+jumlah bentuk 1..12, data-role body|detail, data-depth back|front, area aman [2,22] (termasuk kontrol kurva & cx±r / x+w),
+presisi <=3 desimal, garis lurus kelipatan 0.5, path d (M/L/H/V/C/S/Q/T/A/Z, relatif & absolut, busur).
+validateMeta: name kebab-case + sama dengan nama berkas, category 24, keywords.id/en >=2 unik non-kosong, aliases array string, batch integer > 0.
+
+$ npm run validate
+  {"total":50,"passed":50,"failed":0,"ok":true}   exit=0
+$ node scripts/validate.mjs --master fixtures/bad --meta fixtures/bad/meta --out <tmp>/qa-bad.json
+  {"total":50,"passed":0,"failed":50,"ok":false}  exit=1   (36 svg rusak + 14 meta rusak, semua ditolak)
+$ node scripts/validate.mjs --master fixtures/good --meta fixtures/good/meta --out <tmp>/qa-good.json
+  exit=1; 6/6 gagal HANYA karena "meta tidak ditemukan" (fixtures/good tidak punya meta) -> aturan SVG 6 contoh bagus lolos.
+
+Uji otomatis T004: 14 tes di tests/validate.test.mjs lulus (bagian dari 31/31 npm test).
+
+KELEMAHAN T004 (minor, terbukti probe):
+- Validator tidak menolak atribut anak tak dikenal: <path ... vector-effect="non-scaling-stroke" onclick="x()" stroke-dasharray="2 2"/> -> validateSvg = [] (lolos).
+- <title> ganda diizinkan (tidak dicek duplikat).
+- Kontrak "id dilarang" hanya ditegakkan di root & anak (ok), tetapi atribut anak lain di luar daftar terlarang bebas (mis. stroke-dasharray) — perlu whitelist atribut anak.
+- Aturan "jarak antar garis minimal 2 px" tidak diperiksa mesin (sudah dicatat D-004; manual).
+
+======================================================================
+T005 — validate + contoh SVG rusak sebagai uji
+======================================================================
+Kriteria: kontrak CLI validate (build/validate.json, exit 1 bila gagal, 0 bila kosong), fixtures rusak ditolak, uji otomatis.
+HASIL: PASS
+
+$ npm run validate
+  {"total":50,"passed":50,"failed":0,"ok":true}  exit=0
+$ head build/validate.json -> {"passed":["arrow-down","arrow-left",...50 nama]}
+$ node --test tests/validate.test.mjs  (bagian npm test 31/31, rincian 14 uji T004/T005 lulus)
+Fixture rusak: 36 svg + 14 meta = 50, semuanya ditolak lewat CLI (output di atas), alasan beragam & tepat (viewBox, <g>, transform, area aman, presisi, kelipatan 0.5, jumlah >12, tanpa body, stroke-width, style, fill anak, <text>, <script>, <defs>, data-eye format/range, data-role, atribut root, fill root, circle keluar area, malformed, multi-root, dsb).
+Orphan master/meta: dibuktikan tests/validate.test.mjs (validateAll) — lulus.
+
+CATATAN T005: bukti asli diambil saat icons/meta masih 0 (50 gagal karena meta); sekarang 50/50 lolos. Bukti lama tetap valid sebagai snapshot, tidak diperbarui.
+KELEMAHAN: lihat T004 (atribut anak tak dikenal, title ganda). Selain itu tidak ada.
+
+======================================================================
+T006 — Uji kemiripan path (originality)
+======================================================================
+Kriteria: 0 path identik dengan lucide-static; yang mirip ditinjau; path Lucide tidak pernah ditulis ke repo.
+HASIL: PASS
+
+$ npm run originality
+  {"checked":50,"lucide":2540,"identical":[],"suspect":[]}   exit=0
+$ cat build/originality.json
+  {"checked":50,"lucide":2540,"identical":[],"suspect":[]}
+$ npm test -> 7 uji originality lulus, termasuk "(b) deteksi: path lucide diekstrak SAAT RUNTIME ke direktori sementara -> identical" (menulis tiruan ke os.tmpdir(), bukan ke repo).
+
+Cek aturan keras (hanya nama/label, tanpa menyalin path):
+$ grep -ril lucide (tanpa node_modules) -> hanya dokumen, package.json, scripts/originality.mjs, scripts/lib/normalize-path.mjs,
+  tests/originality.test.mjs, status/A-originality.json, bukti T001/T006/T010-3/T010-4.
+  Tidak ada berkas di icons/, fixtures/, catalog/ yang memuat geometri lucide (originality: identical/suspect kosong).
+  tests/originality.test.mjs hanya memuat path sintetis (d="M3 11 12 3L21 11z" dsb.), bukan path Lucide.
+
+KELEMAHAN T006:
+- Ambang "suspect" Jaccard 0.8 adalah heuristik; 0 suspect pada 50 ikon wajar, tapi tidak ada tinjauan manusia yang tercatat atas ikon "mirip metafora umum" (mis. home/eye) — sesuai 06 "yang mirip ditinjau manusia", untuk batch 1 tidak ada daftar tinjauan eksplisit (suspect kosong).
+- Bukti asli diambil saat 30 master; sekarang 50 (sudah dijalankan ulang, 0/0).
+
+======================================================================
+T007 (di luar lingkup audit, dicek untuk celah) — Dashboard terhubung ke validate dan build
+======================================================================
+$ npm run dashboard
+  {"master":50,"valid":50,"varian":700,"taskBerbukti":9,"task":45,"tanpaBukti":0,"lane":14}  exit=0
+  (varian=700 karena dist saat itu berisi garis 7 gaya + pensil 7 gaya dari lane lain; garis sendiri 350)
+Baca kode dashboard/dashboard.mjs: membaca build/validate.json (passed/failed), memindai dist/<tema>/<gaya> untuk matriks varian,
+  membaca bukti/, TASKS.md, review/, status/*.json, approvals.json. Ya, terhubung ke keluaran validate dan build.
+CATATAN: dashboard hanya MEMBACA; tidak memicu validate/build. Bila build/validate.json hilang, valid=0 tanpa error.
+  Bukti/T007.txt ada dan memuat output nyata (varian 350 saat itu).
+
+======================================================================
+T008 — Lembar review per batch (sheet)
+======================================================================
+Kriteria: review/batch-N.png grid berlabel; kontrak CLI; --themes; tanpa menulis approvals/commit.
+HASIL: PASS (dengan catatan basi pada PNG tema)
+
+$ node scripts/sheet.mjs --batch 1
+  {"batch":1,"icons":50,"names":["home","menu",...,"settings"],"main":{"file":"review/batch-1.png","bytes":90770,"width":1248,"height":692}}  exit=0
+$ ls -la review/
+  batch-1.png 90770 B (1248x692, 5 baris x 10 kolom, judul "CAIcon batch 1 - 50 ikon")
+  batch-1-themes.png 134306 B (596x4322) — BASI: dibuat sebelum build, 420 sel "-", 0 varian
+  batch-99.png 17473 B (sisa uji)
+Kode scripts/sheet.mjs: seleksi batch dari meta -> catalog/names.json -> --names; urutan katalog; grid 10x120px, ikon 84px, label 12px
+  dielipsis; --themes 10x7 per ikon (maks 6), sel 64px, "-" untuk sel kosong; batch kosong -> PNG pesan + exit 0.
+Uji: 4 tes sheet lulus di npm test (termasuk --themes membaca dist dan sel kosong).
+
+LEMAH T008:
+- review/batch-1-themes.png belum diregenerasi setelah meta & dist garis (7 gaya, 350 varian) tersedia → bukti tema basi.
+- review/batch-99.png sisa tes tertinggal di review/ (git-ignored, tapi bising).
+- Bukti T008 mencatat 1 tes gagal (build.test "kontrak SVG tiap gaya" karena regex /style=/) — sudah diperbaiki; sekarang 31/31.
+
+======================================================================
+T009 — Daftar 2.000+ nama sesuai kuota, tanpa duplikat
+======================================================================
+Kriteria: total 2450, kuota per kategori persis 12-Katalog-2000.md, 0 duplikat, nama kebab-case, 50 nama pilot urutan CSV.
+HASIL: PASS
+
+$ node scripts/merge-catalog.mjs
+  {"total":2450,"categories":24,"batches":49,"lastBatch":49}   exit=0
+  (merge gagal-keras bila kuota salah / duplikat / nama buruk / pilot hilang; exit 0 berarti semua cek internal lulus)
+$ node scripts/meta-from-catalog.mjs
+  {"masters":50,"metaWritten":50,"noCatalogEntry":[]}   exit=0
+  sha256 catalog/names.json dan seluruh icons/meta/*.json SEBELUM vs SESUDAH: IDENTIK (tidak ada perubahan isi).
+
+Cek silang independen (node, tanpa mengubah berkas):
+  entries=2450, unique=2450, dupes=0, categories=24, badQuota=[], quotaSum=2450 (sama dengan jumlah kuota di 12-Katalog-2000.md),
+  batch1Count=50, batch1MatchesCsv=true (urutan 07-Daftar-Ikon.csv), batches=49.
+  master=50, meta=50, tiap meta batch=1, name=kategori=batch konsisten dengan catalog/names.json, 0 masalah.
+
+LEMAH T009:
+- part-1..5 ditulis 5 agen berbeda dengan alat verifikasi berbeda (part-4 memakai Node v26.15.1 vs v26.13.0 lain) → bukti tidak seragam,
+  meski merge + cek silang auditor memastikan hasil akhirnya benar.
+- Kualitas bahasa keywords (ID/EN) tidak diuji manusia; hanya syarat panjang/keunikan.
+
+======================================================================
+T010 — Master 50 ikon (batch 1)
+======================================================================
+Kriteria: 50 master sesuai kontrak 03/CONTRACTS, lolos validate, orisinal, terbaca.
+HASIL: PASS (dengan catatan status TASKS.md)
+
+$ ls icons/master/*.svg | wc -l  -> 50
+$ npm run validate -> {"total":50,"passed":50,"failed":0,"ok":true}  (50/50 lolos, termasuk meta)
+$ npm run originality -> identical 0, suspect 0
+$ cat icons/master/*.svg | cek manual auditor: tidak ada transform/style/id/class, root 8 atribut wajib + data-eye, 1..6 bentuk/ikon.
+
+Uji visual (mata auditor + vision_analyze pada review/batch-1.png 1248x692 dan render zoom 12 ikon @140px):
+- Semua 50 sel terisi ikon; label terbaca; tidak ada sel kosong/terpotong; gaya konsisten (stroke 2, ujung bulat, hitam #111).
+- Terbaca sesuai nama untuk mayoritas (home, search, arrow-*, plus, edit, trash, save, copy, download, upload, share, refresh, filter,
+  print, check/info/warning/error/help, lock, eye, user, users, login/logout, bell, mail, chat, file, folder, image, calendar, clock,
+  cart, receipt, settings, chart, more, sort, plus).
+IKON LEMAH (rekomendasi gambar ulang):
+  1. minus  — rect berlubang 16x6 (x4 y9) terbaca seperti slot/tombol/kotak, bukan garis minus; tidak setara plus.
+  2. phone  — hanya kurva + 2 pad kecil; terbaca seperti kabel/stetoskop, bukan gagang telepon.
+  3. link   — dua rect rx=5 tumpang tindih; berpotensi terbaca Venn/3 gelang, persilangan di tengah padat.
+  4. wallet — body 18x12.5 + lipatan atas + klip kanan; mirip tas/koper/kamera.
+  5. more   — tiga rect 2x2 (kotak), bukan titik bulat; kurang halus.
+  6. sort   — dua panah rapat, kepala besar; masih terbaca tapi padat.
+  7. chart  — 3 batang naik tanpa sumbu; bisa terbaca indikator sinyal.
+  8. plus   — silang berongga tebal; berat dibanding minus.
+  (unlock/lock, settings, print dinilai cukup setelah render ulang; kesan "blob" pada render pertama disebabkan auditor lupa atribut stroke — sudah dikoreksi.)
+Semua ikon lolos batas teknis; kelemahan di atas murni mutu visual.
+
+LEMAH T010:
+- TASKS.md: T010 TIDAK dicentang padahal 50 master ada, bukti T010-master-1..5 ada, dan validate 50/50 lolos (T009 & T011 sudah dicentang).
+  Kemungkinan tertinggal saat commit 93aa67c. Status tidak konsisten dengan bukti.
+- 8 ikon lemah di atas belum ada rencana perbaikan/override (T029 belum jalan).
+
+======================================================================
+T011 — Generator garis 7 gaya
+======================================================================
+Kriteria: 7 gaya (thin, light, regular, bold, solid, duotone, sharp) berbeda nyata; kontrak SVG keluaran; deterministik; 350 berkas.
+HASIL: PASS (dengan catatan)
+
+$ npm test -> 6 tes build/garis lulus (7 gaya beda string+piksel; kontrak SVG tiap gaya; build default; determinisme+cache; gerbang Pro; master rusak).
+$ node scripts/build.mjs --theme garis --style thin,light,regular,bold,solid,duotone,sharp -> {"built":35,"skipped":315,"failed":0}
+$ find dist/garis -type f | wc -l -> 350 (7 gaya x 50)
+Cek beda piksel sendiri (dist/garis/<gaya>/home.svg, render resvg 96x96 = 9216 px, vs regular):
+  thin  bytes=336 sha=2fefdb7295 diffpx=1720
+  light bytes=338 sha=c989eae7d4 diffpx=1156
+  regular bytes=316 sha=c29778ac12 diffpx=0
+  bold  bytes=334 sha=71aa2042ec diffpx=1263
+  solid bytes=690 sha=cd188cdcfb diffpx=3114
+  duotone bytes=394 sha=77c37eca48 diffpx=1622
+  sharp bytes=334 sha=db9d6558a8 diffpx=128   (1.39% piksel)
+Semua 7 berbeda nyata secara string; 6 berbeda nyata secara piksel. Determinisme (dua build bersih terpisah) hash pohon IDENTIK (lihat T003).
+
+KELEMAHAN T011:
+- sharp hanya beda 128/9216 px (1.39%) — bedanya hanya linecap/linejoin (butt/miter) + atribut data-style; di ikon bersudut/garis lurus
+  perbedaannya nyaris tak terlihat. Perlu ambang "beda gaya" yang eksplisit di 06-Rencana-Uji.
+- Atribut data-style ditambahkan ke 6 gaya non-regular sebagai pembeda string; ini bukan perbedaan visual. regular = master apa adanya.
+- solid: <mask id="ca-solid-mask"> memakai id yang SAMA untuk semua ikon; bila beberapa SVG di-inline dalam satu halaman,
+  id duplikat → mask bisa saling menimpa. Sebaiknya id unik per ikon (mis. ca-solid-mask-<nama>).
+- duotone memakai fill="var(--ca-accent,currentColor)" — var() tidak dikenali resvg/prerender PNG (hanya browser); pratinjau PNG tidak mewakili.
+- generator hanya memakai parseMaster (bukan validateSvg) → master yang melanggar aturan tapi lolos parse tetap dihasilkan.
+
+======================================================================
+ATURAN KERAS (global)
+======================================================================
+- Lucide: tidak ada path/geometri Lucide di repo (originality 0 identical, 0 suspect; fixtures bersih; tes hanya path sintetis).
+  Nama "lucide" hanya muncul di dokumen, package.json (dependency lucide-static untuk uji), scripts/originality.mjs, normalize-path.mjs, status/, bukti. PASS
+- Secret: tidak ada .env di repo (find . -name '.env*' -> kosong), git log --all --name-only tidak memuat .env/secret/token/approvals,
+  git log -p grep token/api_key/bearer/ghp_/sk- -> kosong. PASS
+- approvals.json: tidak ada (ls gagal; tidak ada di git). PASS
+- TASKS.md GERBANG tidak ada yang dicentang: T020, T022, T024, T026, T028, T045 semua [ ]. Yang dicentang hanya T001, T003-T009, T011. PASS
+- status/ tidak di-commit: git ls-files status -> kosong; status/ ada di .gitignore. PASS
+- review/, build/, dist/ di .gitignore (D-008). PASS (dotenv tidak ada; packages/svelte/.test-tmp sempat ter-commit oleh lane lain — di luar lingkup)
+
+======================================================================
+DAFTAR KELEMAHAN (ringkas, lintas task)
+======================================================================
+1. [BUKTI NYATA] build tidak digerbang validator. Probe: master dengan data-eye hilang, fill="red", stroke-width="9", opacity="0.2",
+   koordinat 1.2345 & di luar area aman -> validate melaporkan 10 pelanggaran, tetapi
+   `node scripts/build.mjs` tetap {"built":2,"skipped":0,"failed":0} exit=0 dan menulis dist/garis/{regular,solid}/badrupa.svg.
+   Rekomendasi: build memanggil validateSvg (atau read build/validate.json) dan menolak/peringatkan master tidak valid.
+2. Validator tidak membatasi atribut anak (onclick, stroke-dasharray, vector-effect lolos) dan mengizinkan <title> ganda. Tambah whitelist.
+3. Aturan "jarak antar garis >= 2 px" tidak dicek mesin (D-004) — untuk 50 master hanya spot-check; tidak ada catatan QA manual formal.
+4. TASKS.md: T010 belum dicentang padahal 50 master + 5 bukti + validate 50/50; status tertinggal.
+5. T003: "monorepo" belum ber-workspaces; packages/ baru dari lane lain; belum ada README struktur.
+6. T011: solid memakai id mask tetap (bentrok saat inline); duotone pakai var() (tak tampil di resvg); sharp beda piksel hanya 1.39%;
+   data-style sebagai pembeda string; 06 belum punya ambang "beda gaya".
+7. T008: review/batch-1-themes.png basi (0 varian, 420 sel "-") walau dist garis 350 sudah ada; batch-99.png sisa tes.
+8. T010 visual: 8 ikon lemah (minus, phone, link, wallet, more, sort, chart, plus) belum ada rencana perbaikan.
+9. dist/ tidak dibersihkan antar build; varian usang/lane lain menumpuk (saat audit total 700 = garis 350 + pensil 350), dashboard ikut menghitung.
+10. T009: bukti 5 part tidak seragam (versi Node & alat verifikasi berbeda); kualitas keywords belum ditinjau manusia.
+11. T007 (di luar lingkup): dashboard hanya membaca keluaran validate/build, tidak memicu; valid=0 diam-diam bila build/validate.json hilang.
+
+Rekomendasi prioritas: (a) gerbang validate di build; (b) whitelist atribut anak validator; (c) id mask unik + ganti var() duotone
+dengan nilai konkret/atribut data; (d) centang T010; (e) regenerasi sheet tema + bersihkan review/; (f) ambang beda gaya di 06;
+(g) gambar ulang minus/phone/link/wallet; (h) build --clean atau bersihkan dist per tema.
+
+KESIMPULAN: 8/8 task dalam lingkup LULUS kriteria yang diminta, dengan 11 kelemahan di atas (tidak ada yang menggagalkan kontrak).

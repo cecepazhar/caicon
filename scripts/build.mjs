@@ -6,6 +6,8 @@
 //   Keluaran: dist/<theme>/<style>/<name>.svg
 //   Cache: build/cache.json (hash master + versi generator + tema/gaya).
 //   Ringkasan stdout: {"built":N,"skipped":N,"failed":N}
+//   Gerbang validasi: master yang gagal validate (build/validate.json bila ada,
+//   atau validasi internal via svgrules) ditolak -> exit 3 (kecuali --force).
 //   Varian Pro yang diminta tanpa folder ../caicon-pro/generators -> exit 2.
 
 import fs from 'node:fs';
@@ -19,6 +21,7 @@ import {
   parseMaster,
   isFreeVariant,
 } from './lib/garis-core.mjs';
+import { validateSvg } from './lib/svgrules.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -28,15 +31,22 @@ const DIST_DIR = path.resolve(process.env.CAICON_DIST_DIR || path.join(ROOT, 'di
 const CACHE_FILE = path.resolve(
   process.env.CAICON_CACHE_FILE || path.join(ROOT, 'build', 'cache.json'),
 );
+const VALIDATE_FILE = path.resolve(
+  process.env.CAICON_VALIDATE_FILE || path.join(ROOT, 'build', 'validate.json'),
+);
 const PRO_DIR = path.resolve(process.env.CAICON_PRO_DIR || path.join(ROOT, '..', 'caicon-pro'));
 const PRO_GEN_DIR = path.join(PRO_DIR, 'generators');
+const EXIT_GATE = 3;
 
-const USAGE = `Pemakaian: node scripts/build.mjs [--theme <t>[,<t>]] [--style <s>[,<s>]] [--names a,b]
+const USAGE = `Pemakaian: node scripts/build.mjs [--theme <t>[,<t>]] [--style <s>[,<s>]] [--names a,b] [--force]
 
   --theme   tema (default: garis). Pilihan: ${THEMES.join(', ')}
   --style   gaya (default: regular,solid untuk tema gratis). Pilihan: ${STYLES.join(', ')}
   --names   daftar nama master dipisah koma (default: semua di icons/master)
+  --force   tetap bangun master yang gagal validasi (gerbang validate dilewati)
 
+Gerbang validasi menolak master yang tercantum di build/validate.json (atau gagal
+validasi internal bila laporan belum ada) dengan exit 3, tanpa menulis dist-nya.
 Varian gratis di repo publik: garis/regular dan garis/solid.
 Varian lain (termasuk tema Pro) membutuhkan generator di ${PRO_GEN_DIR}.`;
 
@@ -60,7 +70,7 @@ function parseList(value, label, allowed) {
 }
 
 function parseArgs(argv) {
-  const opts = { theme: null, style: null, names: null, help: false };
+  const opts = { theme: null, style: null, names: null, help: false, force: false };
   for (let i = 0; i < argv.length; i += 1) {
     let arg = argv[i];
     let value;
@@ -84,6 +94,9 @@ function parseArgs(argv) {
         break;
       case '--names':
         opts.names = takeValue();
+        break;
+      case '--force':
+        opts.force = true;
         break;
       case '--help':
       case '-h':
@@ -124,6 +137,30 @@ function readCache() {
     // cache rusak / belum ada -> mulai kosong
   }
   return { version: 1, entries: {} };
+}
+
+function readValidateReport() {
+  let raw;
+  try {
+    raw = fs.readFileSync(VALIDATE_FILE, 'utf8');
+  } catch {
+    return null;
+  }
+  try {
+    const data = JSON.parse(raw);
+    if (
+      data &&
+      typeof data === 'object' &&
+      data.failed &&
+      typeof data.failed === 'object' &&
+      !Array.isArray(data.failed)
+    ) {
+      return { source: VALIDATE_FILE, failed: data.failed };
+    }
+  } catch {
+    // laporan rusak -> jatuh ke validasi internal
+  }
+  return null;
 }
 
 function writeCache(cache) {
@@ -199,12 +236,12 @@ async function main() {
     generators.set(theme, await loadGenerator(theme, proVariants.length > 0));
   }
 
-  // Baca master; yang tidak lolos parse diabaikan.
+  // Baca master; gerbang validasi menolak yang tidak valid, parseMaster menyaring sisanya.
   const requestedNames = opts.names
     ? [...new Set(opts.names.split(',').map((s) => s.trim()).filter(Boolean))]
     : null;
 
-  const masters = [];
+  const candidates = [];
   if (isDir(MASTER_DIR)) {
     const files = fs
       .readdirSync(MASTER_DIR)
@@ -215,30 +252,68 @@ async function main() {
       if (requestedNames && !requestedNames.includes(name)) continue;
       const full = path.join(MASTER_DIR, file);
       if (!isFile(full)) continue;
-      const content = fs.readFileSync(full, 'utf8');
-      if (!parseMaster(content)) {
-        if (requestedNames) {
-          console.error(`CAIcon build: master ${file} tidak lolos parse, dilewati`);
-        }
-        continue;
-      }
-      masters.push({ name, content });
+      candidates.push({ name, file, content: fs.readFileSync(full, 'utf8') });
     }
   } else if (requestedNames) {
     console.error(`CAIcon build: folder master tidak ada: ${MASTER_DIR}`);
+  }
+
+  // Gerbang validasi: pakai build/validate.json bila ada, jika tidak validasi internal cepat.
+  const report = readValidateReport();
+  const gateSource = report ? report.source : 'validasi internal svgrules';
+  const rejected = [];
+  const allowed = [];
+  for (const c of candidates) {
+    let reasons;
+    if (report) {
+      const entry = Object.prototype.hasOwnProperty.call(report.failed, c.name)
+        ? report.failed[c.name]
+        : null;
+      reasons = entry ? (Array.isArray(entry) && entry.length ? entry : ['tercantum di failed']) : [];
+    } else {
+      reasons = validateSvg(c.content);
+    }
+    if (reasons.length === 0) {
+      allowed.push(c);
+    } else if (opts.force) {
+      console.error(`CAIcon build: --force: master tidak valid tetap dibangun: ${c.name} (${reasons[0]})`);
+      allowed.push(c);
+    } else {
+      rejected.push({ name: c.name, reasons });
+    }
+  }
+  if (rejected.length > 0) {
+    const lines = rejected
+      .map((r) => `  - ${r.name}: ${r.reasons.join('; ')}`)
+      .join('\n');
+    console.error(
+      `CAIcon build: master tidak valid ditolak (${gateSource}):\n${lines}\n` +
+        `Perbaiki master atau jalankan ulang dengan --force untuk memaksa build.`,
+    );
+  }
+
+  const masters = [];
+  for (const c of allowed) {
+    if (!parseMaster(c.content)) {
+      if (requestedNames) {
+        console.error(`CAIcon build: master ${c.file} tidak lolos parse, dilewati`);
+      }
+      continue;
+    }
+    masters.push(c);
   }
 
   let built = 0;
   let skipped = 0;
   let failed = 0;
 
-  // Nama yang diminta tapi master validnya tidak ada dihitung gagal.
+  // Nama yang diminta tapi masternya tidak ada dihitung gagal.
   if (requestedNames) {
-    const found = new Set(masters.map((m) => m.name));
+    const present = new Set(candidates.map((m) => m.name));
     for (const name of requestedNames) {
-      if (!found.has(name)) {
+      if (!present.has(name)) {
         failed += 1;
-        console.error(`CAIcon build: master tidak ditemukan atau tidak valid: ${name}`);
+        console.error(`CAIcon build: master tidak ditemukan: ${name}`);
       }
     }
   }
@@ -314,6 +389,7 @@ async function main() {
   }
 
   console.log(JSON.stringify({ built, skipped, failed }));
+  if (rejected.length > 0) return EXIT_GATE;
   return failed > 0 ? 1 : 0;
 }
 

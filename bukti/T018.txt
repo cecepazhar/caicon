@@ -1,0 +1,16 @@
+T018 - generator tema boneka (verifikasi orkestrator)
+$ cd /c/Product/caicon && node scripts/build.mjs --theme boneka
+{"built":350,"skipped":0,"failed":0}
+$ ls dist/boneka/*/*.svg | wc -l
+350
+$ cd /c/Product/caicon-pro && node --test tests/boneka.test.mjs
+✔ T018: kontrak ekspor & daftar gaya (4.0558ms)
+✔ T018: validitas, determinisme, ukuran, dan atribut per gaya (835.5337ms)
+✔ T018: mata boneka ada di dalam viewBox dan tidak menutupi simbol (365.1182ms)
+✔ T018: 7 gaya berbeda nyata (piksel 96px, ambang 0,5%) (1143.3168ms)
+✔ T018: preview review/boneka.png (10 ikon x 7 gaya berlabel) (159.0632ms)
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+$ ls -l review/boneka.png
+-rw-r--r-- 1 Cecep Azhar 197121 119203 Dec 31 11:24 review/boneka.png

@@ -13,16 +13,16 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 - [x] T009 Daftar 2.000+ nama sesuai kuota, tanpa duplikat
 
 ## Tahap 1 Pilot 50
-- [ ] T010 Master 50 ikon (batch 1)
+- [x] T010 Master 50 ikon (batch 1)
 - [x] T011 Generator garis 7 gaya
-- [ ] T012 Generator dot-bulat dan dot-kotak
-- [ ] T013 Generator neon
-- [ ] T014 Generator pensil dan krayon
+- [x] T012 Generator dot-bulat dan dot-kotak
+- [x] T013 Generator neon
+- [x] T014 Generator pensil dan krayon
 - [ ] T015 Generator kertas
-- [ ] T016 Generator piksel
+- [x] T016 Generator piksel
 - [ ] T017 Generator isometrik
-- [ ] T018 Generator boneka
-- [ ] T019 Ukur ukuran berkas, waktu build, waktu gambar per ikon
+- [x] T018 Generator boneka
+- [x] T019 Ukur ukuran berkas, waktu build, waktu gambar per ikon
 - [ ] T020 GERBANG 1: Cecep menilai 10 tema (lolos / perbaiki / putuskan R1)
 
 ## Tahap 2 Skala 250-2000
@@ -37,9 +37,9 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 - [ ] T029 Override manual untuk hasil generator yang gagal
 
 ## Tahap 3 Paket
-- [ ] T030 Paket Svelte per tema
+- [x] T030 Paket Svelte per tema
 - [ ] T031 Modul Templ per tema
-- [ ] T032 Proyek contoh dan uji tree-shaking
+- [x] T032 Proyek contoh dan uji tree-shaking
 
 ## Tahap 4 Situs
 - [ ] T033 Katalog virtual, pencarian ID/EN, filter

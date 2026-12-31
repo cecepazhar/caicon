@@ -1,0 +1,77 @@
+T032 — Proyek contoh Vite + Svelte 5: uji tree-shaking (hanya 3 ikon diimpor dari @caicon/svelte)
+Repo: C:/Product/caicon | Node v26.13.0 | npm 11.20.0 | bash MSYS | 2026-12-31 10:44:05 SEAST
+Berkas: packages/svelte/example/{package.json,vite.config.js,index.html,src/main.js,src/App.svelte}
+
+
+# 1) Kode contoh: 3 ikon diimpor (Home, Bell, Wallet)
+$ cat src/App.svelte
+<!-- Contoh T032: hanya 3 ikon yang diimpor dari @caicon/svelte. -->
+<script>
+  import { Bell, Home, Wallet } from '@caicon/svelte';
+</script>
+
+<main>
+  <h1>CAIcon — contoh Svelte 5</h1>
+  <ul>
+    <li><Home size={32} color="#0ea5e9" /><span>Beranda</span></li>
+    <li><Bell weight="bold" label="Notifikasi" /><span>Lonceng</span></li>
+    <li><Wallet weight="solid" size={20} /><span>Dompet</span></li>
+  </ul>
+</main>
+
+
+# 2) Instal dependensi contoh + vite build
+$ npm install --prefer-offline
+
+up to date, audited 38 packages in 2s
+
+9 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+$ npm run build
+
+> caicon-svelte-example@0.1.0 build
+> vite build
+
+10.44.13 [vite-plugin-svelte] no Svelte config found at C:/Product/caicon/packages/svelte/example - using default configuration.
+[36mvite v8.4.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 164 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                 0.33 kB │ gzip:  0.24 kB
+dist/assets/index-BzXuN0m1.js  53.37 kB │ gzip: 19.69 kB
+
+[32m✓ built in 880ms[39m
+
+$ ls -la dist/assets
+total 56
+drwxr-xr-x 1 Cecep Azhar 197121     0 Dec 31 10:44 .
+drwxr-xr-x 1 Cecep Azhar 197121     0 Dec 31 10:44 ..
+-rw-r--r-- 1 Cecep Azhar 197121 53372 Dec 31 10:44 index-BzXuN0m1.js
+
+
+# 3) Bukti tree-shaking pada aset dist (grep)
+$ grep -o '"data-icon":`[a-z-]*`' dist/assets/*.js | sort | uniq -c
+      1 "data-icon":`bell`
+      1 "data-icon":`home`
+      1 "data-icon":`wallet`
+
+$ grep -o 'receipt\|settings' dist/assets/*.js | wc -l
+0
+
+
+# 4) Periksa semua 50 nama ikon di aset (hanya 3 yang diimpor punya data-icon)
+$ npm run check:treeshake
+
+> caicon-svelte-example@0.1.0 check:treeshake
+> node check-treeshake.mjs
+
+aset: dist/assets/index-BzXuN0m1.js (53370 byte)
+data-icon di bundel (3): bell=1, home=1, wallet=1
+tanpa data-icon (47): arrow-down arrow-left arrow-right arrow-up calendar cart chart chat check chevron-down clock close copy download edit error eye file filter folder help image info link lock login logout mail menu minus more phone plus print receipt refresh save search settings share sort trash unlock upload user users warning
+kata 'receipt' di bundel: 0, 'settings': 0
+OK: tree-shaking terbukti — hanya 3 ikon yang diimpor ada di bundel.
+

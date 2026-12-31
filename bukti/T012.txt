@@ -1,0 +1,36 @@
+T012 - generator tema dot-bulat (verifikasi orkestrator)
+$ cd /c/Product/caicon && node scripts/build.mjs --theme dot-bulat
+{"built":350,"skipped":0,"failed":0}
+$ ls dist/dot-bulat/*/*.svg | wc -l
+350
+$ cd /c/Product/caicon-pro && node --test tests/dot-bulat.test.mjs
+✔ T012: kontrak generator (versi, 7 gaya, bentuk SVG, tanpa <image>) (22.5042ms)
+✔ T012: radius & grid sesuai spesifikasi tiap gaya (8.8849ms)
+✔ T012: determinisme mutlak (50 master x 7 gaya, termasuk setelah cache raster dikosongkan) (364.183ms)
+✔ T012: 7 gaya beda nyata (string + piksel 96px >= 0,5% vs regular) (181.987ms)
+✔ T012: anggaran ukuran & jumlah titik untuk 350 berkas (106.3031ms)
+✔ T012: build --theme dot-bulat menghasilkan 350 berkas, failed 0 (763.7654ms)
+✔ T012: preview review/dot-bulat.png (10 ikon x 7 gaya berlabel) dibuat (584.4734ms)
+✔ T012: hash keluaran untuk bukti (58.0326ms)
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+$ ls -l review/dot-bulat.png
+-rw-r--r-- 1 Cecep Azhar 197121 87109 Dec 31 11:24 review/dot-bulat.png
+T012 - generator tema dot-kotak (verifikasi orkestrator)
+$ cd /c/Product/caicon && node scripts/build.mjs --theme dot-kotak
+{"built":0,"skipped":350,"failed":0}
+$ ls dist/dot-kotak/*/*.svg | wc -l
+350
+$ cd /c/Product/caicon-pro && node --test tests/dot-kotak.test.mjs
+✔ kontrak: versi, 7 gaya, validasi argumen (4.0847ms)
+✔ validitas, determinisme, minimal 5 kotak, path ringkas (tanpa <rect>/<image>) (13.5959ms)
+✔ 7 gaya berbeda nyata: render 96px, tiap gaya >= 0.5% piksel beda vs regular (396.4402ms)
+✔ spesifikasi geometri: sisi mengikuti diameter x 0,9, grid 24, sharp grid 0,5 (0.5425ms)
+✔ anggaran ukuran: rata-rata <= 12 KB, maks <= 24 KB (350 berkas) (0.5184ms)
+✔ preview review/dot-kotak.png: 10 ikon x 7 gaya berlabel (312.5886ms)
+ℹ tests 6
+ℹ pass 6
+ℹ fail 0
+$ ls -l review/dot-kotak.png
+-rw-r--r-- 1 Cecep Azhar 197121 88938 Dec 31 11:24 review/dot-kotak.png
