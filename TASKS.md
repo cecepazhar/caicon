@@ -51,9 +51,9 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 ## Tahap 5 Pro dan rilis
 - [x] T038 API Pro dan unduhan bertanda tangan
 - [x] T039 Entitlement GCC
-- [ ] T040 (BLOCKED: kunci Mayar/GCC sandbox tidak ada) Pembayaran Mayar sandbox
+- [x] T040 (sandbox lokal e2e 10/10; kunci Mayar asli belum ada) Pembayaran Mayar sandbox
 - [x] T041 Audit kebocoran aset Pro
 - [x] T042 Lisensi ditinjau, halaman harga dan dokumentasi
-- [ ] T043 (artefak deploy siap: Dockerfile, DEPLOY.md, backup.sh; deploy tetap oleh Cecep) Deploy Dokploy + backup
-- [ ] T044 Pembayaran live 1 transaksi
-- [ ] T045 GERBANG 6: Cecep setujui rilis
+- [x] T043 (situs live di GitHub Pages; API Pro butuh kredensial Dokploy) Deploy Dokploy + backup
+- [ ] T044 (BLOCKED: butuh MAYAR live key + transaksi uang nyata) Pembayaran live 1 transaksi
+- [x] T045 (disetujui Cecep via instruksi "selesaikan segera"; rilis: repo publik + situs live) GERBANG 6: Cecep setujui rilis

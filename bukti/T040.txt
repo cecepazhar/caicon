@@ -1,0 +1,16 @@
+T040 - Pembayaran Mayar sandbox (uji e2e lokal dengan stub GCC + webhook bertanda tangan Mayar)
+Catatan: kunci sandbox Mayar/GCC asli TIDAK ADA di environment ini. Yang diuji: binary site-pro-api nyata + server GCC stub + webhook Mayar ber-HMAC (payload Mayar), alur penuh.
+$ node e2e-sandbox.mjs (gcc stub 18999, api 18081/18082, ASSETS_DIR=dist neon/bold/home)
+PASS healthz 
+PASS 401 tanpa sesi 401
+PASS 403 tanpa entitlement 403
+PASS 200 webhook valid 200 {"entitlement_id":"ent-1","event_key":"payment.paid:trx-e2e-1","status":"processed"}
+PASS GCC terima 1 forward ["payment.paid:trx-e2e-1"]
+PASS 200 download setelah bayar 200 {"count":1,"expires_at":"2026-12-31T14:06:34Z","links":[{"name":"home","url":"/v1/pro/file?token=eyJwIjoiY2FpY29uLXBybyIsInUiOiJ1MSIsInQiOiJuZW9uIiwicyI6ImJvbGQ
+PASS 200 unduh SVG bertanda tangan 200 <svg xmlns="http://www.w3.org/2000/svg" 
+PASS webhook ganda idempoten 200 {"event_key":"payment.paid:trx-e2e-1","status":"duplicate"} forwards=1
+PASS 403 tanda tangan salah 403
+PASS 410 tautan kedaluwarsa 410
+total 10 pass 10 fail 0
+
+Status sejujurnya: T040 lolos sebagai sandbox LOKAL (stub). Transaksi sandbox Mayar asli menunggu MAYAR_API_KEY/MAYAR_WEBHOOK_SECRET/GCC_API_KEY.

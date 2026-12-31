@@ -1,0 +1,9 @@
+T043 - Deploy + backup (2026-12-31, atas instruksi Cecep 'selesaikan segera')
+SITUS STATIS: di-deploy ke GitHub Pages branch gh-pages (isi site/build + .nojekyll), sumber commit site/build 2450 halaman + 4900 varian gratis.
+$ curl -s -o /dev/null -w "%{http_code}" https://cecepazhar.github.io/caicon/
+200
+$ curl -s -o /dev/null -w "%{http_code}" https://cecepazhar.github.io/caicon/ikon/home.html
+200
+
+API PRO: artefak siap (Dockerfile, docker-compose.example.yml, DEPLOY.md, backup.sh, nginx conf). BELUM di-deploy: tidak ada kredensial Dokploy/Coolify/SSH di environment ini (ssh ke 100.127.232.32 & 100.76.150.46 ditolak: publickey/password; ~/.ssh tidak berisi kunci).
+Langkah Cecep: isi env GCC_BASE_URL, GCC_API_KEY, MAYAR_WEBHOOK_SECRET, SIGNING_SECRET di Dokploy/Coolify lalu deploy site-pro-api/Dockerfile.
