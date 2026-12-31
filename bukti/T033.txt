@@ -1,0 +1,27 @@
+T033 - situs katalog SvelteKit (verifikasi orkestrator)
+$ cd /c/Product/caicon/site && npm run build
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-static
+  Wrote site to "build"
+  ✔ done
+$ find build -name '*.html' | wc -l
+56
+$ npm test
+✔ icons.json: 2450 nama katalog, 50 tersedia, field wajib lengkap (5.4616ms)
+✔ W1: "rumah" menemukan home (kata kunci ID) (10.5913ms)
+✔ W1: "keranjang" menemukan cart, "house" menemukan home (EN) (17.6461ms)
+✔ W1: alias ikut dicari (0.2559ms)
+✔ W1: pencarian tidak peka huruf besar/kecil dan spasi berlebih (12.7467ms)
+✔ W2: filter kategori bekerja bersama pencarian (2.1211ms)
+✔ W3: computeWindow 2450 ikon hanya merender sel yang terlihat (0.4443ms)
+✔ W4: varian per ikon: 70 slot, tema x gaya (0.3532ms)
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+$ npx vite preview --port 4319 (background) lalu curl
+$ curl -s -o /dev/null -w "%{http_code}" http://localhost:4319/           -> 200
+$ curl -s -o /dev/null -w "%{http_code}" http://localhost:4319/ikon/home.html -> 200
+$ curl -s http://localhost:4319/ikon/home.html | grep -c rumah
+2

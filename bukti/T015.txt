@@ -1,0 +1,17 @@
+T015 - generator tema kertas (verifikasi orkestrator)
+$ cd /c/Product/caicon && node scripts/build.mjs --theme kertas
+{"built":0,"skipped":350,"failed":0}
+$ cd /c/Product/caicon-pro && node --test tests/kertas.test.mjs
+✔ T015: kontrak generator — versi 1.0.0, 7 gaya, 50 master -> 350 varian (2.0774ms)
+✔ T015: tiap gaya memenuhi ciri kertas (1.7072ms)
+✔ T015: semua 350 SVG valid (struktur, id, tanpa <image>, bisa dirender) (1990.6525ms)
+✔ T015: determinisme — keluaran sama walau diulang dan urutan dibalik (85.38ms)
+✔ T015: 7 gaya berbeda nyata (>= 0,5% piksel beda vs regular pada 96 px) (2526.8681ms)
+✔ T015: anggaran ukuran — rata-rata <= 6 KB, maks <= 10 KB (3.357ms)
+✔ T015: integrasi build publik — node scripts/build.mjs --theme kertas = 350 berkas, failed 0 (4304.3086ms)
+✔ T015: pratinjau review/kertas.png — 10 ikon x 7 gaya berlabel (435.8761ms)
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+$ node scripts/measure.mjs (baris kertas)
+"theme": "kertas",   "version": "1.0.0",   "variants": 350,   "avgBytes": 806,   "maxBytes": 1718,   "totalMs": 51,   "msPerIcon": 1,   "msPerVariant": 0.14  },  {   "theme": "piksel",   "version": "1

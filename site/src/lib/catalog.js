@@ -117,3 +117,18 @@ export function filterIcons(icons, { q = '', category = '' } = {}) {
     return matchesQuery(icon, q);
   });
 }
+
+/**
+ * Pure virtual-grid window calculation. Given scroll position, viewport height,
+ * fixed row height, column count and total item count, return the row range and
+ * item slice that must be rendered (plus overscan rows above/below).
+ */
+export function computeWindow({ scrollTop, viewportH, rowH, cols, total, overscan = 2 }) {
+  const safeCols = Math.max(1, cols);
+  const rows = Math.ceil(total / safeCols);
+  const firstRow = Math.max(0, Math.min(rows, Math.floor(Math.max(0, scrollTop) / rowH) - overscan));
+  const lastRow = Math.max(firstRow, Math.min(rows, Math.ceil((Math.max(0, scrollTop) + viewportH) / rowH) + overscan));
+  const startIndex = firstRow * safeCols;
+  const endIndex = Math.min(total, lastRow * safeCols);
+  return { cols: safeCols, rows, firstRow, lastRow, startIndex, endIndex, rendered: endIndex - startIndex };
+}

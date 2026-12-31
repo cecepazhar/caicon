@@ -1,0 +1,16 @@
+T031 - modul Go + Templ tema garis (verifikasi orkestrator)
+$ cd /c/Product/caicon/packages/templ && go test ./...
+ok  	github.com/cecepazhar/caicon/packages/templ	(cached)
+?   	github.com/cecepazhar/caicon/packages/templ/cmd/caicon-templ-gen	[no test files]
+?   	github.com/cecepazhar/caicon/packages/templ/cmd/demo	[no test files]
+ok  	github.com/cecepazhar/caicon/packages/templ/garis	(cached)
+?   	github.com/cecepazhar/caicon/packages/templ/internal/gen	[no test files]
+$ go vet ./...
+$ ls garis | head -5
+arrow-down.templ
+arrow-down_templ.go
+arrow-left.templ
+arrow-left_templ.go
+arrow-right.templ
+$ ls garis | wc -l
+103

@@ -24,8 +24,10 @@ const BAD_SVG_EXPECT = {
   'bad-child-stroke-width.svg': /atribut terlarang di <path>: stroke-width/,
   'bad-child-stroke.svg': /atribut terlarang di <path>: stroke$/,
   'bad-circle-out.svg': /area aman/,
+  'bad-dasharray.svg': /atribut tidak diizinkan di <path>: stroke-dasharray$/,
   'bad-defs.svg': /elemen tidak diizinkan: <defs>/,
   'bad-depth.svg': /data-depth tidak valid/,
+  'bad-double-title.svg': /elemen <title> ganda/,
   'bad-eye-format.svg': /data-eye harus dua angka/,
   'bad-eye-range.svg': /data-eye di luar area aman/,
   'bad-g.svg': /elemen tidak diizinkan: <g>/,
@@ -39,6 +41,7 @@ const BAD_SVG_EXPECT = {
   'bad-no-body.svg': /data-role="body"/,
   'bad-no-role.svg': /data-role="body"/,
   'bad-no-shapes.svg': /minimal 1 elemen bentuk/,
+  'bad-onclick.svg': /atribut tidak diizinkan di <path>: onclick$/,
   'bad-opacity.svg': /atribut terlarang di <path>: opacity/,
   'bad-out-of-bounds.svg': /area aman/,
   'bad-path-missing-d.svg': /wajib punya atribut d/,
@@ -52,8 +55,10 @@ const BAD_SVG_EXPECT = {
   'bad-stroke-width.svg': /stroke-width harus "2"/,
   'bad-style.svg': /atribut terlarang di <path>: style$/,
   'bad-text.svg': /elemen tidak diizinkan: <text>/,
+  'bad-title-element.svg': /elemen <title> tidak boleh punya elemen anak/,
   'bad-too-many.svg': /melebihi maksimal 12/,
   'bad-transform.svg': /atribut terlarang di <path>: transform/,
+  'bad-vector-effect.svg': /atribut tidak diizinkan di <path>: vector-effect$/,
   'bad-viewbox.svg': /viewBox harus "0 0 24 24"/,
 };
 
@@ -181,6 +186,94 @@ test('parsing: komentar, deklarasi XML, dan <title> tidak mengganggu; tag rusak 
   assert.ok(validateSvg('<svg').some((r) => /tidak bisa diparse/.test(r)));
   assert.ok(validateSvg('').some((r) => /tidak bisa diparse/.test(r)));
   assert.ok(validateSvg('<div></div>').some((r) => /root harus <svg>/.test(r)));
+});
+
+// ---------------------------------------------------------------------------
+// Whitelist atribut anak + aturan <title> (QA-1 T004/T005: validator terlalu longgar)
+// ---------------------------------------------------------------------------
+
+test('whitelist atribut anak: onclick, stroke-dasharray, vector-effect, class, dst ditolak', () => {
+  const attrs = [
+    'onclick="alert(1)"',
+    'onload="x()"',
+    'stroke-dasharray="2 2"',
+    'vector-effect="non-scaling-stroke"',
+    'stroke-linecap="butt"',
+    'stroke-linejoin="miter"',
+    'stroke-miterlimit="4"',
+    'fill-opacity="0.2"',
+    'stroke-opacity="0.2"',
+    'pointer-events="none"',
+    'pathLength="10"',
+    'data-foo="bar"',
+    'role="img"',
+    'aria-label="x"',
+    'class="c"',
+    'transform="translate(1 1)"',
+    'style="x"',
+    'opacity="0.5"',
+  ];
+  for (const attr of attrs) {
+    const r = validateSvg(GOOD_SVG_ROOT(`  <path data-role="body" ${attr} d="M4 4h16v16H4z"/>`));
+    const key = attr.split('=')[0];
+    assert.ok(
+      r.some((x) => x.includes(key)),
+      `atribut ${attr} harus ditolak, alasan: ${JSON.stringify(r)}`,
+    );
+  }
+  // Titik masuk lewat elemen lain juga ditolak (bukan cuma <path>).
+  const onRect = validateSvg(GOOD_SVG_ROOT('  <rect data-role="body" x="4" y="4" width="16" height="16" onclick="x()"/>'));
+  assert.ok(onRect.some((r) => /atribut tidak diizinkan di <rect>: onclick/.test(r)));
+  const dashCircle = validateSvg(GOOD_SVG_ROOT('  <circle data-role="body" cx="12" cy="12" r="8" stroke-dasharray="2 2"/>'));
+  assert.ok(dashCircle.some((r) => /atribut tidak diizinkan di <circle>: stroke-dasharray/.test(r)));
+});
+
+test('whitelist atribut anak: atribut yang diizinkan lolos, fill hanya none/currentColor', () => {
+  // Semua atribut whitelist pada elemen yang semestinya.
+  assert.deepEqual(
+    validateSvg(GOOD_SVG_ROOT(
+      [
+        '  <path data-role="body" data-depth="back" fill="none" fill-rule="evenodd" clip-rule="evenodd" d="M4 4h16v16H4z"/>',
+        '  <circle data-role="detail" data-depth="front" cx="12" cy="12" r="1.5" fill="currentColor"/>',
+        '  <rect data-role="detail" x="8" y="8" width="4" height="4" rx="1" ry="1"/>',
+        '  <line data-role="detail" x1="8" y1="12" x2="16" y2="12"/>',
+        '  <ellipse data-role="detail" cx="12" cy="12" rx="2.5" ry="1.5"/>',
+      ].join('\n'),
+    )),
+    [],
+  );
+  // fill selain none/currentColor ditolak; nilai currentColor diterima.
+  for (const badFill of ['fill="red"', 'fill="#000"', 'fill="url(#g)"', 'fill=""']) {
+    const r = validateSvg(GOOD_SVG_ROOT(`  <path data-role="body" ${badFill} d="M4 4h16v16H4z"/>`));
+    assert.ok(r.some((x) => /atribut terlarang di <path>: fill/.test(x)), `${badFill} harus ditolak`);
+  }
+  assert.deepEqual(
+    validateSvg(GOOD_SVG_ROOT('  <path data-role="body" fill="currentColor" d="M4 4h16v16H4z"/>')),
+    [],
+  );
+});
+
+test('<title>: maksimal satu, hanya teks, tanpa atribut, tanpa anak elemen', () => {
+  // Satu title teks biasa: lolos.
+  assert.deepEqual(
+    validateSvg(GOOD_SVG_ROOT('  <title>Rumah</title>\n  <path data-role="body" d="M4 4h16v16H4z"/>')),
+    [],
+  );
+  // Dua title: ditolak.
+  const dup = validateSvg(GOOD_SVG_ROOT(
+    '  <title>satu</title>\n  <title>dua</title>\n  <path data-role="body" d="M4 4h16v16H4z"/>',
+  ));
+  assert.ok(dup.some((r) => /elemen <title> ganda/.test(r)));
+  // Title dengan anak elemen: ditolak (entah elemen diizinkan atau tidak).
+  for (const inner of ['<title>a<tspan>b</tspan></title>', '<title>a<path d="M4 4h16v16H4z"/></title>']) {
+    const r = validateSvg(GOOD_SVG_ROOT(`  ${inner}\n  <path data-role="body" d="M4 4h16v16H4z"/>`));
+    assert.ok(r.some((x) => /elemen <title> tidak boleh punya elemen anak/.test(x)), `${inner} harus ditolak`);
+  }
+  // Title dengan atribut atau tanpa teks: ditolak.
+  const attrTitle = validateSvg(GOOD_SVG_ROOT('  <title id="t">a</title>\n  <path data-role="body" d="M4 4h16v16H4z"/>'));
+  assert.ok(attrTitle.length > 0);
+  const emptyTitle = validateSvg(GOOD_SVG_ROOT('  <title></title>\n  <path data-role="body" d="M4 4h16v16H4z"/>'));
+  assert.ok(emptyTitle.some((r) => /elemen <title> harus berisi teks/.test(r)));
 });
 
 // ---------------------------------------------------------------------------

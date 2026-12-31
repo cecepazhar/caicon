@@ -57,7 +57,10 @@ function charDiff(a, b) {
   return diff;
 }
 
-function makeWorkspace(t, { masters = { 'home.svg': MASTER_HOME, 'box.svg': MASTER_BOX }, withPro = true } = {}) {
+function makeWorkspace(
+  t,
+  { masters = { 'home.svg': MASTER_HOME, 'box.svg': MASTER_BOX }, withPro = true, validateReport = null } = {},
+) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'caicon-test-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const masterDir = path.join(dir, 'masters');
@@ -67,6 +70,11 @@ function makeWorkspace(t, { masters = { 'home.svg': MASTER_HOME, 'box.svg': MAST
   }
   const distDir = path.join(dir, 'dist');
   const cacheFile = path.join(dir, 'build', 'cache.json');
+  const validateFile = path.join(dir, 'build', 'validate.json');
+  if (validateReport !== null) {
+    fs.mkdirSync(path.dirname(validateFile), { recursive: true });
+    fs.writeFileSync(validateFile, JSON.stringify(validateReport), 'utf8');
+  }
   const proDir = path.join(dir, 'fake-pro');
   if (withPro) fs.mkdirSync(path.join(proDir, 'generators'), { recursive: true });
   const env = {
@@ -74,9 +82,10 @@ function makeWorkspace(t, { masters = { 'home.svg': MASTER_HOME, 'box.svg': MAST
     CAICON_MASTER_DIR: masterDir,
     CAICON_DIST_DIR: distDir,
     CAICON_CACHE_FILE: cacheFile,
+    CAICON_VALIDATE_FILE: validateFile,
     CAICON_PRO_DIR: proDir,
   };
-  return { dir, masterDir, distDir, cacheFile, proDir, env };
+  return { dir, masterDir, distDir, cacheFile, validateFile, proDir, env };
 }
 
 function runBuild(args, env) {
@@ -307,8 +316,9 @@ test('T003: master yang tidak lolos parse diabaikan; nama tak ada dihitung gagal
     '<svg viewBox="0 0 24 24"><g><path d="M3 3h18v18H3z"/></g></svg>',
     'utf8',
   );
+  // Master rusak/terlarang ditolak gerbang validasi (exit 3), master valid tetap dibangun.
   const run = runBuild([], ws.env);
-  assert.equal(run.status, 0, run.stderr);
+  assert.equal(run.status, 3, run.stderr);
   assert.deepEqual(run.json, { built: 4, skipped: 0, failed: 0 });
   const files = listFiles(ws.distDir);
   assert.equal(files.length, 4);
@@ -318,4 +328,93 @@ test('T003: master yang tidak lolos parse diabaikan; nama tak ada dihitung gagal
   assert.equal(missing.status, 1);
   assert.deepEqual(missing.json, { built: 0, skipped: 0, failed: 1 });
   assert.match(missing.stderr, /tidak ditemukan/);
+});
+
+// ---------------------------------------------------------------------------
+// Gerbang validasi build (QA-1 kelemahan no.1: build tidak digerbang validator)
+// ---------------------------------------------------------------------------
+
+const BAD_MASTER_ATTR = MASTER_BOX.replace('data-role="body"', 'data-role="body" onclick="alert(1)"');
+const BAD_MASTER_STROKE = MASTER_BOX.replace('data-role="detail"', 'data-role="detail" vector-effect="non-scaling-stroke"');
+
+test('gerbang build: master tidak valid -> exit 3, tidak ada dist untuk nama itu, master valid tetap jadi', (t) => {
+  const ws = makeWorkspace(t, {
+    masters: {
+      'home.svg': MASTER_HOME,
+      'box.svg': MASTER_BOX,
+      'jahat.svg': BAD_MASTER_ATTR,
+      'vektor.svg': BAD_MASTER_STROKE,
+    },
+  });
+  // build/validate.json tidak ada -> validasi internal dari svgrules.
+  assert.equal(fs.existsSync(ws.validateFile), false);
+  const run = runBuild([], ws.env);
+  assert.equal(run.status, 3, `exit 3 diharapkan, stderr=${run.stderr}`);
+  assert.deepEqual(run.json, { built: 4, skipped: 0, failed: 0 });
+  assert.match(run.stderr, /master tidak valid ditolak/);
+  assert.match(run.stderr, /jahat/);
+  assert.match(run.stderr, /onclick/);
+  assert.match(run.stderr, /vektor/);
+  assert.match(run.stderr, /--force/);
+  assert.deepEqual(listFiles(ws.distDir), [
+    'garis/regular/box.svg',
+    'garis/regular/home.svg',
+    'garis/solid/box.svg',
+    'garis/solid/home.svg',
+  ]);
+
+  // --names master tidak valid saja -> exit 3, tidak ada berkas dist sama sekali.
+  const wsOnly = makeWorkspace(t, { masters: { 'jahat.svg': BAD_MASTER_ATTR } });
+  const onlyBad = runBuild(['--names', 'jahat'], wsOnly.env);
+  assert.equal(onlyBad.status, 3, onlyBad.stderr);
+  assert.deepEqual(onlyBad.json, { built: 0, skipped: 0, failed: 0 });
+  assert.deepEqual(listFiles(wsOnly.distDir), []);
+
+  // Master valid tetap jalan normal (exit 0).
+  const wsGood = makeWorkspace(t);
+  const good = runBuild([], wsGood.env);
+  assert.equal(good.status, 0, good.stderr);
+  assert.deepEqual(good.json, { built: 4, skipped: 0, failed: 0 });
+});
+
+test('gerbang build: build/validate.json dipakai bila ada (nama di failed ditolak)', (t) => {
+  const ws = makeWorkspace(t, {
+    validateReport: {
+      passed: ['box'],
+      failed: { home: ['atribut root tidak diizinkan: version'] },
+    },
+  });
+  // home valid secara internal, tetapi tercantum di failed laporan -> ditolak.
+  const run = runBuild([], ws.env);
+  assert.equal(run.status, 3, run.stderr);
+  assert.deepEqual(run.json, { built: 2, skipped: 0, failed: 0 });
+  assert.match(run.stderr, /master tidak valid ditolak/);
+  assert.match(run.stderr, /home/);
+  assert.match(run.stderr, /atribut root tidak diizinkan/);
+  assert.ok(run.stderr.includes(ws.validateFile), 'pesan harus menyebut path build/validate.json');
+  assert.deepEqual(listFiles(ws.distDir), ['garis/regular/box.svg', 'garis/solid/box.svg']);
+});
+
+test('gerbang build: --force membangun master tidak valid dan mencatatnya di pesan', (t) => {
+  const ws = makeWorkspace(t, {
+    masters: { 'home.svg': MASTER_HOME, 'vektor.svg': BAD_MASTER_STROKE },
+  });
+  const forced = runBuild(['--force'], ws.env);
+  assert.equal(forced.status, 0, forced.stderr);
+  assert.deepEqual(forced.json, { built: 4, skipped: 0, failed: 0 });
+  assert.match(forced.stderr, /--force/);
+  assert.match(forced.stderr, /vektor/);
+  assert.deepEqual(listFiles(ws.distDir), [
+    'garis/regular/home.svg',
+    'garis/regular/vektor.svg',
+    'garis/solid/home.svg',
+    'garis/solid/vektor.svg',
+  ]);
+  // Tanpa --force workspace yang sama ditolak exit 3.
+  const ws2 = makeWorkspace(t, {
+    masters: { 'home.svg': MASTER_HOME, 'vektor.svg': BAD_MASTER_STROKE },
+  });
+  const denied = runBuild([], ws2.env);
+  assert.equal(denied.status, 3, denied.stderr);
+  assert.deepEqual(listFiles(ws2.distDir), ['garis/regular/home.svg', 'garis/solid/home.svg']);
 });

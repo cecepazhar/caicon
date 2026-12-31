@@ -1,0 +1,19 @@
+T017 - generator tema isometrik (verifikasi orkestrator)
+Perbaikan: tes OOM (getter .pixels menyalin buffer tiap akses) + sharp dinaikkan 2.7->3.5 agar beda nyata
+$ cd /c/Product/caicon && node scripts/build.mjs --theme isometrik
+{"built":0,"skipped":350,"failed":0}
+$ ls /c/Product/caicon/dist/isometrik/*/*.svg | wc -l
+350
+$ cd /c/Product/caicon-pro && node --test tests/isometrik.test.mjs
+✔ T017: kontrak ekspor (versi 1.0.0, 7 gaya, matrix isometrik) (6.0021ms)
+✔ T017: 50 master x 7 gaya = 350 keluaran valid, deterministik, <= anggaran (308.4287ms)
+✔ T017: 7 gaya berbeda nyata (string + piksel 96px >= 0.5% vs regular) (374.4578ms)
+✔ T017: gaya khusus (solid terisi, duotone accent, sharp tegas, depth back->front) (5.8877ms)
+✔ T017: hasil bervolume (dinding ekstrusi menambah tinta di bawah muka atas) (216.0281ms)
+✔ T017: konten tidak terpotong (tidak ada tinta di tepi kanvas 96px) (304.4093ms)
+✔ T017: preview review/isometrik.png (10 ikon x 7 gaya berlabel) (446.0781ms)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+$ ls -l review/isometrik.png
+-rw-r--r-- 1 Cecep Azhar 197121 262497 Dec 31 11:39 review/isometrik.png

@@ -1,0 +1,11 @@
+T038 + T039 - API Pro Go+Echo + entitlement GCC (stub), verifikasi orkestrator
+Sumber lengkap: C:/Product/caicon-pro/bukti/T038.txt
+T038-T040 - API Pro Go+Echo (verifikasi orkestrator)
+$ cd /c/Product/caicon-pro/site-pro-api && go test ./...
+?   	caicon.pro/site-pro-api/cmd/server	[no test files]
+ok  	caicon.pro/site-pro-api/internal/api	0.082s
+ok  	caicon.pro/site-pro-api/internal/gcc	0.033s
+$ go vet ./...
+Catatan: kunci sandbox Mayar/GCC tidak ada di environment -> verifikasi sandbox nyata BLOCKED (T040).
+
+STATUS: T040 (pembayaran Mayar sandbox) BLOCKED - kunci sandbox MAYAR_WEBHOOK_SECRET/GCC_API_KEY tidak ada di environment.

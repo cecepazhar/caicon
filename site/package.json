@@ -7,7 +7,8 @@
     "generate": "node scripts/generate-icons.mjs",
     "dev": "node scripts/generate-icons.mjs && vite dev",
     "build": "node scripts/generate-icons.mjs && vite build",
-    "preview": "vite preview --port 4319"
+    "preview": "vite preview --port 4319",
+    "test": "node --test tests/"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.10",

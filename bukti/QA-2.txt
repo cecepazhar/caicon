@@ -1,0 +1,117 @@
+QA-2 — Hardening validator + gerbang validate di build (tindak lanjut QA-1 kelemahan no.1 & no.2)
+Pelaksana: subagen dev. Repo: C:/Product/caicon, bash MSYS, Windows 10. Tanggal: 2026-12-31.
+Semua perintah di bawah dijalankan nyata di repo ini; output disalin apa adanya.
+
+RINGKASAN PERUBAHAN
+1. scripts/lib/svgrules.mjs — whitelist atribut anak (CHILD_ALLOWED):
+   d, cx, cy, r, rx, ry, x, y, x1, y1, x2, y2, width, height, points,
+   data-role, data-depth, fill, fill-rule, clip-rule.
+   - Atribut lain ditolak: "atribut tidak diizinkan di <tag>: <attr>"
+     (onclick, onload, class, vector-effect, stroke-dasharray, stroke-linecap, dll).
+   - transform/style/id/class/opacity/filter/stroke/stroke-width tetap pesan lama:
+     "atribut terlarang di <tag>: <attr>".
+   - fill hanya boleh "none" atau "currentColor" (nilai lain: atribut terlarang ... fill).
+   - <title>: maksimal satu per berkas ("elemen <title> ganda (maksimal 1)"),
+     tanpa atribut, tanpa elemen anak, wajib berisi teks.
+2. scripts/build.mjs — gerbang validasi:
+   - Bila build/validate.json ada (bisa di-override CAICON_VALIDATE_FILE), nama di
+     objek "failed" ditolak sebelum dibangun.
+   - Bila tidak ada/rusak, validasi internal cepat via validateSvg() dari
+     scripts/lib/svgrules.mjs.
+   - Master tidak valid: TIDAK ditulis dist-nya, master valid lain tetap dibangun,
+     pesan jelas ke stderr, exit 3. Opsi --force (dicatat di stderr) melewati gerbang.
+3. fixtures/bad/ baru: bad-onclick.svg, bad-dasharray.svg, bad-vector-effect.svg,
+   bad-double-title.svg, bad-title-element.svg.
+4. tests/validate.test.mjs: +3 uji whitelist/title + ekspektasi 5 fixture baru.
+   tests/build.test.mjs: +3 uji gerbang build (internal, validate.json, --force);
+   uji lama "master tidak lolos parse" disesuaikan ke exit 3.
+5. Tidak ada perubahan di icons/, catalog/, docs/, packages/ (perubahan packages/templ,
+   site/ dsb. di working tree berasal dari lane lain, bukan QA-2 ini).
+
+======================================================================
+BUKTI PERINTAH ASLI
+======================================================================
+
+$ npm run validate
+> caicon@0.1.0 validate
+> node scripts/validate.mjs
+
+{"total":50,"passed":50,"failed":0,"ok":true}
+exit=0
+  (50 master nyata tetap lolos setelah validator diperketat.)
+
+$ npm test
+✔ CLI: argumen tidak dikenal -> exit 2 (tidak crash diam-diam) (152.2989ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9735.0613
+  (37 lulus / 0 gagal; sebelumnya 31 lulus. +6 uji baru: 3 validator + 3 build.)
+
+$ node scripts/build.mjs
+{"built":0,"skipped":100,"failed":0}
+exit=0
+  (master valid tetap dibangun/dilewati cache normal, gerbang tidak menolak apa pun.)
+
+======================================================================
+BUKTI KHUSUS: fixture baru & kelemahan QA-1
+======================================================================
+
+$ node -e "import fs from 'node:fs'; import { validateSvg } from './scripts/lib/svgrules.mjs';"
+  bad-onclick.svg       <- ["atribut tidak diizinkan di <path>: onclick"]
+  bad-dasharray.svg     <- ["atribut tidak diizinkan di <path>: stroke-dasharray"]
+  bad-vector-effect.svg <- ["atribut tidak diizinkan di <path>: vector-effect"]
+  bad-double-title.svg  <- ["elemen <title> ganda (maksimal 1)"]
+  bad-title-element.svg <- ["elemen <title> tidak boleh punya elemen anak"]
+
+Probe kelemahan lama QA-1 (satu <path> dengan vector-effect + onclick + stroke-dasharray):
+  validateSvg(...) -> ["atribut tidak diizinkan di <path>: vector-effect",
+                       "atribut tidak diizinkan di <path>: onclick",
+                       "atribut tidak diizinkan di <path>: stroke-dasharray"]
+  (sebelum perbaikan: [] alias lolos).
+
+$ node scripts/validate.mjs --master fixtures/bad --meta fixtures/bad/meta --out <scratch>/qa2-bad.json
+{"total":55,"passed":0,"failed":55,"ok":false}
+exit=1
+  (41 svg rusak + 14 meta rusak; semua ditolak.)
+
+======================================================================
+BUKTI GERBANG BUILD (probe nyata di workspace sementara)
+======================================================================
+Workspace: $T/master/{home.svg, bad.svg}; bad.svg = home.svg + onclick="alert(1)"
+pada <path data-role="body">; build/validate.json tidak ada.
+
+$ CAICON_MASTER_DIR=$T/master CAICON_DIST_DIR=$T/dist CAICON_CACHE_FILE=$T/build/cache.json \
+  CAICON_VALIDATE_FILE=$T/build/validate.json node scripts/build.mjs
+CAIcon build: master tidak valid ditolak (validasi internal svgrules):
+  - bad: atribut tidak diizinkan di <path>: onclick
+Perbaiki master atau jalankan ulang dengan --force untuk memaksa build.
+{"built":2,"skipped":0,"failed":0}
+EXIT=3
+-- isi dist (hanya master valid):
+dist/garis/regular/home.svg
+dist/garis/solid/home.svg
+  (bad.svg tidak punya berkas dist sama sekali.)
+
+$ ... node scripts/build.mjs --force
+CAIcon build: --force: master tidak valid tetap dibangun: bad (...)
+{"built":2,"skipped":0,"failed":0}
+EXIT=0
+
+Catatan: --force melewati gerbang validasi, tetapi parseMaster tetap menyaring master
+yang tidak bisa diparse (mis. onclick ditolak parseMaster; vector-effect lolos parseMaster
+dan dibangun). Uji otomatis build.test.mjs memakai vector-effect untuk membuktikan
+--force benar-benar menghasilkan dist varian master tidak valid.
+
+Uji otomatis gerbang (bagian npm test, semuanya lulus):
+- "gerbang build: master tidak valid -> exit 3, tidak ada dist untuk nama itu,
+   master valid tetap jadi"
+- "gerbang build: build/validate.json dipakai bila ada (nama di failed ditolak)"
+- "gerbang build: --force membangun master tidak valid dan mencatatnya di pesan"
+
+STATUS: SELESAI. npm run validate 50/50 lolos; npm test 37 lulus / 0 gagal;
+node scripts/build.mjs exit 0; kedua kelemahan QA-1 no.1 & no.2 tertutup dan teruji.

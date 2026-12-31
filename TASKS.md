@@ -18,9 +18,9 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 - [x] T012 Generator dot-bulat dan dot-kotak
 - [x] T013 Generator neon
 - [x] T014 Generator pensil dan krayon
-- [ ] T015 Generator kertas
+- [x] T015 Generator kertas
 - [x] T016 Generator piksel
-- [ ] T017 Generator isometrik
+- [x] T017 Generator isometrik
 - [x] T018 Generator boneka
 - [x] T019 Ukur ukuran berkas, waktu build, waktu gambar per ikon
 - [ ] T020 GERBANG 1: Cecep menilai 10 tema (lolos / perbaiki / putuskan R1)
@@ -38,20 +38,20 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 
 ## Tahap 3 Paket
 - [x] T030 Paket Svelte per tema
-- [ ] T031 Modul Templ per tema
+- [x] T031 Modul Templ per tema
 - [x] T032 Proyek contoh dan uji tree-shaking
 
 ## Tahap 4 Situs
-- [ ] T033 Katalog virtual, pencarian ID/EN, filter
+- [x] T033 Katalog virtual, pencarian ID/EN, filter
 - [ ] T034 Halaman detail 70 varian
 - [ ] T035 Panel pengaturan
 - [ ] T036 Salin kode, ekspor SVG/PNG/zip
 - [ ] T037 Uji e2e dan performa
 
 ## Tahap 5 Pro dan rilis
-- [ ] T038 API Pro dan unduhan bertanda tangan
-- [ ] T039 Entitlement GCC
-- [ ] T040 Pembayaran Mayar sandbox
+- [x] T038 API Pro dan unduhan bertanda tangan
+- [x] T039 Entitlement GCC
+- [ ] T040 (BLOCKED: kunci Mayar/GCC sandbox tidak ada) Pembayaran Mayar sandbox
 - [ ] T041 Audit kebocoran aset Pro
 - [ ] T042 Lisensi ditinjau, halaman harga dan dokumentasi
 - [ ] T043 Deploy Dokploy + backup
