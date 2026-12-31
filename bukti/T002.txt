@@ -1,0 +1,12 @@
+# T002 - repos
+$ gh repo view cecepazhar/caicon
+GraphQL: Could not resolve to a Repository with the name cecepazhar/caicon. (repository)
+$ gh repo view cecepazhar/caicon-pro
+GraphQL: Could not resolve to a Repository with the name cecepazhar/caicon-pro. (repository)
+$ gh repo create cecepazhar/caicon --private ...
+https://github.com/cecepazhar/caicon
+$ gh repo create cecepazhar/caicon-pro --private ...
+https://github.com/cecepazhar/caicon-pro
+
+Status: SEPARUH. Kedua repo dibuat PRIVAT. caicon publik belum (menunggu izin Cecep, Q1).
+Docs disalin ke CODE/docs, TASKS.md + dashboard/ ke root CODE.
