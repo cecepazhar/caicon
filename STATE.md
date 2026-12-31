@@ -5,8 +5,8 @@ Source of truth: `TASKS.md` + `bukti/`.
 ## Status: 41/45 task berbukti, 0 tanpa bukti
 Sisa 4 task SEMUA menunggu Cecep/kunci:
 - T040 Pembayaran Mayar sandbox — BLOCKED (kunci MAYAR_WEBHOOK_SECRET, GCC_API_KEY, GCC_BASE_URL tidak ada di env)
-- T043 Deploy Dokploy + backup — artefak siap (Dockerfile, docker-compose.example.yml, DEPLOY.md, backup.sh, nginx conf), eksekusi oleh Cecep
-- T044 Pembayaran live 1 transaksi — butuh T040
+- T043 (DIPERBARUI) situs statis sudah live di GitHub Pages; API Pro belum deploy (tidak ada kredensial Dokploy/SSH di env).
+- T044 Pembayaran live 1 transaksi — BLOCKED: butuh Mayar live key + transaksi uang nyata (butuh keputusan Cecep). — butuh T040
 - T045 GERBANG 6 rilis — persetujuan Cecep
 
 ## Angka terverifikasi
