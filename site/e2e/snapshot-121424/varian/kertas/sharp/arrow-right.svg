@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" data-theme="kertas" data-style="sharp" data-eye="12,12">
+  <g transform="translate(1.25 1.5)" fill="currentColor" stroke="currentColor" opacity="0.3">
+  <path data-role="body" d="M20.5 12 L14 5.5 V10 H3.5 V14 H14 V18.5 Z"/>
+  </g>
+  <g>
+  <path data-role="body" d="M20.5 12 L14 5.5 V10 H3.5 V14 H14 V18.5 Z" fill="#fffefb"/>
+  </g>
+</svg>

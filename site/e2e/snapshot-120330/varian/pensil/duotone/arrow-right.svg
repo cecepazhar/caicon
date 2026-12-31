@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="duotone" data-eye="12,12">
+  <defs>
+    <filter id="paab7wdt" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="paab7wdm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="body" d="M20.49 11.98L13.82 5.33V10.02H3.58V13.98H13.82V18.33"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#paab7wdm)">
+    <g fill="var(--ca-accent,currentColor)" fill-opacity="0.16" stroke="none">
+      <path data-role="body" d="M20.49 11.98L13.82 5.33V10.02H3.58V13.98H13.82V18.33"/>
+    </g>
+    <g filter="url(#paab7wdt)" fill="var(--ca-accent,currentColor)" stroke="none">
+      <path d="M-24.89 0.18L-1.04 24.18L-0.68 23.82L-24.53 -0.18ZM-22.44 0.18L1.32 24.18L1.68 23.82L-22.08 -0.18ZM-20.23 0.18L3.88 24.18L4.24 23.82L-19.87 -0.18ZM-17.26 0.18L6.28 24.18L6.64 23.82L-16.9 -0.18ZM-14.93 0.18L9.04 24.18L9.4 23.82L-14.57 -0.18ZM-12.48 0.18L11.8 24.18L12.16 23.82L-12.12 -0.18ZM-9.76 0.18L13.93 24.18L14.29 23.82L-9.4 -0.18ZM-7.44 0.18L16.88 24.18L17.24 23.82L-7.08 -0.18ZM-4.85 0.18L18.99 24.18L19.35 23.82L-4.49 -0.18ZM-2.13 0.18L21.52 24.18L21.88 23.82L-1.77 -0.18ZM0.11 0.18L24.15 24.18L24.51 23.82L0.47 -0.18ZM3.08 0.18L26.53 24.18L26.89 23.82L3.44 -0.18ZM5.67 0.18L29.57 24.18L29.93 23.82L6.03 -0.18ZM8.15 0.18L31.94 24.18L32.3 23.82L8.51 -0.18ZM10.57 0.18L34.33 24.18L34.69 23.82L10.93 -0.18ZM12.97 0.18L37.14 24.18L37.5 23.82L13.33 -0.18ZM15.7 0.18L39.5 24.18L39.86 23.82L16.06 -0.18ZM18.12 0.18L42 24.18L42.36 23.82L18.48 -0.18ZM20.66 0.18L44.71 24.18L45.07 23.82L21.02 -0.18ZM23.26 0.18L47.42 24.18L47.78 23.82L23.62 -0.18Z"/>
+    </g>
+  </g>
+  <g filter="url(#paab7wdt)" fill="none">
+    <path data-role="body" d="M20.49 11.98L13.82 5.33V10.02H3.58V13.98H13.82V18.33"/>
+  </g>
+</svg>

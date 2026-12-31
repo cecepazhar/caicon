@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" data-style="light" data-eye="9,8">
+  <defs>
+      <filter id="ca-krayon-grain" filterUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="261" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="0.25" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1" numOctaves="2" seed="840" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.1 -0.32" result="p"/>
+      <feComposite in="d" in2="p" operator="in"/>
+      </filter>
+  </defs>
+  <g filter="url(#ca-krayon-grain)">
+  <circle data-role="body" cx="9" cy="8" r="3.5"/>
+  <path data-role="body" d="M2 21 V19.5 C2 16 5 14 9 14 C13 14 16 16 16 19.5 V21 Z"/>
+  <circle data-role="body" cx="17.5" cy="8" r="3"/>
+  <path data-role="detail" d="M17 14 C19.5 14 22 16 22 19.5 V21"/>
+  </g>
+</svg>

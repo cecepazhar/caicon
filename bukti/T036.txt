@@ -1,0 +1,53 @@
+T036 — Salin kode (SVG/Svelte/Templ) + unduh SVG/PNG/zip (W6, W7)
+Sumber: site/src/lib/snippets.js, site/src/lib/zip.js, site/src/lib/png.js, site/src/routes/ikon/[name]/+page.svelte, site/src/routes/+page.svelte
+Status: SELESAI (tanpa dependensi baru; jszip tidak dipakai)
+
+Salin kode (tab di panel "Kode dan unduhan"):
+- SVG  : SVG hasil transformSvg (sama persis dengan pratinjau & unduhan)
+- Svelte: import { Home } from '@caicon/svelte/garis'; <Home size={96} color="#e2e8f0" weight="regular" label="home" /> untuk tema garis tanpa pengaturan yang tidak didukung komponen; tema Pro / rotate / flip / latar / fixedStroke / dotRadius / accent duotone jatuh ke markup <svg> inline (jujur, tidak mengklaim impor komponen)
+- Templ : package komponen + import caicon + garis, templ Home() { @garis.Home(caicon.Props{Size: 96, Color: "#e2e8f0", Weight: "regular", Label: "home"}) }; non-garis memakai markup svg di dalam templ (self-closing diperluas)
+Tombol "Salin kode" menyalin isi tab aktif (navigator.clipboard + fallback execCommand).
+
+Unduh (halaman detail):
+- Unduh SVG: finalSvg (blob image/svg+xml)
+- PNG 64/128/256/512: svgForPng(rawSvg, settings, size) -> Image + canvas -> canvas.toBlob('image/png'); SVG di-transform ke ukuran target lebih dulu agar raster tajam dan identik dengan pratinjau
+- ZIP banyak ikon: di katalog, checkbox "Pilih <nama> untuk zip" per sel + bar "Unduh ZIP (N SVG)" pada tema/gaya aktif; isi zip = <tema>/<gaya>/<nama>.svg. ZIP ditulis sendiri (stored, CRC32, UTF-8, tanggal tetap deterministik) di site/src/lib/zip.js.
+
+$ cd C:/Product/caicon/site && npm test
+✔ W6: pascalCase membuat nama komponen dari nama ikon
+✔ W6: Svelte garis default memakai impor @caicon/svelte/garis + props
+✔ W6: Svelte meneruskan size, strokeWidth, dan mengabaikan strokeWidth untuk solid
+✔ W6: Svelte jatuh ke markup inline untuk tema Pro dan pengaturan yang tidak didukung komponen
+✔ W6: Templ garis memakai komponen Go @garis.<Nama>(caicon.Props{...})
+✔ W6: Templ jatuh ke markup svg yang valid (self-closing diperluas) untuk non-garis
+✔ W6: snippetFor mengembalikan SVG hasil transform dan menolak format asing
+✔ W7: crc32 sesuai nilai rujukan (IEEE) untuk string dan UTF-8
+✔ W7: buildZip menghasilkan arsip ZIP valid (local header, central dir, EOCD)
+✔ W7: buildZip deterministik (dua panggilan menghasilkan byte sama)
+✔ W7: planZipEntries memilih berkas sesuai ikon terpilih dan tema/gaya
+✔ W7: semua ikon tersedia punya 70 varian dan bisa masuk rencana zip tema Pro
+✔ W7: nama berkas zip mengikuti tema, gaya, dan jumlah ikon
+✔ W7: arsip zip dari ikon terpilih memuat semua berkas sesuai pilihan
+ℹ tests 38
+ℹ pass 38
+ℹ fail 0
+
+# validasi silang zip buatan buildZip dengan Python zipfile (2 varian nyata dari dist):
+$ python -c "import zipfile; z=zipfile.ZipFile(r'...\caicon-test.zip'); print(z.namelist()); print(z.testzip()); print(z.read('garis/regular/home.svg')[:60])"
+namelist ['garis/regular/home.svg', 'neon/duotone/bell.svg']
+testzip None
+home starts b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" '
+bell has currentColor True
+
+# verifikasi SSR:
+$ curl -s http://localhost:4319/ikon/home.html | grep -o 'role="tab"' | wc -l
+3
+$ curl -s http://localhost:4319/ikon/home.html | grep -o 'Unduh SVG\|PNG 64\|PNG 512\|Salin kode' | sort | uniq -c
+      1 PNG 512
+      1 PNG 64
+      1 Salin kode
+      1 Unduh SVG
+$ curl -s http://localhost:4319/ | grep -c 'aria-label="Pilih '   # checkbox pilih ikon di grid (hanya sel jendela virtual)
+49
+
+Tidak diuji di lingkungan ini: interaksi klik nyata (canvas PNG, unduhan browser, clipboard) — butuh browser; browser_exec diblokir di sesi unattended ini dan e2e adalah tugas T037 (agen lain). Logika transform/snippet/zip yang dipakai UI dicakup unit test di atas; site/e2e/* milik agen T037.

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" data-theme="kertas" data-style="solid" data-eye="12,12">
+  <defs>
+    <mask id="kertas-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="none">
+        <path data-role="body" d="M11 8H7A4 4 0 0 0 7 16H11"/>
+        <path data-role="body" d="M13 8H17A4 4 0 0 1 17 16H13"/>
+      </g>
+    </mask>
+    <filter id="kertas-sh" filterUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+      <feDropShadow dx="0.45" dy="1.3" stdDeviation="1.1" flood-color="currentColor" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <g filter="url(#kertas-sh)">
+    <g mask="url(#kertas-cut)">
+      <path data-role="body" d="M11 8H7A4 4 0 0 0 7 16H11"/>
+      <path data-role="body" d="M13 8H17A4 4 0 0 1 17 16H13"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line data-role="detail" x1="9" y1="12" x2="15" y2="12"/>
+    </g>
+  </g>
+</svg>

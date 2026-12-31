@@ -14,6 +14,8 @@
     variantUrl,
     computeWindow
   } from '$lib/catalog.js';
+  import { buildZip, planZipEntries, zipFileName } from '$lib/zip.js';
+  import { downloadBlob } from '$lib/png.js';
 
   const CELL_W = 132;
   const ROW_H = 148;
@@ -113,6 +115,61 @@
     if (url && !(tema === 'garis' && gaya === 'regular')) return { kind: 'img', url };
     return { kind: 'inline' };
   }
+
+  // --- W7: select many icons and download a zip of their SVGs ---
+  let selected = $state([]);
+  let zipping = $state(false);
+  let zipMsg = $state('');
+
+  const selectedIcons = $derived(icons.filter((i) => selected.includes(i.name)));
+  const zipPlan = $derived(planZipEntries({ icons: selectedIcons, theme: tema, style: gaya }));
+
+  function toggleSelect(name, checked) {
+    selected = checked ? [...new Set([...selected, name])] : selected.filter((n) => n !== name);
+    zipMsg = '';
+  }
+
+  function clearSelection() {
+    selected = [];
+    zipMsg = '';
+  }
+
+  async function downloadZip() {
+    if (zipping) return;
+    zipping = true;
+    zipMsg = 'Menyiapkan zip…';
+    try {
+      const files = [];
+      const skipped = [];
+      for (const entry of zipPlan) {
+        let text = null;
+        try {
+          const res = await fetch(entry.url);
+          if (res.ok) text = (await res.text()).trim();
+        } catch {
+          text = null;
+        }
+        if (!text) {
+          skipped.push(entry.icon);
+          continue;
+        }
+        files.push({ name: entry.name, data: text });
+      }
+      if (!files.length) {
+        zipMsg = `Tidak ada varian ${tema}/${gaya} yang bisa diunduh untuk pilihan ini.`;
+        return;
+      }
+      const zip = buildZip(files);
+      downloadBlob(new Blob([zip], { type: 'application/zip' }), zipFileName({ theme: tema, style: gaya, count: files.length }));
+      zipMsg =
+        `${files.length} berkas SVG dimasukkan ke zip (${tema}/${gaya})` +
+        (skipped.length ? `; ${skipped.length} dilewati (${skipped.join(', ')}).` : '.');
+    } catch (err) {
+      zipMsg = 'Gagal membuat zip: ' + (err && err.message ? err.message : 'tidak diketahui');
+    } finally {
+      zipping = false;
+    }
+  }
 </script>
 
 <svelte:head>
@@ -202,6 +259,21 @@
   {/if}
 </div>
 
+{#if selected.length > 0}
+  <div class="selection-bar" role="region" aria-label="Pilihan ikon untuk zip">
+    <span><strong>{selected.length}</strong> ikon dipilih · zip varian <em>{tema}/{gaya}</em></span>
+    <div class="selection-actions">
+      <button type="button" class="primary" onclick={downloadZip} disabled={zipping || zipPlan.length === 0}>
+        {zipping ? 'Menyiapkan…' : `Unduh ZIP (${zipPlan.length} SVG)`}
+      </button>
+      <button type="button" onclick={clearSelection} disabled={zipping}>Kosongkan</button>
+    </div>
+    {#if zipMsg}
+      <span class="hint" role="status">{zipMsg}</span>
+    {/if}
+  </div>
+{/if}
+
 {#if filtered.length === 0}
   <div class="empty">
     <p>Tidak ada ikon yang cocok dengan filter ini.</p>
@@ -225,17 +297,27 @@
           {#each visible as icon (icon.name)}
             {@const preview = previewFor(icon)}
             {#if icon.available}
-              <a class="cell" href={`/ikon/${icon.name}`} title={`${icon.name} — ${categoryLabel(icon.category)}`}>
-                <span class="thumb" class:tile={preview.kind === 'img'}>
-                  {#if preview.kind === 'img'}
-                    <img src={preview.url} alt="" width="44" height="44" loading="lazy" decoding="async" />
-                  {:else}
-                    <span class="inline-svg">{@html icon.svgInline}</span>
-                  {/if}
-                </span>
-                <span class="name">{icon.name}</span>
-                <span class="cat">{categoryLabel(icon.category)}</span>
-              </a>
+              <div class="cell-wrap">
+                <label class="pick" title={`Pilih ${icon.name} untuk zip`}>
+                  <input
+                    type="checkbox"
+                    checked={selected.includes(icon.name)}
+                    onchange={(e) => toggleSelect(icon.name, e.currentTarget.checked)}
+                    aria-label={`Pilih ${icon.name} untuk zip`}
+                  />
+                </label>
+                <a class="cell" href={`/ikon/${icon.name}`} title={`${icon.name} — ${categoryLabel(icon.category)}`}>
+                  <span class="thumb" class:tile={preview.kind === 'img'}>
+                    {#if preview.kind === 'img'}
+                      <img src={preview.url} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                    {:else}
+                      <span class="inline-svg">{@html icon.svgInline}</span>
+                    {/if}
+                  </span>
+                  <span class="name">{icon.name}</span>
+                  <span class="cat">{categoryLabel(icon.category)}</span>
+                </a>
+              </div>
             {:else}
               <div class="cell unavailable" title={`${icon.name} — master belum dibuat`}>
                 <span class="thumb placeholder" aria-hidden="true">·</span>
@@ -407,6 +489,64 @@
     border-bottom: 1px solid rgba(38, 49, 73, 0.55);
     border-right: 1px solid rgba(38, 49, 73, 0.35);
     text-align: center;
+  }
+  .cell-wrap {
+    position: relative;
+    height: 148px;
+  }
+  .cell-wrap .cell {
+    height: 100%;
+  }
+  .pick {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: rgba(11, 16, 32, 0.72);
+    border: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .pick input {
+    width: 15px;
+    height: 15px;
+    min-height: auto;
+    padding: 0;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .selection-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: rgba(34, 211, 238, 0.08);
+    font-size: 13px;
+  }
+  .selection-bar em {
+    color: var(--text);
+    font-style: normal;
+  }
+  .selection-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button.primary {
+    background: var(--accent);
+    color: var(--accent-ink);
+    border-color: var(--accent);
+    font-weight: 600;
   }
   a.cell:hover {
     background: var(--panel);

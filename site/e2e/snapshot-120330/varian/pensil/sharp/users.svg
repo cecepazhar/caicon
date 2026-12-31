@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" data-theme="pensil" data-style="sharp" data-eye="9,8">
+  <defs>
+    <filter id="p1licsxet" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="1" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.42" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#p1licsxet)">
+    <circle data-role="body" cx="9.06" cy="7.9" r="3.49"/>
+    <path data-role="body" d="M2.06 20.91V19.49C1.9 16.05 4.91 13.92 8.9 13.98C12.99 14.07 15.98 16.1 15.97 19.54V20.97"/>
+    <circle data-role="body" cx="17.55" cy="7.99" r="2.95"/>
+    <path data-role="detail" d="M17 13.99C19.54 13.97 22.06 16.03 22.03 19.52V21.02"/>
+  </g>
+</svg>

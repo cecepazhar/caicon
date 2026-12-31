@@ -15,6 +15,18 @@
     variantUrl,
     variantCount
   } from '$lib/catalog.js';
+  import {
+    DEFAULT_SETTINGS,
+    PNG_SIZES,
+    ROTATIONS,
+    baseStrokeWidth,
+    dotBaseRadius,
+    dotThemeOf,
+    isStrokeSvg,
+    transformSvg
+  } from '$lib/transform.js';
+  import { SNIPPET_FORMATS, snippetFor } from '$lib/snippets.js';
+  import { downloadBlob, downloadText, exportPngBlob } from '$lib/png.js';
 
   let { data } = $props();
   const icon = $derived(data.icon);
@@ -40,41 +52,114 @@
   const selectedKey = $derived(`${tema}/${gaya}`);
   const selectedUrl = $derived(variantUrl(icon, tema, gaya));
 
-  let code = $state(icon.svgInline ?? '');
-  let codeLoading = $state(false);
-  let copied = $state(false);
-  let copyError = $state('');
+  // --- raw SVG source of the selected variant (server: garis/regular inline, browser: fetch) ---
+  let rawSvg = $state(icon.svgInline ?? '');
+  let rawKey = $state('garis/regular');
+  let rawLoading = $state(false);
   let fetchToken = 0;
+  const svgCache = new Map();
 
-  // Load the SVG source for the selected variant into the code panel.
   $effect(() => {
     const url = selectedUrl;
     const key = selectedKey;
     if (!browser) return;
-    if (!url) {
-      code = icon.svgInline ?? '';
-      codeLoading = false;
+    if (!url || key === 'garis/regular') {
+      rawSvg = icon.svgInline ?? '';
+      rawKey = 'garis/regular';
+      rawLoading = false;
       return;
     }
-    if (key === 'garis/regular') {
-      code = icon.svgInline ?? '';
-      codeLoading = false;
+    if (svgCache.has(url)) {
+      rawSvg = svgCache.get(url);
+      rawKey = key;
+      rawLoading = false;
       return;
     }
     const token = ++fetchToken;
-    codeLoading = true;
+    rawLoading = true;
     fetch(url)
       .then((res) => (res.ok ? res.text() : Promise.reject(new Error('HTTP ' + res.status))))
       .then((text) => {
+        const clean = text.trim();
+        svgCache.set(url, clean);
         if (token !== fetchToken) return;
-        code = text.trim();
-        codeLoading = false;
+        rawSvg = clean;
+        rawKey = key;
+        rawLoading = false;
       })
       .catch(() => {
         if (token !== fetchToken) return;
-        code = icon.svgInline ?? '';
-        codeLoading = false;
+        rawSvg = icon.svgInline ?? '';
+        rawKey = 'garis/regular';
+        rawLoading = false;
       });
+  });
+
+  // --- W5: settings panel state (one source for preview + export) ---
+  let settings = $state({ ...DEFAULT_SETTINGS });
+  let lastKey = 'garis/regular';
+
+  // If the route param changes without remounting (client-side navigation between icons),
+  // restart from the new icon's source instead of the previous icon's SVG.
+  let lastIcon = $state('');
+  $effect(() => {
+    if (icon.name !== lastIcon) {
+      lastIcon = icon.name;
+      rawSvg = icon.svgInline ?? '';
+      rawKey = 'garis/regular';
+      svgCache.clear();
+      settings = { ...DEFAULT_SETTINGS };
+      lastKey = 'garis/regular';
+    }
+  });
+  $effect(() => {
+    // per-variant defaults: a stroke width / dot radius tuned for one variant must not leak to another
+    if (rawKey !== lastKey) {
+      lastKey = rawKey;
+      settings = { ...settings, strokeWidth: null, dotRadius: null };
+    }
+  });
+
+  function update(patch) {
+    settings = { ...settings, ...patch };
+  }
+  function resetSettings() {
+    settings = { ...DEFAULT_SETTINGS };
+  }
+
+  const strokeTheme = $derived(isStrokeSvg(rawSvg));
+  const dotKind = $derived(dotThemeOf(rawSvg));
+  const baseStroke = $derived(baseStrokeWidth(rawSvg));
+  const dotBase = $derived(dotBaseRadius(rawSvg));
+  // Solid dot themes are merged bars, not a dot grid: the radius control does not apply there.
+  const dotApplicable = $derived(dotKind !== null && dotBase !== null);
+
+  const finalSvg = $derived.by(() => {
+    try {
+      return transformSvg(rawSvg, settings);
+    } catch {
+      return rawSvg;
+    }
+  });
+
+  const strokeValue = $derived(settings.strokeWidth ?? baseStroke);
+  const dotValue = $derived(settings.dotRadius ?? dotBase ?? 0.44);
+  const strokeThicknessPx = $derived(
+    settings.fixedStroke && strokeTheme ? Math.round(strokeValue * 100) / 100 : null
+  );
+
+  // --- W6: copy tabs + exports ---
+  let tab = $state('svg');
+  let copiedTab = $state('');
+  let copyError = $state('');
+  let downloadMsg = $state('');
+
+  const snippet = $derived.by(() => {
+    try {
+      return snippetFor(tab, { name: icon.name, theme: tema, style: gaya, svg: finalSvg, settings });
+    } catch {
+      return finalSvg;
+    }
   });
 
   function setParams(patch) {
@@ -93,25 +178,49 @@
     setParams({ tema: isDefault ? null : theme, gaya: isDefault ? null : style });
   }
 
+  async function writeClipboard(text) {
+    if (browser && navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+
   async function copyCode() {
     copyError = '';
     try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(code);
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = code;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      copied = true;
-      setTimeout(() => (copied = false), 1800);
+      await writeClipboard(snippet);
+      copiedTab = tab;
+      setTimeout(() => (copiedTab = ''), 1800);
     } catch {
       copyError = 'Gagal menyalin otomatis. Pilih teks kode lalu Ctrl+C.';
+    }
+  }
+
+  function fileBase() {
+    return `${icon.name}-${tema}-${gaya}`;
+  }
+
+  function downloadSvg() {
+    downloadText(finalSvg, `${fileBase()}.svg`);
+    downloadMsg = `SVG ${fileBase()}.svg diunduh (sesuai pratinjau).`;
+  }
+
+  async function downloadPng(size) {
+    downloadMsg = `Menyiapkan PNG ${size}x${size}…`;
+    try {
+      const blob = await exportPngBlob(rawSvg, settings, size);
+      downloadBlob(blob, `${fileBase()}-${size}.png`);
+      downloadMsg = `PNG ${size}x${size} diunduh.`;
+    } catch (err) {
+      downloadMsg = 'Gagal membuat PNG: ' + (err && err.message ? err.message : 'tidak diketahui');
     }
   }
 </script>
@@ -131,14 +240,13 @@
 
 <section class="head">
   <div class="preview-box">
-    <span class="big-icon" class:tile={tema !== 'garis' || gaya === 'solid'}>
-      {#if selectedUrl && !(tema === 'garis' && gaya === 'regular')}
-        <img src={selectedUrl} alt={`Ikon ${icon.name} tema ${tema} gaya ${gaya}`} width="96" height="96" />
-      {:else}
-        <span class="inline-svg">{@html icon.svgInline}</span>
-      {/if}
+    <div class={`stage${!settings.background ? ' checker' : ''}`} data-preview-size={settings.size}>
+      <span class={`stage-art${rawLoading ? ' loading' : ''}`}>{@html finalSvg}</span>
+    </div>
+    <span class="preview-caption">
+      {themeLabel(tema)} · {styleLabel(gaya)} · {settings.size}px
+      {#if rawLoading}· memuat varian…{/if}
     </span>
-    <span class="preview-caption">{themeLabel(tema)} · {styleLabel(gaya)}</span>
   </div>
 
   <div class="meta">
@@ -178,30 +286,238 @@
   </div>
 </section>
 
-<section class="panel code-panel" aria-label="Kode SVG">
+<!-- W5: settings panel. Preview and every export call transformSvg with these values. -->
+<section class="panel settings" aria-label="Pengaturan ikon">
   <div class="panel-head">
-    <h2>Kode SVG <span class="sub">{themeLabel(tema)} · {styleLabel(gaya)}</span></h2>
-    <div class="code-actions">
-      {#if selectedUrl}
-        <a class="btn" href={selectedUrl} download={`${icon.name}-${tema}-${gaya}.svg`}>Unduh SVG</a>
+    <h2>Pengaturan</h2>
+    <div class="panel-actions">
+      <button type="button" class="btn" onclick={resetSettings}>Atur ulang</button>
+    </div>
+  </div>
+  <p class="legend">
+    Pratinjau dan semua ekspor (SVG, PNG, zip) memakai satu fungsi <code>transformSvg</code> yang sama, jadi hasilnya
+    identik. <code>viewBox</code> selalu tetap <code>0 0 24 24</code>; ukuran hanya mengubah <code>width</code>/<code>height</code>.
+  </p>
+
+  <div class="controls">
+    <fieldset class="ctl">
+      <legend>Warna</legend>
+      <div class="row">
+        <input
+          type="color"
+          aria-label="Warna utama"
+          value={settings.color || '#e2e8f0'}
+          oninput={(e) => update({ color: e.currentTarget.value })}
+        />
+        <code>{settings.color || 'currentColor'}</code>
+      </div>
+      <label class="check">
+        <input
+          type="checkbox"
+          checked={!settings.color}
+          onchange={(e) => update({ color: e.currentTarget.checked ? '' : '#e2e8f0' })}
+        />
+        Pakai currentColor
+      </label>
+    </fieldset>
+
+    <fieldset class="ctl">
+      <legend>Warna kedua (accent duotone)</legend>
+      <div class="row">
+        <input
+          type="color"
+          aria-label="Warna kedua"
+          value={settings.accent || settings.color || '#22d3ee'}
+          oninput={(e) => update({ accent: e.currentTarget.value })}
+        />
+        <code>{settings.accent || (settings.color || 'currentColor')}</code>
+      </div>
+      <label class="check">
+        <input
+          type="checkbox"
+          checked={!settings.accent}
+          onchange={(e) => update({ accent: e.currentTarget.checked ? '' : '#22d3ee' })}
+        />
+        Sama dengan warna utama
+      </label>
+    </fieldset>
+
+    <fieldset class="ctl">
+      <legend>Ukuran</legend>
+      <div class="row">
+        <input
+          type="range"
+          aria-label="Ukuran ikon"
+          min="16"
+          max="256"
+          step="8"
+          value={settings.size}
+          oninput={(e) => update({ size: Number(e.currentTarget.value) })}
+        />
+        <output>{settings.size}px</output>
+      </div>
+    </fieldset>
+
+    <fieldset class="ctl" disabled={!strokeTheme}>
+      <legend>Tebal garis</legend>
+      <div class="row">
+        <input
+          type="range"
+          aria-label="Tebal garis"
+          min="0.5"
+          max="6"
+          step="0.1"
+          value={strokeValue}
+          disabled={!strokeTheme}
+          oninput={(e) => update({ strokeWidth: Number(e.currentTarget.value) })}
+        />
+        <output>{strokeTheme ? Number(strokeValue).toFixed(1) : '—'}</output>
+        <button
+          type="button"
+          class="mini"
+          disabled={!strokeTheme || settings.strokeWidth === null}
+          onclick={() => update({ strokeWidth: null })}>Ikuti gaya</button
+        >
+      </div>
+      <label class="check">
+        <input
+          type="checkbox"
+          checked={settings.fixedStroke}
+          disabled={!strokeTheme}
+          onchange={(e) => update({ fixedStroke: e.currentTarget.checked })}
+        />
+        Garis tidak ikut membesar (tebal tetap{strokeThicknessPx ? ` ${strokeThicknessPx}px` : ''})
+      </label>
+      {#if !strokeTheme}
+        <p class="hint">Tema ini tidak memakai garis (stroke).</p>
       {/if}
-      <button type="button" class="btn primary" onclick={copyCode} disabled={codeLoading}>
-        {copied ? 'Tersalin ✓' : 'Salin SVG'}
+    </fieldset>
+
+    <fieldset class="ctl">
+      <legend>Putar</legend>
+      <div class="row segmented" role="group" aria-label="Putar ikon">
+        {#each ROTATIONS as deg}
+          <button
+            type="button"
+            class={{ active: settings.rotate === deg }}
+            aria-pressed={settings.rotate === deg}
+            onclick={() => update({ rotate: deg })}>{deg}°</button
+          >
+        {/each}
+      </div>
+    </fieldset>
+
+    <fieldset class="ctl">
+      <legend>Balik</legend>
+      <div class="row segmented" role="group" aria-label="Balik ikon">
+        <button type="button" class={{ active: settings.flipH }} aria-pressed={settings.flipH} onclick={() => update({ flipH: !settings.flipH })}>
+          Balik H
+        </button>
+        <button type="button" class={{ active: settings.flipV }} aria-pressed={settings.flipV} onclick={() => update({ flipV: !settings.flipV })}>
+          Balik V
+        </button>
+      </div>
+    </fieldset>
+
+    <fieldset class="ctl">
+      <legend>Latar</legend>
+      <div class="row">
+        <input
+          type="color"
+          aria-label="Warna latar"
+          value={settings.background || '#0b1020'}
+          oninput={(e) => update({ background: e.currentTarget.value })}
+        />
+        <code>{settings.background || 'transparan'}</code>
+      </div>
+      <label class="check">
+        <input
+          type="checkbox"
+          checked={!!settings.background}
+          onchange={(e) => update({ background: e.currentTarget.checked ? '#0b1020' : '' })}
+        />
+        Pakai latar (rect 24×24)
+      </label>
+    </fieldset>
+
+    <fieldset class="ctl" disabled={!dotApplicable}>
+      <legend>Ukuran titik</legend>
+      <div class="row">
+        <input
+          type="range"
+          aria-label="Ukuran titik"
+          min="0.05"
+          max="0.7"
+          step="0.01"
+          value={dotValue}
+          disabled={!dotApplicable}
+          oninput={(e) => update({ dotRadius: Number(e.currentTarget.value) })}
+        />
+        <output>{dotApplicable ? Number(dotValue).toFixed(2) : '—'}</output>
+        <button type="button" class="mini" disabled={!dotApplicable || settings.dotRadius === null} onclick={() => update({ dotRadius: null })}>
+          Ikuti tema
+        </button>
+      </div>
+      {#if dotApplicable}
+        <p class="hint">Radius titik tema {dotKind}; nilai asli {Number(dotBase).toFixed(3)}.</p>
+      {:else if dotKind}
+        <p class="hint">Gaya solid pada tema {dotKind} bukan grid titik, jadi ukuran titik tidak berlaku.</p>
+      {:else}
+        <p class="hint">Hanya berlaku untuk tema dot (dot-bulat, dot-kotak).</p>
+      {/if}
+    </fieldset>
+  </div>
+</section>
+
+<!-- W6: copy SVG / Svelte / Templ + download SVG, PNG 64..512 -->
+<section class="panel code-panel" aria-label="Kode dan unduhan">
+  <div class="panel-head">
+    <h2>Kode <span class="sub">{themeLabel(tema)} · {styleLabel(gaya)}</span></h2>
+    <div class="code-actions">
+      <button type="button" class="btn primary" onclick={copyCode}>
+        {copiedTab === tab ? 'Tersalin ✓' : 'Salin kode'}
       </button>
     </div>
   </div>
+
   {#if isFreeVariant(tema, gaya)}
     <p class="badge free">Free — tema garis, gaya {styleLabel(gaya)}</p>
   {:else}
     <p class="badge pro">Pro — pratinjau {themeLabel(tema)} / {styleLabel(gaya)}</p>
   {/if}
-  {#if codeLoading}
-    <p class="loading">Memuat kode varian…</p>
-  {/if}
   {#if copyError}
     <p class="error" role="alert">{copyError}</p>
   {/if}
-  <pre><code>{code}</code></pre>
+
+  <div class="tabs" role="tablist" aria-label="Format kode">
+    {#each SNIPPET_FORMATS as f}
+      <button
+        type="button"
+        role="tab"
+        id={`tab-${f.id}`}
+        aria-selected={tab === f.id}
+        aria-controls="snippet-code"
+        class={{ active: tab === f.id }}
+        onclick={() => (tab = f.id)}>{f.label}</button
+      >
+    {/each}
+  </div>
+  <div id="snippet-code" class="snippet-pane" role="tabpanel" tabindex="0" aria-labelledby={`tab-${tab}`} data-format={tab}>
+    <pre><code>{snippet}</code></pre>
+  </div>
+
+  <div class="downloads">
+    <h3>Unduh hasil pengaturan</h3>
+    <div class="code-actions">
+      <button type="button" class="btn" onclick={downloadSvg}>Unduh SVG</button>
+      {#each PNG_SIZES as size}
+        <button type="button" class="btn" onclick={() => downloadPng(size)}>PNG {size}</button>
+      {/each}
+    </div>
+    {#if downloadMsg}
+      <p class="hint" role="status">{downloadMsg}</p>
+    {/if}
+  </div>
 </section>
 
 <section class="panel" aria-label="Semua varian">
@@ -210,7 +526,8 @@
     <span class="sub">{total} dari {totalSlots} slot terisi dari dist</span>
   </div>
   <p class="legend">
-    Klik varian yang tersedia untuk mengganti pratinjau dan kode. Slot kosong berarti varian belum ada di <code>dist/</code>.
+    Klik varian yang tersedia untuk mengganti pratinjau dan sumber kode. Slot bertanda <em>belum tersedia</em> memang
+    belum ada di <code>dist/</code>.
   </p>
 
   <div class="variants">
@@ -223,13 +540,10 @@
         </div>
         <div class="style-grid">
           {#each STYLES as s}
-            {@const ok = hasVariant(icon, t.id, s.id)}
-            {#if ok}
+            {#if hasVariant(icon, t.id, s.id)}
               <button
                 type="button"
-                class="slot"
-                class:active={t.id === tema && s.id === gaya}
-                class:tile={t.id !== 'garis' || s.id === 'solid'}
+                class={{ slot: true, active: t.id === tema && s.id === gaya, tile: t.id !== 'garis' || s.id === 'solid' }}
                 onclick={() => selectVariant(t.id, s.id)}
                 title={`${icon.name} — ${t.label} / ${s.label}`}
                 aria-label={`Pilih varian ${t.label} ${s.label}`}
@@ -242,6 +556,7 @@
               <div class="slot empty" aria-disabled="true" title={`${t.label} / ${s.label} belum tersedia`}>
                 <span class="dash" aria-hidden="true">—</span>
                 <span>{s.label}</span>
+                <span class="unavail">belum tersedia</span>
               </div>
             {/if}
           {/each}
@@ -267,11 +582,11 @@
   }
   .head {
     display: grid;
-    grid-template-columns: minmax(160px, 240px) 1fr;
+    grid-template-columns: minmax(200px, 300px) 1fr;
     gap: 20px;
     margin-bottom: 18px;
   }
-  @media (max-width: 700px) {
+  @media (max-width: 760px) {
     .head {
       grid-template-columns: 1fr;
     }
@@ -287,22 +602,34 @@
     border-radius: var(--radius);
     padding: 18px;
   }
-  .big-icon {
+  .stage {
     display: grid;
     place-items: center;
-    width: 120px;
-    height: 120px;
-    color: #e2e8f0;
+    min-width: 240px;
+    min-height: 240px;
+    max-width: 100%;
+    overflow: auto;
+    border-radius: 10px;
+    padding: 8px;
   }
-  .big-icon.tile {
-    background: #eef2f7;
-    border-radius: 14px;
-    color: #0b1020;
+  .stage.checker {
+    background-color: #0e1628;
+    background-image: linear-gradient(45deg, #141d33 25%, transparent 25%), linear-gradient(-45deg, #141d33 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #141d33 75%), linear-gradient(-45deg, transparent 75%, #141d33 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
   }
-  .inline-svg :global(svg) {
-    width: 96px;
-    height: 96px;
+  .stage-art {
     display: block;
+    line-height: 0;
+  }
+  .stage-art.loading {
+    opacity: 0.45;
+  }
+  .stage-art :global(svg) {
+    display: block;
+    max-width: 512px;
+    height: auto;
   }
   .preview-caption {
     font-size: 12px;
@@ -388,10 +715,12 @@
     font-size: 12px;
     font-weight: 500;
   }
+  .panel-actions,
   .code-actions {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: center;
   }
   .btn {
     display: inline-flex;
@@ -436,30 +765,149 @@
     color: #fcd34d;
     border: 1px solid rgba(251, 191, 36, 0.35);
   }
-  .loading,
   .error {
     font-size: 12px;
     margin: 4px 0;
-  }
-  .error {
     color: #fca5a5;
   }
-  pre {
-    margin: 0;
-    background: #0a0f1d;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 12px;
-    overflow: auto;
-    max-height: 260px;
-    font-size: 12.5px;
-    line-height: 1.55;
-    white-space: pre;
+  .hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 6px 0 0;
   }
   .legend {
     color: var(--muted);
     font-size: 13px;
     margin: 0 0 10px;
+  }
+  .controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 10px;
+  }
+  .ctl {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 12px 12px;
+    margin: 0;
+    background: var(--bg-soft);
+    min-width: 0;
+  }
+  .ctl legend {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    padding: 0 4px;
+  }
+  .ctl .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .ctl input[type='range'] {
+    flex: 1 1 120px;
+    accent-color: var(--accent);
+  }
+  .ctl input[type='color'] {
+    width: 44px;
+    height: 32px;
+    padding: 2px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  .ctl output,
+  .ctl code {
+    font-size: 12px;
+    color: var(--text);
+  }
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .mini {
+    padding: 3px 8px;
+    font-size: 11px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .mini:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .segmented {
+    gap: 4px;
+  }
+  .segmented button {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .segmented button.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent);
+    color: var(--accent);
+  }
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin: 6px 0 0;
+  }
+  .tabs button {
+    padding: 6px 12px;
+    font-size: 13px;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    background: var(--bg-soft);
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tabs button.active {
+    background: #0a0f1d;
+    color: var(--text);
+    border-color: var(--line);
+  }
+  pre {
+    margin: 0;
+    background: #0a0f1d;
+    border: 1px solid var(--line);
+    border-radius: 0 10px 10px 10px;
+    padding: 12px;
+    overflow: auto;
+    max-height: 300px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    white-space: pre;
+  }
+  .snippet-pane:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .downloads {
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
+    padding-top: 10px;
+  }
+  .downloads h3 {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
   }
   .variants {
     display: flex;
@@ -526,7 +974,7 @@
     border-color: var(--accent);
   }
   .slot.empty {
-    opacity: 0.4;
+    opacity: 0.55;
     cursor: default;
     background: transparent;
   }
@@ -534,6 +982,12 @@
     color: var(--muted);
     font-size: 16px;
     line-height: 32px;
+  }
+  .slot .unavail {
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+    line-height: 1.2;
   }
   .slot img {
     display: block;

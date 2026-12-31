@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" data-style="solid" data-eye="15.5,14.5">
+  <defs>
+      <filter id="ca-krayon-grain" filterUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="660" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="0.39" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="865" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 -0.35" result="p"/>
+      <feComposite in="d" in2="p" operator="in"/>
+      </filter>
+    <mask id="ca-krayon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g filter="url(#ca-krayon-grain)">
+        <g fill="#ffffff" stroke="none">
+          <path data-role="body" d="M5 3h14v16.5l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/>
+        </g>
+        <g fill="#000000" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path data-role="detail" d="M8 7.5h8"/>
+          <path data-role="detail" d="M8 11h8"/>
+          <path data-role="detail" d="M8 14.5h4.5"/>
+        </g>
+      </g>
+    </mask>
+    <mask id="ca-krayon-out" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <rect x="0" y="0" width="24" height="24" fill="#ffffff"/>
+      <g fill="#000000" stroke="none">
+        <path data-role="body" d="M5 3h14v16.5l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#ca-krayon-mask)">
+    <rect x="0" y="0" width="24" height="24"/>
+  </g>
+  <g mask="url(#ca-krayon-out)" filter="url(#ca-krayon-grain)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path data-role="detail" d="M8 7.5h8"/>
+    <path data-role="detail" d="M8 11h8"/>
+    <path data-role="detail" d="M8 14.5h4.5"/>
+  </g>
+</svg>

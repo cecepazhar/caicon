@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="solid" data-eye="12,9.5">
+  <defs>
+    <filter id="phrio22t" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="phrio22m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <line data-role="body" x1="4.08" y1="6.47" x2="19.81" y2="6.31"/>
+        <line data-role="body" x1="4" y1="11.77" x2="19.89" y2="12.09"/>
+        <line data-role="body" x1="3.97" y1="17.67" x2="19.9" y2="17.36"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#phrio22m)">
+    <g filter="url(#phrio22t)" fill="currentColor" stroke="none">
+      <path d="M-24.88 0.15L-0.94 24.15L-0.62 23.85L-24.56 -0.15ZM-22.72 0.15L1.19 24.15L1.51 23.85L-22.4 -0.15ZM-21.12 0.16L2.97 24.16L3.27 23.84L-20.82 -0.16ZM-18.9 0.16L5.31 24.16L5.61 23.84L-18.6 -0.16ZM-16.57 0.15L7.01 24.15L7.33 23.85L-16.25 -0.15ZM-14.4 0.15L9.48 24.15L9.8 23.85L-14.08 -0.15ZM-12.7 0.16L11.46 24.16L11.76 23.84L-12.4 -0.16ZM-10.2 0.15L13.56 24.15L13.88 23.85L-9.88 -0.15ZM-8.14 0.15L15.77 24.15L16.09 23.85L-7.82 -0.15ZM-5.89 0.15L18.06 24.15L18.38 23.85L-5.57 -0.15ZM-3.65 0.15L20.08 24.15L20.4 23.85L-3.33 -0.15ZM-1.89 0.16L22.26 24.16L22.56 23.84L-1.59 -0.16ZM0.28 0.15L24.21 24.15L24.53 23.85L0.6 -0.15ZM2.11 0.16L26.32 24.16L26.62 23.84L2.41 -0.16ZM4.59 0.15L28.37 24.15L28.69 23.85L4.91 -0.15ZM6.88 0.15L30.36 24.15L30.68 23.85L7.2 -0.15ZM8.91 0.15L32.51 24.15L32.83 23.85L9.23 -0.15ZM10.84 0.15L34.8 24.15L35.12 23.85L11.16 -0.15ZM13.02 0.16L37.25 24.16L37.55 23.84L13.32 -0.16ZM14.92 0.16L39.14 24.16L39.44 23.84L15.22 -0.16ZM17.26 0.15L41.09 24.15L41.41 23.85L17.58 -0.15ZM19.43 0.15L43.32 24.15L43.64 23.85L19.75 -0.15ZM21.32 0.16L45.47 24.16L45.77 23.84L21.62 -0.16ZM23.61 0.16L47.89 24.16L48.19 23.84L23.91 -0.16ZM-24.84 24.15L-0.56 0.15L-0.84 -0.15L-25.12 23.85ZM-20.07 24.14L3.65 0.14L3.35 -0.14L-20.37 23.86ZM-15.31 24.14L8.55 0.14L8.25 -0.14L-15.61 23.86ZM-10.22 24.14L13.75 0.14L13.45 -0.14L-10.52 23.86ZM-5.4 24.15L18.63 0.15L18.35 -0.15L-5.68 23.85ZM-1.03 24.14L22.95 0.14L22.65 -0.14L-1.33 23.86ZM4.29 24.14L27.68 0.14L27.38 -0.14L3.99 23.86ZM8.57 24.15L32.89 0.15L32.61 -0.15L8.29 23.85ZM13.86 24.14L37.57 0.14L37.27 -0.14L13.56 23.86ZM18.46 24.15L42.48 0.15L42.2 -0.15L18.18 23.85ZM23.27 24.14L47.17 0.14L46.87 -0.14L22.97 23.86Z"/>
+    </g>
+  </g>
+  <g filter="url(#phrio22t)" fill="none">
+    <line data-role="body" x1="4.08" y1="6.47" x2="19.81" y2="6.31"/>
+    <line data-role="body" x1="4" y1="11.77" x2="19.89" y2="12.09"/>
+    <line data-role="body" x1="3.97" y1="17.67" x2="19.9" y2="17.36"/>
+  </g>
+</svg>

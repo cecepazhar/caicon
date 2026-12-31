@@ -36,6 +36,7 @@ const VALIDATE_FILE = path.resolve(
 );
 const PRO_DIR = path.resolve(process.env.CAICON_PRO_DIR || path.join(ROOT, '..', 'caicon-pro'));
 const PRO_GEN_DIR = path.join(PRO_DIR, 'generators');
+const PRO_OVERRIDE_DIR = path.join(PRO_DIR, 'overrides');
 const EXIT_GATE = 3;
 
 const USAGE = `Pemakaian: node scripts/build.mjs [--theme <t>[,<t>]] [--style <s>[,<s>]] [--names a,b] [--force]
@@ -171,6 +172,25 @@ function writeCache(cache) {
   const tmp = `${CACHE_FILE}.tmp`;
   fs.writeFileSync(tmp, body, 'utf8');
   fs.renameSync(tmp, CACHE_FILE);
+}
+
+// Override manual: caicon-pro/overrides/<tema>/<nama>-<gaya>.svg dipakai apa adanya.
+// Dianggap lolos validasi minimal bila tidak kosong, berisi <svg, dan viewBox="0 0 24 24".
+function readOverride(theme, style, name) {
+  const file = path.join(PRO_OVERRIDE_DIR, theme, `${name}-${style}.svg`);
+  if (!isFile(file)) return null;
+  let content;
+  try {
+    content = fs.readFileSync(file, 'utf8');
+  } catch (err) {
+    return { file, error: `tidak bisa dibaca: ${err.message}` };
+  }
+  if (content.trim() === '') return { file, error: 'berkas kosong' };
+  if (!content.includes('<svg')) return { file, error: 'tidak berisi <svg' };
+  if (!/viewBox\s*=\s*["']0 0 24 24["']/.test(content)) {
+    return { file, error: 'viewBox="0 0 24 24" tidak ada' };
+  }
+  return { file, content };
 }
 
 async function loadGenerator(theme, needsPro) {
@@ -327,7 +347,14 @@ async function main() {
       for (const master of masters) {
         const outRel = `${theme}/${style}/${master.name}.svg`;
         const outAbs = path.join(DIST_DIR, theme, style, `${master.name}.svg`);
-        const key = sha256(`${outRel}\0${gen.version}\0${master.content}`);
+        const override = readOverride(theme, style, master.name);
+        if (override && override.error) {
+          failed += 1;
+          console.error(`CAIcon build: override tidak valid: ${override.file} (${override.error})`);
+          continue;
+        }
+        const overrideHash = override ? sha256(override.content) : '';
+        const key = sha256(`${outRel}\0${gen.version}\0${master.content}\0${overrideHash}`);
         const entry = cache.entries[key];
 
         // Cache hit: master + versi generator sama dan berkas dist utuh -> lewati.
@@ -343,7 +370,13 @@ async function main() {
         }
 
         try {
-          const out = gen.generate(master.content, style);
+          let out;
+          if (override) {
+            console.error(`CAIcon build: override dipakai: ${override.file}`);
+            out = override.content;
+          } else {
+            out = gen.generate(master.content, style);
+          }
           if (typeof out !== 'string' || out.trim() === '') {
             throw new Error('generator mengembalikan string kosong');
           }

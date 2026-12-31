@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" data-theme="kertas" data-style="sharp" data-eye="12,9.5">
+  <g transform="translate(1.25 1.5)" fill="currentColor" stroke="currentColor" opacity="0.3">
+  <line data-role="body" x1="4" y1="6.5" x2="20" y2="6.5"/>
+  <line data-role="body" x1="4" y1="12" x2="20" y2="12"/>
+  <line data-role="body" x1="4" y1="17.5" x2="20" y2="17.5"/>
+  </g>
+  <g>
+  <line data-role="body" x1="4" y1="6.5" x2="20" y2="6.5" fill="#fffefb"/>
+  <line data-role="body" x1="4" y1="12" x2="20" y2="12" fill="#fffefb"/>
+  <line data-role="body" x1="4" y1="17.5" x2="20" y2="17.5" fill="#fffefb"/>
+  </g>
+</svg>

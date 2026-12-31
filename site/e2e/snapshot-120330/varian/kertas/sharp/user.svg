@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" data-theme="kertas" data-style="sharp" data-eye="12,7.5">
+  <g transform="translate(1.25 1.5)" fill="currentColor" stroke="currentColor" opacity="0.3">
+  <circle data-role="body" cx="12" cy="7.5" r="3.5"/>
+  <path data-role="body" d="M4 21 V19.5 C4 15.5 7.5 13.5 12 13.5 C16.5 13.5 20 15.5 20 19.5 V21 Z"/>
+  </g>
+  <g>
+  <circle data-role="body" cx="12" cy="7.5" r="3.5" fill="#fffefb"/>
+  <path data-role="body" d="M4 21 V19.5 C4 15.5 7.5 13.5 12 13.5 C16.5 13.5 20 15.5 20 19.5 V21 Z" fill="#fffefb"/>
+  </g>
+</svg>

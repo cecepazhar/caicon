@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" data-theme="neon" data-style="sharp" data-eye="12,15.5">
+  <defs>
+    <filter id="ca-neon-glow" filterUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.79" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#ca-neon-glow)" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter" opacity="0.48">
+    <rect data-role="body" x="3.5" y="5" width="17" height="15.5"/>
+    <line data-role="detail" x1="3.5" y1="9.5" x2="20.5" y2="9.5"/>
+    <line data-role="detail" x1="8" y1="2.5" x2="8" y2="7"/>
+    <line data-role="detail" x1="16" y1="2.5" x2="16" y2="7"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">
+    <rect data-role="body" x="3.5" y="5" width="17" height="15.5"/>
+    <line data-role="detail" x1="3.5" y1="9.5" x2="20.5" y2="9.5"/>
+    <line data-role="detail" x1="8" y1="2.5" x2="8" y2="7"/>
+    <line data-role="detail" x1="16" y1="2.5" x2="16" y2="7"/>
+  </g>
+</svg>

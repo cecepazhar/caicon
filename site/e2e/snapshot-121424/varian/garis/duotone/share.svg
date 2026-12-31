@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-style="duotone" data-eye="12,12">
+  <circle data-role="body" cx="5" cy="12" r="2.5" fill="var(--ca-accent,currentColor)" fill-opacity="0.25"/>
+  <circle data-role="body" cx="18" cy="5.5" r="2.5" fill="var(--ca-accent,currentColor)" fill-opacity="0.25"/>
+  <circle data-role="body" cx="18" cy="18.5" r="2.5" fill="var(--ca-accent,currentColor)" fill-opacity="0.25"/>
+  <path data-role="detail" d="M7 10.5L16 7"/>
+  <path data-role="detail" d="M7 13.5L16 17"/>
+</svg>

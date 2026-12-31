@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="regular" data-eye="6,6">
+  <defs>
+    <filter id="p1t6zzost" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="77" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#p1t6zzost)">
+    <path data-role="body" d="M9.15 4.2H14.9V8.83H19.81V14.95H15.12V19.93H8.98V14.92H4.05V8.94H8.88"/>
+  </g>
+</svg>

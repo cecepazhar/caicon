@@ -1,0 +1,54 @@
+T034 — Halaman detail ikon 70 varian (W4)
+Sumber: site/src/routes/ikon/[name]/+page.svelte, site/src/lib/catalog.js, site/scripts/generate-icons.mjs (tidak diubah)
+Status: SELESAI
+
+$ cd C:/Product/caicon && find dist -name '*.svg' | wc -l
+3500
+
+$ cd C:/Product/caicon/site && npm run build
+generated site\src\lib\icons.json: 2450 icons, 50 available, 3500 variant files copied, 24 categories, 544.6 KB
+vite v7.3.8 building ssr environment for production...
+✓ built in 3.62s
+> Using @sveltejs/adapter-static
+  Wrote site to "build"
+  ✔ done
+(exit 0; peringatan hanya dari berkas lama: +layout.svelte class:, +page.svelte filterKey/tabindex, root.svelte @const)
+
+$ find build -name '*.html' | wc -l
+56
+
+# server pratinjau: npx vite preview --port 4319 --strictPort
+$ curl -s -o /dev/null -w "GET /ikon/home.html -> %{http_code}\n" http://localhost:4319/ikon/home.html
+GET /ikon/home.html -> 200
+
+$ curl -s http://localhost:4319/ikon/home.html -o h.html
+$ grep -o 'class="slot[^"]*"' h.html | wc -l
+70
+$ grep -o '<img src="/varian/' h.html | wc -l          # slot terisi dari dist/<tema>/<gaya>/<nama>.svg
+70
+$ grep -o 'class="slot  empty"' h.html | wc -l         # slot kosong untuk 50 ikon pilot: 0
+0
+$ grep -o 'belum tersedia' h.html | wc -l              # teks penanda ada di legenda + cabang slot kosong
+1
+$ grep -o 'belum tersedia' build/_app/immutable/nodes/*.js | sort | uniq -c
+      1 build/_app/immutable/nodes/2.Crgtxmvq.js:belum tersedia
+      4 build/_app/immutable/nodes/5.B50FOvTM.js:belum tersedia   <- halaman detail: legenda + title + label slot kosong
+      1 build/_app/immutable/nodes/7.DYQUWcOU.js:belum tersedia
+$ grep -o '>\(Thin\|Light\|Regular\|Bold\|Solid\|Duotone\|Sharp\)<' h.html | sort -u | wc -l
+7
+$ grep -c 'Kata kunci Indonesia' h.html ; grep -c 'Kata kunci Inggris' h.html
+1
+1
+$ ls build/varian
+boneka  dot-bulat  dot-kotak  garis  isometrik  kertas  krayon  neon  pensil  piksel
+$ grep -o '<svg[^>]*width="96"[^>]*>' h.html | head -1
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-eye="12,12" width="96" height="96">
+
+Isi halaman (SSR):
+- nama ikon, kategori (label + id), batch, jumlah varian "70 / 70"
+- kata kunci Indonesia, kata kunci Inggris, alias (blok alias bersyarat: 50 ikon pilot belum punya alias, jadi tidak tampil)
+- 70 slot = 10 tema x 7 gaya; tiap slot terisi <img src="/varian/<tema>/<gaya>/<nama>.svg"> + label gaya, atau div.slot.empty berisi "belum tersedia" bila varian tidak ada di dist
+- kode salin SVG (tab SVG) untuk varian terpilih; master garis/regular = isi tab SVG default
+- pemilihan varian tersimpan di URL (?tema=…&gaya=…), fallback ke garis/regular bila varian tidak tersedia
+
+Catatan: 50 ikon pilot semuanya punya 70 varian (3500 berkas), sehingga cabang "belum tersedia" tidak muncul di halaman nyata; ditutup oleh unit test struktur data (site/tests/catalog.test.mjs W4) dan verifikasi string pada bundel di atas.

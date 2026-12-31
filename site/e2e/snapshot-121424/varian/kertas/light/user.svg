@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" data-theme="kertas" data-style="light" data-eye="12,7.5">
+  <defs>
+    <filter id="kertas-sh" filterUnits="userSpaceOnUse" x="-4" y="-4" width="32" height="32">
+      <feDropShadow dx="0.35" dy="1" stdDeviation="0.9" flood-color="currentColor" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  <g filter="url(#kertas-sh)">
+  <circle data-role="body" cx="12" cy="7.5" r="3.5" fill="#f8f1e0"/>
+  <path data-role="body" d="M4 21 V19.5 C4 15.5 7.5 13.5 12 13.5 C16.5 13.5 20 15.5 20 19.5 V21 Z" fill="#f8f1e0"/>
+  </g>
+</svg>

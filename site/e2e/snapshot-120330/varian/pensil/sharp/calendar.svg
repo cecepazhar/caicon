@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" data-theme="pensil" data-style="sharp" data-eye="12,15.5">
+  <defs>
+    <filter id="pippbzdt" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.42" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#pippbzdt)">
+    <rect data-role="body" x="3.57" y="5.07" width="17.01" height="15.46"/>
+    <line data-role="detail" x1="3.51" y1="9.51" x2="20.47" y2="9.44"/>
+    <line data-role="detail" x1="7.95" y1="2.43" x2="8.03" y2="6.96"/>
+    <line data-role="detail" x1="16.01" y1="2.42" x2="15.9" y2="6.96"/>
+  </g>
+</svg>

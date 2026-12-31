@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="regular" data-eye="12,12">
+  <defs>
+    <filter id="p1rln840t" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="60" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#p1rln840t)">
+    <path data-role="body" d="M10 5.88V2.7h3.94V5.9h0.85l1.95 -2l3.15 2.99l-2.02 2.01v0.97h3.62v4.2H17.93v1.1l1.98 1.8l-3.05 2.9l-2.09 -2.21h-1.05v3.46h-3.93V18.03h-0.82l-1.84 2.2l-2.99 -2.8l1.81 -2.04v-1.21H2.4v-3.84H6.11V9.09L4.21 7.14l3.11 -2.9l2.03 2.14"/>
+    <circle data-role="detail" cx="11.89" cy="12.22" r="3.02"/>
+  </g>
+</svg>

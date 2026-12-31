@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" shape-rendering="crispEdges" data-theme="piksel" data-style="duotone" data-eye="9,14">
+  <path d="M7 2h14v2h-14zM7 4h2v4h-2zM19 4h2v14h-2zM2 6h5v2h-5zM9 6h7v2h-7zM2 8h2v14h-2zM14 8h2v14h-2zM16 16h3v2h-3zM4 20h10v2h-10z"/>
+  <path fill="var(--ca-accent,currentColor)" d="M6 1h16v1h-16zM6 2h1v4h-1zM21 2h1v17h-1zM9 4h10v1h-10zM1 5h5v1h-5zM9 5h8v1h-8zM18 5h1v11h-1zM1 6h1v17h-1zM16 6h1v10h-1zM4 8h10v1h-10zM4 9h1v11h-1zM13 9h1v11h-1zM17 15h1v1h-1zM16 18h5v1h-5zM5 19h8v1h-8zM16 19h1v4h-1zM2 22h14v1h-14z"/>
+</svg>

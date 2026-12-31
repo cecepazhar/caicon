@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="bold" data-eye="12,12">
+  <defs>
+    <filter id="pys4gyvt" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#pys4gyvt)">
+    <path data-role="body" d="M1.93 11.98C4.86 6.58 8.62 3.72 11.74 4.14C15.58 3.94 19.01 6.32 21.96 11.92C18.75 17.49 15.7 19.75 11.71 20.29C8.43 19.95 4.7 17.65 1.82 12.29"/>
+    <circle data-role="detail" cx="11.7" cy="12.3" r="4"/>
+  </g>
+</svg>

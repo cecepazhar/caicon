@@ -1,0 +1,130 @@
+T037 — Uji e2e dan performa situs CAIcon (W1-W7)
+Waktu       : 2026-12-31 12:15-12:20 WIB (UTC+7)
+Mesin       : Windows, Node v26.13.0, Microsoft Edge 159 (playwright-core 1.66.1, tanpa unduh browser Chromium)
+Build diuji : site/build 2026-12-31 12:04:39, index.html sha256 ddb2b2840a4523ecdbb5d27043245f364fda2bd0bfb9547b5232d8696b1ea015
+              disalin ke site/e2e/snapshot-121424 (50 file ikon/*.html, 3500 SVG varian, 5 halaman statis + 404)
+Alasan snapshot: site/build dibangun ulang agen lain saat pengujian berjalan (hash berubah), jadi uji dijalankan pada salinan beku.
+Server      : node tests/e2e/static-server.mjs e2e/snapshot-121424 4342
+              (server statis: clean URL /harga -> harga.html, plus gzip untuk tipe teks seperti hosting statis produksi)
+Perintah    :
+  cd C:/Product/caicon/site && BASE_URL=http://127.0.0.1:4342 node tests/e2e/e2e.mjs
+  cd C:/Product/caicon/site && BASE_URL=http://127.0.0.1:4342 node tests/perf/perf.mjs
+
+RINGKASAN:
+  e2e  : 7/8 PASS, 1 FAIL (c)
+  perf : 3/3 PASS
+
+TEMUAN / CATATAN:
+1. FAIL c (W4, URL literal diminta): /ikon/home.html -> HTTP 200 dan HTML SSR berisi konten, tetapi setelah hidrasi SvelteKit menampilkan h1 "404" / 'Ikon "home.html" belum tersedia di katalog publik.' karena parameter [name] = "home.html". URL bersih /ikon/home (URL yang dipakai semua link situs) normal: h1 home, kata kunci rumah/beranda + house/home/main, 70 slot varian, 70/70 terisi. Pada hosting statis yang hanya menyajikan berkas .html apa adanya (mis. python -m http.server), /ikon/home.html akan tampil 404 setelah hidrasi; perlu perbaikan routing/format atau redirect .html -> clean URL di hosting.
+2. Catatan 4G (g3): PASS diukur dengan gzip aktif (transfer total ~124,8 KB; chunk ikon 566 KB terdekode menjadi 62,6 KB). Tanpa kompresi, total decoded ~740 KB -> pada 1,6 Mbps butuh ~3,7 detik hanya untuk transfer, jadi hosting WAJIB mengaktifkan gzip/brotli (default di Cloudflare/Netlify/Vercel).
+3. Beranda default hanya menampilkan 50 ikon yang sudah punya master; katalog 2.450 nama diakses lewat ?semua=1. Bukti virtualisasi: 63 sel dirender dari 2450 (761 node DOM), saat scroll hanya 81-90 sel, 60 jendela berbeda teramati, rata-rata frame 16,85 ms, 0 frame > 50 ms.
+4. e2e tambahan: W5 (pengaturan warna/putar/balik/ukuran/tebal tetap/latar mengubah pratinjau; ekspor SVG sama dengan snippet; PNG 256 tetap 256x256) PASS. W7 (zip 2 ikon berisi garis/regular/home.svg + garis/regular/menu.svg, keduanya SVG valid) PASS.
+5. Clipboard: Chromium Windows mengubah line ending LF -> CRLF saat dibaca kembali; isi clipboard dibandingkan setelah normalisasi CRLF dan identik dengan isi panel untuk ketiga tab (SVG, Svelte, Templ).
+
+--- OUTPUT ASLI: node tests/e2e/e2e.mjs ---
+BASE_URL=http://127.0.0.1:4342
+BROWSER=C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe
+[PASS] a W1 / -> grid tampil; ketik 'rumah' -> hasil memuat 'home'
+      gridVisible: true
+      dataTotalDefault: 50
+      cellsRenderedBeforeSearch: 50
+      dataRenderedBeforeSearch: 50
+      urlAfterSearch: http://127.0.0.1:4342/?q=rumah
+      resultBar: 1 ikon cocok untuk “rumah” · pratinjau tema garis / gaya regular
+      cellsShown: 1
+      namesShown: home
+      homeFound: true
+[PASS] b W2 filter kategori navigation + tema garis + gaya regular -> URL berisi query
+      url1: http://127.0.0.1:4342/?kategori=navigation&tema=garis&gaya=regular
+      url2AfterNeonBold: http://127.0.0.1:4342/?kategori=navigation&tema=neon&gaya=bold
+      selectsBeforeReload: {"kategori":"navigation","tema":"garis","gaya":"regular"}
+      selectsAfterReload: {"kategori":"navigation","tema":"garis","gaya":"regular"}
+      resultBarAfterNeonBold: 5 ikon cocok di kategori Navigasi · pratinjau tema neon / gaya bold Varian yang belum tersedia ditampilkan dengan master garis Regular.
+      allCellsCategoryNavigation: true
+      sampleCellCount: 5
+[FAIL] c W4 /ikon/home.html -> nama, kata kunci, 70 slot varian
+      urlHtml: http://127.0.0.1:4342/ikon/home.html
+      htmlHttpStatus: 200
+      htmlH1AfterHydration: 404
+      htmlKeywordsId: 
+      htmlSlotCount: 0
+      urlClean: http://127.0.0.1:4342/ikon/home
+      cleanHttpStatus: 200
+      cleanH1: home
+      cleanKeywordsId: rumah, beranda
+      cleanKeywordsEn: house, home, main
+      cleanSlotCount: 70
+      cleanFilledSlots: 70
+      cleanEmptySlots: 0
+      cleanVariantSummary: KATEGORI Navigasi navigation BATCH 1 VARIAN TERSEDIA 70 / 70
+      cleanCodeStartsWithSvg: true
+      cleanUrlOk: true
+      note: URL .html tampil 200 saat HTTP tetapi setelah hidrasi berubah jadi 404 (param nama="home.html"); URL bersih /ikon/home (yang dipakai link situs) menampilkan 70/70 slot.
+[PASS] d W6 salin kode SVG, Svelte, Templ (clipboard = isi panel tiap tab)
+      perTab: [{"tab":"svg","copyButtonTextAfterClick":"Tersalin ✓","shownLength":333,"clipboardLength":336,"clipboardHasCRLF":true,"clipboardEqualsPanel":true,"contentValid":true,"head":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#e2e8f0\" stroke-widt"},{"tab":"svelte","copyButtonTextAfterClick":"Tersalin ✓","shownLength":131,"clipboardLength":135,"clipboardHasCRLF":true,"clipboardEqualsPanel":true,"contentValid":true,"head":"<script>\r\\n  import { Home } from '@caicon/svelte/garis';\r\\n</script>\r\\n\r\\n<Home size={96} color=\"#e2e8f"},{"tab":"templ","copyButtonTextAfterClick":"Tersalin ✓","shownLength":312,"clipboardLength":322,"clipboardHasCRLF":true,"clipboardEqualsPanel":true,"contentValid":true,"head":"// ikon_home.templ — komponen Templ CAIcon (tema garis, gaya regular)\r\\npackage komponen\r\\n\r\\nimport (\r"}]
+[PASS] e W6 unduh SVG (event download, isi = pratinjau) dan PNG 256 sukses (>1KB, 256x256)
+      svgDefaultFile: e2e\downloads\home-garis-regular.svg
+      svgDefaultSuggested: home-garis-regular.svg
+      svgDefaultSizeBytes: 333
+      svgDefaultValid: true
+      svgDefaultEqualsSnippet: true
+      svgNeonFile: e2e\downloads\home-neon-regular.svg
+      svgNeonSuggested: home-neon-regular.svg
+      svgNeonSizeBytes: 1058
+      svgNeonValid: true
+      svgNeonOver1KB: true
+      svgNeonEqualsSnippet: true
+      png256File: e2e\downloads\home-neon-regular-256.png
+      png256Suggested: home-neon-regular-256.png
+      png256SizeBytes: 61909
+      png256Signature: true
+      png256Dimensions: 256x256
+      png256Over1KB: true
+[PASS] f halaman harga/lisensi/pasang/changelog tidak 404 (langsung .html, clean URL, klik nav)
+      htmlUrls: ["/harga.html -> 200 h1=\"Free dan Pro\"","/lisensi.html -> 200 h1=\"Lisensi ikon\"","/pasang.html -> 200 h1=\"Cara memasang CAIcon\"","/changelog.html -> 200 h1=\"Riwayat perubahan\""]
+      cleanUrls: ["/harga -> 200 h1=\"Free dan Pro\"","/lisensi -> 200 h1=\"Lisensi ikon\"","/pasang -> 200 h1=\"Cara memasang CAIcon\"","/changelog -> 200 h1=\"Riwayat perubahan\""]
+      navClicks: ["/harga -> url=http://127.0.0.1:4342/harga h1=\"Free dan Pro\"","/lisensi -> url=http://127.0.0.1:4342/lisensi h1=\"Lisensi ikon\"","/pasang -> url=http://127.0.0.1:4342/pasang h1=\"Cara memasang CAIcon\"","/changelog -> url=http://127.0.0.1:4342/changelog h1=\"Riwayat perubahan\""]
+[PASS] w5 W5 pengaturan (warna, putar, balik, ukuran, tebal tetap, latar) -> pratinjau berubah dan ekspor sama
+      checks: {"colorApplied":true,"rotateApplied":true,"flipApplied":true,"sizeApplied":true,"fixedStrokeChangedPreview":true,"backgroundApplied":true}
+      previewRendered: true
+      exportEqualsSnippet: true
+      exportHasSettings: true
+      exportSvgSizeBytes: 460
+      png256DimensionsAfterSettings: 256x256
+      png256SizeBytes: 6305
+[PASS] w7 W7 pilih 2 ikon -> Unduh ZIP berisi 2 SVG sesuai pilihan
+      selectedBar: 2 ikon dipilih · zip varian garis/regular Unduh ZIP (2 SVG) Kosongkan
+      zipButton: Unduh ZIP (2 SVG)
+      suggestedFilename: caicon-garis-regular-2ikon.zip
+      zipSizeBytes: 940
+      entries: garis/regular/home.svg (315 B, svg=true), garis/regular/menu.svg (363 B, svg=true)
+      zipFile: e2e\downloads\pilihan-2.zip
+
+RINGKASAN e2e: 7/8 PASS, 1 FAIL
+Hasil JSON: C:\Product\caicon\site\e2e\e2e-results.json
+
+--- OUTPUT ASLI: node tests/perf/perf.mjs ---
+[PASS] g1 W3 virtualisasi: /?semua=1 total 2450 ikon, sel DOM & node jauh < 2450
+      scenarios: [{"label":"default /","navLoadMs":489,"ttfbMs":8,"domNodes":709,"cells":50,"cellWraps":50,"dataTotal":50,"dataRendered":50,"dataCols":9,"windowingNote":"Virtualisasi aktif: 50 dari 50 sel dirender (6 baris × 9 kolom).","resources":20,"totalTransferBytes":124757,"totalDecodedBytes":733800},{"label":"semua=1 (2450 nama)","navLoadMs":227,"ttfbMs":6,"domNodes":761,"cells":63,"cellWraps":50,"dataTotal":2450,"dataRendered":63,"dataCols":9,"windowingNote":"Virtualisasi aktif: 63 dari 2450 sel dirender (273 baris × 9 kolom).","resources":20,"totalTransferBytes":124757,"totalDecodedBytes":733800}]
+      largestResources: [{"label":"default /","top":[{"name":"D53asmzv.js","transfer":62630,"decoded":566298,"dur":222},{"name":"X5HBHfsT.js","transfer":11287,"decoded":28717,"dur":61},{"name":"Dnsk11fl.js","transfer":9433,"decoded":23186,"dur":33},{"name":"2.CSOMckex.js","transfer":6432,"decoded":15034,"dur":216},{"name":"QNbSDQa_.js","transfer":5408,"decoded":11188,"dur":189}]},{"label":"semua=1 (2450 nama)","top":[{"name":"D53asmzv.js","transfer":62630,"decoded":566298,"dur":38},{"name":"X5HBHfsT.js","transfer":11287,"decoded":28717,"dur":21},{"name":"Dnsk11fl.js","transfer":9433,"decoded":23186,"dur":20},{"name":"2.CSOMckex.js","transfer":6432,"decoded":15034,"dur":35},{"name":"QNbSDQa_.js","transfer":5408,"decoded":11188,"dur":32}]}]
+[PASS] g2 W3 scroll grid 2450 ikon: frame avg < 33ms, sel DOM tetap sedikit, window berganti
+      avgFrameMs: 16.85
+      p95FrameMs: 16.8
+      maxFrameMs: 33.4
+      longFramesOver33ms: 2
+      framesOver50ms: 0
+      minRenderedCells: 81
+      maxRenderedCells: 90
+      distinctRenderedCounts: [81,90]
+      distinctWindowsObserved: 60
+      totalDuringScroll: [2450]
+      scrollHeight: 40404
+      clientHeight: 630
+      domNodesAfterScroll: 460
+      sampleFrames: [-5.5,16.6,33.3,16.7,16.7,16.7,16.6,16.7,16.6,16.7,16.7,16.7]
+[PASS] g3 W3 muat awal 4G (1.6 Mbps / 150 ms RTT): load < 3000 ms dan interaktif < 3000 ms
+      network: CDP Network.emulateNetworkConditions: offline=false, latency=150ms, download=1.6Mbps, upload=750kbps, cache disabled
+      scenarios: [{"label":"default /","url":"http://127.0.0.1:4342/","wallLoadMs":739,"ttfbMs":155,"domContentLoadedMs":710,"loadMs":713,"interactiveAtMs":1446,"domNodes":697,"cells":49,"dataTotal":50,"dataRendered":49,"resources":14,"totalTransferBytes":48314,"afterInteractiveTransferBytes":124757,"afterInteractiveResources":20,"afterInteractiveLargest":[{"name":"D53asmzv.js","transfer":62630,"decoded":566298,"dur":1006},{"name":"X5HBHfsT.js","transfer":11287,"decoded":28717,"dur":334},{"name":"Dnsk11fl.js","transfer":9433,"decoded":23186,"dur":319},{"name":"2.CSOMckex.js","transfer":6432,"decoded":15034,"dur":711},{"name":"QNbSDQa_.js","transfer":5408,"decoded":11188,"dur":644}]},{"label":"semua=1 (2450 nama)","url":"http://127.0.0.1:4342/?semua=1","wallLoadMs":712,"ttfbMs":155,"domContentLoadedMs":687,"loadMs":690,"interactiveAtMs":1375,"domNodes":697,"cells":49,"dataTotal":50,"dataRendered":49,"resources":14,"totalTransferBytes":48314,"afterInteractiveTransferBytes":124757,"afterInteractiveResources":20,"afterInteractiveLargest":[{"name":"D53asmzv.js","transfer":62630,"decoded":566298,"dur":1042},{"name":"X5HBHfsT.js","transfer":11287,"decoded":28717,"dur":335},{"name":"Dnsk11fl.js","transfer":9433,"decoded":23186,"dur":319},{"name":"2.CSOMckex.js","transfer":6432,"decoded":15034,"dur":744},{"name":"QNbSDQa_.js","transfer":5408,"decoded":11188,"dur":618}]}]
+
+RINGKASAN perf: 3/3 PASS, 0 FAIL
+Hasil JSON: C:\Product\caicon\site\e2e\perf-results.json

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="duotone" data-eye="12,12">
+  <defs>
+    <filter id="ps4tamot" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="14" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="ps4tamom" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="body" d="M3.51 10.9L11.8 3.71L20.39 11.2H17.98V20.63H5.83V11"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M9.81 20.72V14.73H13.84V20.52"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#ps4tamom)">
+    <g fill="var(--ca-accent,currentColor)" fill-opacity="0.16" stroke="none">
+      <path data-role="body" d="M3.51 10.9L11.8 3.71L20.39 11.2H17.98V20.63H5.83V11"/>
+    </g>
+    <g filter="url(#ps4tamot)" fill="var(--ca-accent,currentColor)" stroke="none">
+      <path d="M-25.36 0.18L-1.17 24.18L-0.81 23.82L-25 -0.18ZM-22.32 0.18L1.56 24.18L1.92 23.82L-21.96 -0.18ZM-20.13 0.18L3.95 24.18L4.31 23.82L-19.77 -0.18ZM-17.26 0.18L6.67 24.18L7.03 23.82L-16.9 -0.18ZM-15.2 0.18L9.08 24.18L9.44 23.82L-14.84 -0.18ZM-12.44 0.18L11.76 24.18L12.12 23.82L-12.08 -0.18ZM-9.97 0.18L14.13 24.18L14.49 23.82L-9.61 -0.18ZM-7.46 0.18L16.81 24.18L17.17 23.82L-7.1 -0.18ZM-4.66 0.18L19.44 24.18L19.8 23.82L-4.3 -0.18ZM-2.41 0.18L21.81 24.18L22.17 23.82L-2.05 -0.18ZM0.08 0.18L24.08 24.18L24.44 23.82L0.44 -0.18ZM3.06 0.18L27.08 24.18L27.44 23.82L3.42 -0.18ZM5.34 0.18L29.61 24.18L29.97 23.82L5.7 -0.18ZM7.73 0.18L31.61 24.18L31.97 23.82L8.09 -0.18ZM10.32 0.18L34.14 24.18L34.5 23.82L10.68 -0.18ZM12.69 0.18L37.19 24.18L37.55 23.82L13.05 -0.18ZM15.61 0.18L39.38 24.18L39.74 23.82L15.97 -0.18ZM18.16 0.18L42.35 24.18L42.71 23.82L18.52 -0.18ZM20.62 0.18L44.37 24.18L44.73 23.82L20.98 -0.18ZM23.47 0.18L47.23 24.18L47.59 23.82L23.83 -0.18Z"/>
+    </g>
+  </g>
+  <g filter="url(#ps4tamot)" fill="none">
+    <path data-role="body" d="M3.51 10.9L11.8 3.71L20.39 11.2H17.98V20.63H5.83V11"/>
+    <path data-role="detail" d="M9.81 20.72V14.73H13.84V20.52"/>
+  </g>
+</svg>

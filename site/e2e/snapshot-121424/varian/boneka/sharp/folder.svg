@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter" data-style="sharp" data-eye="12,16.5">
+  <path data-role="body" d="M2.5 5.5H8L10 8h11.5v13H2.5z"/>
+  <path d="M2.5 5.5H8L10 8h11.5v13H2.5z" fill="none" stroke-dasharray="0.65 1.15" stroke-width="0.8" stroke-linecap="butt" transform="translate(12 13.25) scale(0.742) translate(-12 -13.25)" data-part="jahitan"/>
+  <path data-role="detail" d="M2.5 12.5h19" stroke-width="1.5"/>
+  <circle data-part="mata" cx="10.8" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
+  <circle data-part="mata" cx="13.2" cy="16.5" r="0.9" fill="currentColor" stroke="none"/>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" data-style="regular" data-eye="12,7.5">
+  <rect data-role="body" x="4" y="11" width="2" height="2"/>
+  <rect data-role="body" x="11" y="11" width="2" height="2"/>
+  <rect data-role="body" x="18" y="11" width="2" height="2"/>
+  <circle data-part="mata" cx="10.8" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+  <circle data-part="mata" cx="13.2" cy="7.5" r="0.9" fill="currentColor" stroke="none"/>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" data-theme="kertas" data-style="sharp" data-eye="12,11">
+  <g transform="translate(1.25 1.5)" fill="currentColor" stroke="currentColor" opacity="0.3">
+  <path data-role="body" d="M3 3H15L21 9V21H3Z"/>
+  <path data-role="detail" d="M7 3V7.5H13V3" fill="none"/>
+  <path data-role="detail" d="M6 21V14H16V21" fill="none"/>
+  </g>
+  <g>
+  <path data-role="body" d="M3 3H15L21 9V21H3Z" fill="#fffefb"/>
+  <path data-role="detail" d="M7 3V7.5H13V3" fill="none"/>
+  <path data-role="detail" d="M6 21V14H16V21" fill="none"/>
+  </g>
+</svg>

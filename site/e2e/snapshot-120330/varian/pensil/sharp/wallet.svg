@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" data-theme="pensil" data-style="sharp" data-eye="12,13.5">
+  <defs>
+    <filter id="pwal7mit" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="1" seed="40" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.42" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#pwal7mit)">
+    <rect data-role="body" x="3.01" y="7.04" width="17.97" height="13.05"/>
+    <path data-role="detail" d="M5.56 6.99L8.03 3.42H15.52L13.08 7.03"/>
+    <path data-role="detail" d="M20.99 9.9H14.43V16.01H21.03"/>
+    <circle data-role="detail" cx="17.58" cy="13.01" r="0.53"/>
+  </g>
+</svg>

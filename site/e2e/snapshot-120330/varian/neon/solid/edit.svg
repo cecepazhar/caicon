@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" data-theme="neon" data-style="solid" data-eye="6,7">
+  <defs>
+    <filter id="ca-neon-glow" filterUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.57" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <mask id="ca-neon-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="none">
+        <path data-role="body" d="M4.5 19.5L10.5 18.5L21.5 7.5L16.5 2.5L5.5 13.5Z"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M14 5L19 10"/>
+      </g>
+    </mask>
+    <mask id="ca-neon-punch" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <rect x="0" y="0" width="24" height="24" fill="#ffffff"/>
+      <g fill="#000000" stroke="#000000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M14 5L19 10"/>
+      </g>
+    </mask>
+  </defs>
+  <g filter="url(#ca-neon-glow)" opacity="0.48" mask="url(#ca-neon-punch)">
+    <g fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" mask="url(#ca-neon-cut)">
+      <path data-role="body" d="M4.5 19.5L10.5 18.5L21.5 7.5L16.5 2.5L5.5 13.5Z" stroke="none"/>
+    </g>
+  </g>
+  <g fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" mask="url(#ca-neon-cut)">
+    <path data-role="body" d="M4.5 19.5L10.5 18.5L21.5 7.5L16.5 2.5L5.5 13.5Z" stroke="none"/>
+  </g>
+</svg>

@@ -62,3 +62,11 @@ styles: `thin light regular bold solid duotone sharp`
 
 Free theme in the public build: `garis` with `regular` and `solid` only. All other themes/styles are Pro and their
 generators live in the private repo `C:/Product/caicon-pro` (see `docs/PRO.md`).
+
+## Override
+
+Variant generator output that fails QA can be replaced by `caicon-pro/overrides/<theme>/<name>-<style>.svg`
+(resolved from `CAICON_PRO_DIR`, default `../caicon-pro`). When present it is copied verbatim to
+`dist/<theme>/<style>/<name>.svg` (stderr: `override dipakai: <path>`) and must be non-empty with `<svg` and
+`viewBox="0 0 24 24"`; otherwise that variant fails. The cache key hashes the override content, so edits rebuild.
+Overrides stay in `caicon-pro`; the public build only reads them into git-ignored `dist/`.

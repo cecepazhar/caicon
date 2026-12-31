@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" data-theme="pensil" data-style="sharp" data-eye="12,6">
+  <defs>
+    <filter id="pakgexlt" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="1" seed="32" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.42" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#pakgexlt)">
+    <circle data-role="body" cx="12" cy="11.91" r="9.98"/>
+    <path data-role="detail" d="M8.5 8.42l7.09 6.97m-0.01 -6.99l-7.06 6.93"/>
+  </g>
+</svg>

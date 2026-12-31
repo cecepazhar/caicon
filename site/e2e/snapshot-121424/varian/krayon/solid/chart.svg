@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" data-style="solid" data-eye="12,12">
+  <defs>
+      <filter id="ca-krayon-grain" filterUnits="userSpaceOnUse" x="0" y="0" width="24" height="24" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.13" numOctaves="2" seed="258" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="0.34" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="209" result="g"/>
+      <feColorMatrix in="g" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 3.2 -0.35" result="p"/>
+      <feComposite in="d" in2="p" operator="in"/>
+      </filter>
+    <mask id="ca-krayon-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g filter="url(#ca-krayon-grain)">
+        <g fill="#ffffff" stroke="none">
+        </g>
+        <g fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path data-role="body" d="M4 4.5V19.5H20"/>
+        </g>
+        <g fill="#000000" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line data-role="detail" x1="8.5" y1="13.5" x2="8.5" y2="19.5"/>
+          <line data-role="detail" x1="12.5" y1="10" x2="12.5" y2="19.5"/>
+          <line data-role="detail" x1="16.5" y1="6.5" x2="16.5" y2="19.5"/>
+        </g>
+      </g>
+    </mask>
+    <mask id="ca-krayon-out" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <rect x="0" y="0" width="24" height="24" fill="#ffffff"/>
+      <g fill="none" stroke="#000000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="body" d="M4 4.5V19.5H20"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#ca-krayon-mask)">
+    <rect x="0" y="0" width="24" height="24"/>
+  </g>
+  <g mask="url(#ca-krayon-out)" filter="url(#ca-krayon-grain)" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <line data-role="detail" x1="8.5" y1="13.5" x2="8.5" y2="19.5"/>
+    <line data-role="detail" x1="12.5" y1="10" x2="12.5" y2="19.5"/>
+    <line data-role="detail" x1="16.5" y1="6.5" x2="16.5" y2="19.5"/>
+  </g>
+</svg>

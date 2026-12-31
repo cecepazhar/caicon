@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="duotone" data-eye="12,6.5">
+  <defs>
+    <filter id="phwx1a9t" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="80" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="phwx1a9m" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="body" d="M5.41 8.81L11.81 15.36L18.44 9.16"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#phwx1a9m)">
+    <g fill="var(--ca-accent,currentColor)" fill-opacity="0.16" stroke="none">
+      <path data-role="body" d="M5.41 8.81L11.81 15.36L18.44 9.16"/>
+    </g>
+    <g filter="url(#phwx1a9t)" fill="var(--ca-accent,currentColor)" stroke="none">
+      <path d="M-25.5 0.18L-0.9 24.18L-0.54 23.82L-25.14 -0.18ZM-22.48 0.18L1.3 24.18L1.66 23.82L-22.12 -0.18ZM-20.32 0.18L3.84 24.18L4.2 23.82L-19.96 -0.18ZM-17.81 0.18L6.75 24.18L7.11 23.82L-17.45 -0.18ZM-15.02 0.18L9.18 24.18L9.54 23.82L-14.66 -0.18ZM-12.56 0.18L11.31 24.18L11.67 23.82L-12.2 -0.18ZM-10.19 0.18L14.08 24.18L14.44 23.82L-9.83 -0.18ZM-7.05 0.18L16.95 24.18L17.31 23.82L-6.69 -0.18ZM-4.73 0.18L19.24 24.18L19.6 23.82L-4.37 -0.18ZM-2.19 0.18L21.87 24.18L22.23 23.82L-1.83 -0.18ZM0.44 0.18L24.34 24.18L24.7 23.82L0.8 -0.18ZM2.94 0.18L26.77 24.18L27.13 23.82L3.3 -0.18ZM5.54 0.18L29.24 24.18L29.6 23.82L5.9 -0.18ZM7.71 0.18L32.14 24.18L32.5 23.82L8.07 -0.18ZM10.37 0.18L34.64 24.18L35 23.82L10.73 -0.18ZM12.75 0.18L36.68 24.18L37.04 23.82L13.11 -0.18ZM15.24 0.18L39.49 24.18L39.85 23.82L15.6 -0.18ZM18.34 0.18L42.36 24.18L42.72 23.82L18.7 -0.18ZM20.47 0.18L44.89 24.18L45.25 23.82L20.83 -0.18ZM22.96 0.18L46.89 24.18L47.25 23.82L23.32 -0.18Z"/>
+    </g>
+  </g>
+  <g filter="url(#phwx1a9t)" fill="none">
+    <path data-role="body" d="M5.41 8.81L11.81 15.36L18.44 9.16"/>
+  </g>
+</svg>

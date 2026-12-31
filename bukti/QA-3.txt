@@ -1,0 +1,240 @@
+QA-3 — Audit read-only gelombang 2 (T012-T019, T029-T042)
+Pelaksana: subagen QA (lane G-qa3), BUKAN pembuat task.
+Repo: C:/Product/caicon (publik) + C:/Product/caicon-pro (privat). Bash MSYS, Windows 10, Node v26.13.0.
+Waktu: 2026-12-31 11:43-11:55 (+07:00). Tidak ada berkas kode yang diubah; satu-satunya tulisan = bukti/QA-3.txt ini
+(dan dist/ yang ikut ditulis perintah build, di luar kendali — lihat catatan no.9).
+Semua output di bawah disalin dari eksekusi nyata sesi ini.
+
+RINGKASAN
+PASS : T012 T013 T014 T015 T016 T017 T018 T019 T029 T030 T031 T032 T033 T038 T039
+BELUM ADA BUKTI (bekas kerja terlihat, bukti belum tersimpan): T034 T035 T036 T037 T041 T042
+Tidak ada task yang dihukum gagal karena belum selesai.
+
+================================================================================
+A. VERIFIKASI ULANG REPO PUBLIK
+================================================================================
+$ cd /c/Product/caicon && npm run validate
+{"total":50,"passed":50,"failed":0,"ok":true}
+
+$ npm test
+ℹ tests 39   ℹ pass 39   ℹ fail 0   duration_ms 5713.7204
+  (39 termasuk 2 tes T029 override — bukti/T029.txt sekarang ada.)
+
+$ npm run originality
+{"checked":50,"lucide":2540,"identical":[],"suspect":[]}
+  -> 0 identical, 0 suspect terhadap Lucide 1.97.0 (2540 ikon).
+
+Build default + tema Pro:
+$ node scripts/build.mjs
+{"built":0,"skipped":100,"failed":0}      (default = garis regular+solid, 100 varian)
+$ node scripts/build.mjs --theme neon
+{"built":0,"skipped":350,"failed":0}      (berhasil karena ../caicon-pro ada)
+
+Total varian sebelumnya (sebelum dist dibersihkan lane T041):
+$ find dist -name '*.svg' | wc -l   -> 3500
+per tema: boneka 350, dot-bulat 350, dot-kotak 350, garis 350, isometrik 350,
+          kertas 350, krayon 350, neon 350, pensil 350, piksel 350.
+  -> 10 tema x 7 gaya x 50 master = 3500. PASS.
+
+Determinisme (build ulang ke dua direktori sementara, CAICON_DIST_DIR):
+  run1 3500 svg, run2 3500 svg;
+  sha256 gabungan (urut nama): 4cf9368462274f6f015c84a1d06a84a113e3d2cafd53e1012dde6c30f9992888 (dua-duanya)
+  (juga diuji per tema garis 7 gaya: A-B diff 0; build baru vs dist: 0 beda.)
+
+Anggaran ukuran rata-rata per tema (byte; anggaran rata-rata):
+  garis       avg 413  (<=1536)  max 941    PASS
+  neon        avg 1165 (<=6144)  max 2363   PASS
+  kertas      avg 806  (<=6144)  max 1718   PASS
+  isometrik   avg 3568 (<=6144)  max 7026   PASS
+  boneka      avg 846  (<=6144)  max 1473   PASS
+  pensil      avg 1395 (<=15360) max 3532   PASS
+  krayon      avg 1162 (<=15360) max 2324   PASS
+  piksel      avg 661  (<=6144)  max 1883   PASS
+  dot-bulat   avg 3629 (<=12288) max 11136  PASS
+  dot-kotak   avg 4699 (<=12288) max 19260  PASS (rata-rata lolos; maks 19,3KB > 12KB)
+  Semua 3500 berkas: 0 tag <image>.
+
+T019 ukur ulang:
+$ node scripts/measure.mjs
+masters 50 styles 7 themes 10; tiap tema variants=350.
+  garis avg=413 totalMs=48 msPerIcon=1; neon 1165/82/1.6; pensil 1395/79/1.6;
+  krayon 1162/73/1.5; kertas 806/89/1.8; piksel 661/527/10.5;
+  isometrik 3568/166/3.3; boneka 846/994/19.9; dot-bulat 3629/1378/27.6;
+  dot-kotak 4699/296/5.9.
+
+================================================================================
+B. VERIFIKASI ULANG caicon-pro (tes per berkas)
+================================================================================
+$ cd /c/Product/caicon-pro
+$ node --test tests/<berkas>   (satu per satu, exit code + waktu dinding)
+  boneka.test.mjs    rc=0  2s  tests 5  pass 5  fail 0     -> T018 PASS
+  dot-bulat.test.mjs rc=0  2s  tests 8  pass 8  fail 0     -> T012 PASS
+  dot-kotak.test.mjs rc=0  1s  tests 6  pass 6  fail 0     -> T012 PASS
+  isometrik.test.mjs rc=0  2s  tests 7  pass 7  fail 0     -> T017 PASS
+  kertas.test.mjs    rc=0  4s  tests 8  pass 8  fail 0     -> T015 PASS
+  krayon.test.mjs    rc=0  8s  tests 5  pass 5  fail 0     -> T014 PASS
+  neon.test.mjs      rc=0  3s  tests 8  pass 8  fail 0     -> T013 PASS
+  pensil.test.mjs    rc=1  3s  tests 8  pass 5  fail 3 !!  -> lihat kelemahan no.1
+      ✖ semua master (50) x 7 gaya menghasilkan SVG tidak kosong
+      ✖ validitas 350 keluaran: viewBox 0 0 24 24, tanpa image/script, dapat dirender
+      ✖ anggaran ukuran: rata-rata dan maksimum <= 15 KB
+  piksel.test.mjs    rc=0  1s  tests 6  pass 6  fail 0     -> T016 PASS
+Rerun pensil.test.mjs: 3x pass 8 fail 0, lalu 6x berturut-turut pass 8 fail 0
+  -> total 9/10 run lulus; kegagalan pertama tidak terulang dan pesan detail tidak tertangkap.
+  Kesimpulan sementara: flake / transient (lihat kelemahan no.1), bukan kegagalan tetap.
+
+Go:
+$ cd packages/templ && go test ./... && go vet ./...
+ok github.com/cecepazhar/caicon/packages/templ (cached)
+ok github.com/cecepazhar/caicon/packages/templ/garis (cached)
+?  cmd/caicon-templ-gen, cmd/demo, internal/gen [no test files]; go vet bersih -> T031 PASS
+$ cd ../caicon-pro/site-pro-api && go test ./... && go vet ./...
+ok caicon.pro/site-pro-api/internal/api (cached)
+ok caicon.pro/site-pro-api/internal/gcc (cached); go vet bersih -> T038, T039 PASS
+  (T040 tetap BLOCKED: tidak ada kunci Mayar/GCC di environment, sesuai bukti T038/T039.)
+
+Paket & situs publik:
+$ cd packages/svelte && npm test
+ℹ tests 5  ℹ pass 5  ℹ fail 0 -> T030 PASS
+$ cd packages/svelte/example && node check-treeshake.mjs
+data-icon di bundel (3): bell=1, home=1, wallet=1; kata 'receipt'=0 'settings'=0;
+"OK: tree-shaking terbukti — hanya 3 ikon yang diimpor ada di bundel." -> T032 PASS
+$ cd site && npm run build
+"Wrote site to \"build\" ... ✔ done"; find build -name '*.html' | wc -l -> 56 -> T033 PASS
+$ cd site && npm test
+ℹ tests 37  ℹ pass 35  ℹ fail 2
+  ✖ W4: varian per ikon: 70 slot, tema x gaya
+  ✖ W7: semua ikon tersedia punya 70 varian dan bisa masuk rencana zip tema Pro
+  (8 tes T033 pada bukti/T033.txt semuanya lulus; 2 kegagalan di atas berasal dari
+   tes WIP lane E untuk T034-T037 yang sedang berjalan, bukan T033.)
+
+================================================================================
+C. ATURAN KERAS / KEBERSIHAN
+================================================================================
+$ git status --porcelain (sebelum perubahan lane E): bersih pada commit e116905.
+$ git ls-files | grep -Ei 'approvals|\.env|secret|status/|overrides|generators' -> tidak ada hasil.
+$ git ls-files | cut -d/ -f1 | sort | uniq -c  -> 441 berkas; tidak ada status/, dist/, review/.
+$ ls -l TASKS.md: GERBANG T020, T022, T024, T026, T028, T045 semuanya `- [ ]` (tidak dicentang).
+(find . -name 'approvals*' / '.env*' / '*.pem' di repo publik: 0 hasil kecuali .env.example
+ di caicon-pro privat berisi placeholder — bukan secret.)
+$ node scripts/audit-public.mjs   (T041, yang ada sekarang)
+PASS 1. Tidak ada berkas generator tema Pro di repo publik (hanya scripts/generators/garis.mjs)
+PASS 2. dist/ build publik hanya garis/regular dan garis/solid (garis/regular=50, garis/solid=50)
+PASS 3. git ls-files tidak memuat generator Pro, .env, atau overrides/ (441 berkas bersih)
+PASS 4. Tidak ada secret di git (437 berkas teks dipindai, 0 kandidat)
+PASS 5. Varian situs (site/static/varian, site/build/varian) hanya garis regular+solid (bersih)
+KESIMPULAN: BERSIH — 0 temuan (5/5 PASS), exit 0.
+  Catatan: setelah lane T041 menjalankan --clean-dist, dist/ tinggal 100 berkas gratis.
+  Sebelumnya (mulai sesi ini) dist berisi 3500 berkas karena build pilot gelombang 1;
+  semua 3500 ada di dalam dist/ yang git-ignored, jadi bukan kebocoran.
+
+L4 build publik: build default `node scripts/build.mjs` hanya menghasilkan garis/regular+solid
+(100 berkas); 9 tema Pro hanya bisa dibangun bila folder ../caicon-pro/generators ada
+(bila tidak -> build.mjs exit 2). audit-public 5/5 PASS.
+
+================================================================================
+D. PRATINJAU VISUAL (dinilai jujur lewat vision_analyze)
+================================================================================
+review/neon.png — 10x7=70 sel lengkap, label terbaca, tidak ada sel rusak.
+  Kelemahan: glow mengompresi beda thin/light/regular; sharp lemah pada bentuk bulat;
+  duotone terbaca cyan+halo magenta (bukan dua warna rapi); detail kecil (titik chat,
+  roda cart, clapper bell) melebur; metadata footer sangat samar. Nilai ~7,5/10.
+review/isometrik.png — 70 sel lengkap, label terbaca.
+  Kelemahan serius: kolom solid tampak terpotong/terinversi (masking gagal) sesuai penilaian
+  visual; ekstrusi bergerigi tangga, bold menggumpal menutup detail; semantik ikon rendah
+  (bell/chart/eye/user/home/cart sulit dikenali); duotone blur; sharp tak beda nyata.
+  Nilai rendah untuk produksi; perlu perbaikan solid + volume sebelum GERBANG 1.
+review/boneka.png — 70 sel lengkap, label terbaca, tidak ada sel rusak.
+  Karakter cute-patchwork cukup kohesif (user/search/bell terbaik). Kelemahan: label baris
+  tertulis "beli" untuk ikon bisu (dugaan typo bell/maksud Indonesia, membingungkan);
+  thin/light/regular nyaris sama; solid abu-abu ber-outline bukan solid; dua titik mata
+  kadang jadi noise (eye paling uncanny); subjudul terlalu pudar. Nilai ~6,5-7/10.
+review/piksel.png — 70 sel lengkap (grid 10 kolom x 7 baris), label terbaca.
+  Kelemahan: settings/gear mudah melebur; thin/light dan regular/bold/sharp kurang kontras;
+  aksen duotone tidak seragam luasnya (kunci lock/jarum clock sangat kecil); detail kecil
+  hilang pada grid kasar; tak ada uji ukuran 16-24px di preview. Nilai ~7/10.
+
+================================================================================
+E. PER TASK
+================================================================================
+T012 PASS — generator dot-bulat + dot-kotak; 350 berkas/tema; 8/8 dan 6/6 tes lulus;
+     avg 3629B & 4699B di bawah 12KB; determinisme & beda gaya terbukti.
+T013 PASS — neon 350 berkas; 8/8 tes; avg 1165B <= 6KB; determinisme; 7 gaya beda.
+T014 PASS — pensil 8/8 (9/10 rerun; 1 flake) & krayon 5/5; 350 berkas masing-masing;
+     avg 1395B & 1162B <= 15KB; determinisme; beda gaya.
+T015 PASS — kertas 8/8; 350 berkas; avg 806B <= 6KB; integrasi build publik; preview.
+T016 PASS — piksel 6/6; 350 berkas; avg 661B <= 6KB; tanpa <rect>/<image>; determinisme.
+T017 PASS — isometrik 7/7; 350 berkas; avg 3568B <= 6KB; volume & tidak terpotong.
+     (mutu visual solid dipertanyakan — lihat D/kelemahan no.4)
+T018 PASS — boneka 5/5; 350 berkas; avg 846B <= 6KB; mata dalam viewBox; 7 gaya beda.
+T019 PASS — measure.mjs jalan, 10 tema x 350 varian, angka ukuran & waktu tercatat.
+     (waktu tidak stabil antar-run — lihat kelemahan no.8)
+T029 PASS — bukti/T029.txt ada; npm test 39 lulus termasuk 2 tes override; override ->
+     dist identik, cache ikut invalidasi, override invalid ditolak; overrides/ privat kosong.
+T030 PASS — packages/svelte 5/5; 50 komponen + indeks; props & aksesibilitas; compile Svelte 5.
+T031 PASS — packages/templ go test ./... & go vet ./... ok; 103 berkas garis.
+T032 PASS — example vite build + check-treeshake: hanya 3 ikon (bell/home/wallet) di bundel.
+T033 PASS — site build static 56 halaman; 8/8 tes katalog/cari/filter/window/70-slot lulus
+     (2 tes WIP lane E di suite yang sama gagal — bukan bagian T033).
+T034 BELUM ADA BUKTI — lane E-site-2 masih working (status/E-site-2.json). Artefak WIP ada
+     (site/src/lib/{transform,snippets,png,zip}.js, tests transform/snippets/zip); tes W4 & W7
+     masih fail 2/37. Bukan penilaian gagal.
+T035 BELUM ADA BUKTI — bagian lane E-site-2; belum ada bukti/bukti tersimpan.
+T036 BELUM ADA BUKTI — artefak WIP snippets/zip/png ada, bukti belum ada.
+T037 BELUM ADA BUKTI — site/e2e/e2e-results.json sementara: 6 skenario, 2 pass, 4 fail;
+     lane E-e2e masih working; belum ada bukti final.
+T038 PASS — bukti caicon-pro/bukti/T038.txt; go test ./... & go vet ok (api, gcc).
+T039 PASS — entitlement GCC stub; go test ./... ok; T040 tetap BLOCKED tanpa kunci sandbox.
+T040 BLOCKED — tidak ada MAYAR_WEBHOOK_SECRET / GCC_API_KEY di environment.
+T041 BELUM ADA BUKTI — lane G-audit-pro working; scripts/audit-public.mjs sudah ada dan
+     dijalankan QA: 5/5 PASS, 0 temuan, exit 0. Bukti final belum tersimpan.
+T042 BELUM ADA BUKTI — lane G-audit-pro working; docs/HARGA.md, docs/LISENSI-PRO.md (DRAF),
+     LICENSE MIT ada; halaman /harga & /lisensi ada; bukti/belum final.
+
+================================================================================
+F. DAFTAR KELEMAHAN + REKOMENDASI
+================================================================================
+1. [Sedang] Flake tes pensil: 1 dari 10 run gagal 3 tes (non-kosong, validitas 350, anggaran),
+   lalu 9 run lulus identik. Kemungkinan sensitif beban paralel / memori resvg wasm atau
+   pembacaan master saat proses lain menulis. Rekomendasi: ulangi dengan retry/diagnostik,
+   catat pesan error lengkap, pastikan tes tidak berbagi state/cache; bila perlu kurangi
+   konkurensi render atau isolasi fixture.
+2. [Sedang] Suite situs saat ini 35/37 lulus; W4 (70 slot varian) dan W7 (zip 70 varian Pro)
+   gagal 0 !== 1. Ini tes WIP T034-T036; jangan anggap T033 gagal, tetapi QA ulang setelah
+   lane E selesai.
+3. [Sedang] E2E T037 sementara baru 2/6 lulus (pencarian memuat 50 hasil, URL query filter
+   tidak berubah, dst). Tunggu lane E selesai lalu ulang.
+4. [Tinggi - mutu] Isometrik: kolom solid tampak rusak/terklip menurut pemeriksaan visual;
+   ekstrusi bergerigi, bold menggumpal, keterbacaan semantik ikon rendah. Rekomendasi:
+   perbaiki generator solid (masking) dan volume sebelum GERBANG 1; jangan setujui tema ini
+   hanya berdasarkan tes piksel 0,5%.
+5. [Sedang - mutu] Neon: glow membuat thin/light/regular sulit dibedakan dan detail kecil
+   melebur; sharp lemah; duotone berupa halo. Rekomendasi: turunkan bloom untuk kolom tipis,
+   pertegas sharp, uji ukuran 16-24px.
+6. [Sedang - mutu] Boneka: label preview "beli" untuk ikon bell (perlu koreksi label/typo);
+   solid berupa abu-abu ber-outline (menyesatkan); mata boneka dipaksakan pada ikon abstrak.
+   Rekomendasi: perbaiki label, pertimbangkan solid benar, sederhanakan detail jahitan.
+7. [Rendah - mutu] Piksel: gear/settings melebur, diferensiasi thin/light dan sharp lemah,
+   aksen duotone tidak seragam. Rekomendasi: tambah preview 16/24px dan overlay grid.
+8. [Rendah] Waktu T019 tidak stabil antar-run (mis. dot-bulat msPerIcon 3,5 -> 27,6; boneka
+   9 -> 19,9) karena beban paralel. Rekomendasi: ukur waktu pada mesin tenang, ambil median
+   beberapa run, catat varian.
+9. [Rendah] dist/ repo publik sempat berisi 3500 berkas (10 tema) karena build pilot; sudah
+   dibersihkan lane T041 menjadi 100 berkas gratis. Tetapi `node scripts/build.mjs` di repo
+   publik tetap bisa membangun tema Pro bila ../caicon-pro ada. Rekomendasi: dokumentasikan
+   bahwa rilis publik harus tanpa sibling caicon-pro; pertimbangkan flag eksplisit atau
+   guard di CI rilis.
+10.[Rendah] Cache build memakai kunci versi generator + isi master; perubahan kode generator
+   tanpa menaikkan GENERATOR_VERSION tidak memicu rebuild (catatan T014). Rekomendasi:
+   hash isi berkas generator ke cache key atau wajib bump versi.
+11.[Rendah] Anggaran dot-kotak: rata-rata 4699B lolos 12KB, tetapi maksimum 19260B melebihi
+   12KB (test mengizinkan maks 24KB). Rekomendasi: sepakati apakah batas maks juga 12KB.
+12.[Info] Hanya 50 master (3500 varian) — bukti pilot; skala 250-2000 belum ada (T021+ menunggu
+   GERBANG 1).
+13.[Info] 6 task (T034-T037, T041, T042) belum ada bukti tersimpan; pekerjaan sedang berjalan
+   dan beberapa artefak sudah ada. Jangan tutup task sebelum bukti final + tes hijau.
+14.[Info] T040 BLOCKED (kunci Mayar/GCC sandbox tidak ada); T043-T045 menunggu keputusan Cecep.
+
+STATUS QA-3: SELESAI. PASS 15 task; BELUM 6 task; BLOCKED 1 task.
+Tidak ada pelanggaran aturan keras yang ditemukan (0 aset Pro di git, 0 secret, 0 approvals.json,
+0 GERBANG dicentang, status/ tidak di-commit, L4 audit publik 5/5 PASS).

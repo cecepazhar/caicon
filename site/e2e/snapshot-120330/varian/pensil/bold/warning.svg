@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="bold" data-eye="7,9.5">
+  <defs>
+    <filter id="ptcpmq4t" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="45" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#ptcpmq4t)">
+    <circle data-role="body" cx="11.93" cy="11.71" r="10.11"/>
+    <path data-role="detail" d="M12.22 7.59v3.29"/>
+    <circle data-role="detail" cx="11.7" cy="16.28" r="0.89"/>
+  </g>
+</svg>

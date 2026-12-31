@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="solid" data-eye="7,9.5">
+  <defs>
+    <filter id="pcxevrat" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="58" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="pcxevram" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle data-role="body" cx="11.75" cy="12.07" r="10.1"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M12.17 7.44v3.42"/>
+        <circle data-role="detail" cx="12.11" cy="16.09" r="0.88"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#pcxevram)">
+    <g filter="url(#pcxevrat)" fill="currentColor" stroke="none">
+      <path d="M-25.46 0.16L-0.9 24.16L-0.6 23.84L-25.16 -0.16ZM-22.9 0.15L0.67 24.15L0.99 23.85L-22.58 -0.15ZM-21.01 0.15L2.86 24.15L3.18 23.85L-20.69 -0.15ZM-18.65 0.15L5.25 24.15L5.57 23.85L-18.33 -0.15ZM-16.66 0.15L7.27 24.15L7.59 23.85L-16.34 -0.15ZM-14.29 0.15L9.61 24.15L9.93 23.85L-13.97 -0.15ZM-12.19 0.15L11.41 24.15L11.73 23.85L-11.87 -0.15ZM-10.4 0.16L13.66 24.16L13.96 23.84L-10.1 -0.16ZM-8.42 0.16L15.69 24.16L15.99 23.84L-8.12 -0.16ZM-6.25 0.15L17.68 24.15L18 23.85L-5.93 -0.15ZM-4.09 0.16L20.35 24.16L20.65 23.84L-3.79 -0.16ZM-1.83 0.15L22.05 24.15L22.37 23.85L-1.51 -0.15ZM0.02 0.16L24.5 24.16L24.8 23.84L0.32 -0.16ZM2.13 0.16L26.36 24.16L26.66 23.84L2.43 -0.16ZM4.31 0.16L28.72 24.16L29.02 23.84L4.61 -0.16ZM6.38 0.16L30.44 24.16L30.74 23.84L6.68 -0.16ZM8.92 0.15L32.68 24.15L33 23.85L9.24 -0.15ZM11.1 0.15L35.05 24.15L35.37 23.85L11.42 -0.15ZM13.19 0.15L37.05 24.15L37.37 23.85L13.51 -0.15ZM15.12 0.15L39.03 24.15L39.35 23.85L15.44 -0.15ZM17.24 0.15L40.96 24.15L41.28 23.85L17.56 -0.15ZM19.27 0.16L43.35 24.16L43.65 23.84L19.57 -0.16ZM21.81 0.15L45.38 24.15L45.7 23.85L22.13 -0.15ZM23.78 0.15L47.35 24.15L47.67 23.85L24.1 -0.15ZM-25.16 24.15L-0.84 0.15L-1.12 -0.15L-25.44 23.85ZM-19.93 24.14L3.91 0.14L3.61 -0.14L-20.23 23.86ZM-15.49 24.15L8.85 0.15L8.57 -0.15L-15.77 23.85ZM-10.23 24.14L13.37 0.14L13.07 -0.14L-10.53 23.86ZM-5.51 24.14L18.08 0.14L17.78 -0.14L-5.81 23.86ZM-0.89 24.15L23.19 0.15L22.91 -0.15L-1.17 23.85ZM4.19 24.14L27.97 0.14L27.67 -0.14L3.89 23.86ZM8.53 24.15L32.97 0.15L32.69 -0.15L8.25 23.85ZM13.41 24.15L37.65 0.15L37.37 -0.15L13.13 23.85ZM18.11 24.15L42.66 0.15L42.38 -0.15L17.83 23.85ZM23.06 24.14L47.04 0.14L46.74 -0.14L22.76 23.86Z"/>
+    </g>
+  </g>
+  <g filter="url(#pcxevrat)" fill="none">
+    <circle data-role="body" cx="11.75" cy="12.07" r="10.1"/>
+    <path data-role="detail" d="M12.17 7.44v3.42"/>
+    <circle data-role="detail" cx="12.11" cy="16.09" r="0.88"/>
+  </g>
+</svg>

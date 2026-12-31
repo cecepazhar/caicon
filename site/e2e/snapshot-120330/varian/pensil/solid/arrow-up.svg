@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="solid" data-eye="12,6.5">
+  <defs>
+    <filter id="pthui2st" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="2" seed="44" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.9" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="pthui2sm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="body" d="M12.06 3.71L5.58 10.23H10.16V20.58H13.86V9.98H18.39"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#pthui2sm)">
+    <g filter="url(#pthui2st)" fill="currentColor" stroke="none">
+      <path d="M-25.29 0.16L-0.99 24.16L-0.69 23.84L-24.99 -0.16ZM-22.84 0.15L0.79 24.15L1.11 23.85L-22.52 -0.15ZM-20.97 0.16L3.16 24.16L3.46 23.84L-20.67 -0.16ZM-18.93 0.15L5.03 24.15L5.35 23.85L-18.61 -0.15ZM-16.47 0.16L7.58 24.16L7.88 23.84L-16.17 -0.16ZM-14.73 0.15L9.19 24.15L9.51 23.85L-14.41 -0.15ZM-12.55 0.16L11.86 24.16L12.16 23.84L-12.25 -0.16ZM-10.48 0.16L13.73 24.16L14.03 23.84L-10.18 -0.16ZM-8.16 0.15L15.81 24.15L16.13 23.85L-7.84 -0.15ZM-6.19 0.15L17.76 24.15L18.08 23.85L-5.87 -0.15ZM-3.95 0.15L19.76 24.15L20.08 23.85L-3.63 -0.15ZM-1.79 0.16L22.35 24.16L22.65 23.84L-1.49 -0.16ZM0.17 0.16L24.31 24.16L24.61 23.84L0.47 -0.16ZM2.17 0.15L26.1 24.15L26.42 23.85L2.49 -0.15ZM4.29 0.16L28.33 24.16L28.63 23.84L4.59 -0.16ZM6.76 0.15L30.59 24.15L30.91 23.85L7.08 -0.15ZM8.67 0.16L32.84 24.16L33.14 23.84L8.97 -0.16ZM10.83 0.16L35 24.16L35.3 23.84L11.13 -0.16ZM12.93 0.15L36.72 24.15L37.04 23.85L13.25 -0.15ZM15.13 0.15L39.02 24.15L39.34 23.85L15.45 -0.15ZM17.41 0.15L40.97 24.15L41.29 23.85L17.73 -0.15ZM19.44 0.15L43.2 24.15L43.52 23.85L19.76 -0.15ZM21.68 0.16L45.72 24.16L46.02 23.84L21.98 -0.16ZM23.75 0.15L47.44 24.15L47.76 23.85L24.07 -0.15ZM-24.63 24.14L-1.12 0.14L-1.42 -0.14L-24.93 23.86ZM-20.35 24.15L3.76 0.15L3.48 -0.15L-20.63 23.85ZM-15.09 24.14L8.69 0.14L8.39 -0.14L-15.39 23.86ZM-10.4 24.15L13.74 0.15L13.46 -0.15L-10.68 23.85ZM-5.34 24.14L18.47 0.14L18.17 -0.14L-5.64 23.86ZM-0.53 24.14L23.24 0.14L22.94 -0.14L-0.83 23.86ZM4.16 24.14L28.11 0.14L27.81 -0.14L3.86 23.86ZM8.58 24.15L32.83 0.15L32.55 -0.15L8.3 23.85ZM13.51 24.15L37.68 0.15L37.4 -0.15L13.23 23.85ZM18.48 24.14L42.12 0.14L41.82 -0.14L18.18 23.86ZM22.95 24.15L47.25 0.15L46.97 -0.15L22.67 23.85Z"/>
+    </g>
+  </g>
+  <g filter="url(#pthui2st)" fill="none">
+    <path data-role="body" d="M12.06 3.71L5.58 10.23H10.16V20.58H13.86V9.98H18.39"/>
+  </g>
+</svg>

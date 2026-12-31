@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" data-theme="pensil" data-style="sharp" data-eye="12,12">
+  <defs>
+    <filter id="picydkot" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="1" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.42" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#picydkot)">
+    <rect data-role="body" x="3.06" y="4.56" width="17.97" height="15.01"/>
+    <circle data-role="detail" cx="16.49" cy="9.08" r="1.46"/>
+    <path data-role="detail" d="M5.47 16.92L10.42 11.09L15 16.42"/>
+  </g>
+</svg>

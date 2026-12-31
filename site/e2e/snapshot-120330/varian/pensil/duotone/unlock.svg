@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="duotone" data-eye="12,13.5">
+  <defs>
+    <filter id="pvotwcbt" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="71" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="pvotwcbm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="body" d="M7.22 10.79H17.09A1.91 2.07 0 0 1 19.11 13.1V18.97A1.99 2.12 0 0 1 16.98 20.86H7.2A2.01 2.1 0 0 1 5.18 19.2V13.19A2.11 1.93 0 0 1 7.22 10.99"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M8.55 11.22V7.19A3.48 3.43 0 0 1 15.69 7.18V8.6"/>
+        <circle data-role="detail" cx="11.85" cy="17.05" r="1.56"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#pvotwcbm)">
+    <g fill="var(--ca-accent,currentColor)" fill-opacity="0.16" stroke="none">
+      <path data-role="body" d="M7.22 10.79H17.09A1.91 2.07 0 0 1 19.11 13.1V18.97A1.99 2.12 0 0 1 16.98 20.86H7.2A2.01 2.1 0 0 1 5.18 19.2V13.19A2.11 1.93 0 0 1 7.22 10.99"/>
+    </g>
+    <g filter="url(#pvotwcbt)" fill="var(--ca-accent,currentColor)" stroke="none">
+      <path d="M-25.42 0.18L-1.1 24.18L-0.74 23.82L-25.06 -0.18ZM-22.49 0.18L1.31 24.18L1.67 23.82L-22.13 -0.18ZM-19.95 0.18L3.85 24.18L4.21 23.82L-19.59 -0.18ZM-17.43 0.18L6.33 24.18L6.69 23.82L-17.07 -0.18ZM-14.88 0.18L9.23 24.18L9.59 23.82L-14.52 -0.18ZM-12.31 0.18L11.73 24.18L12.09 23.82L-11.95 -0.18ZM-9.59 0.18L13.85 24.18L14.21 23.82L-9.23 -0.18ZM-7.4 0.18L16.74 24.18L17.1 23.82L-7.04 -0.18ZM-4.54 0.18L19.4 24.18L19.76 23.82L-4.18 -0.18ZM-2.38 0.18L21.5 24.18L21.86 23.82L-2.02 -0.18ZM0.07 0.18L24.21 24.18L24.57 23.82L0.43 -0.18ZM2.56 0.18L27.01 24.18L27.37 23.82L2.92 -0.18ZM5.54 0.18L29.55 24.18L29.91 23.82L5.9 -0.18ZM7.84 0.18L31.71 24.18L32.07 23.82L8.2 -0.18ZM10.28 0.18L34.3 24.18L34.66 23.82L10.64 -0.18ZM13.16 0.18L37.26 24.18L37.62 23.82L13.52 -0.18ZM15.41 0.18L39.54 24.18L39.9 23.82L15.77 -0.18ZM18.35 0.18L41.98 24.18L42.34 23.82L18.71 -0.18ZM20.39 0.18L44.68 24.18L45.04 23.82L20.75 -0.18ZM22.99 0.18L46.95 24.18L47.31 23.82L23.35 -0.18Z"/>
+    </g>
+  </g>
+  <g filter="url(#pvotwcbt)" fill="none">
+    <path data-role="body" d="M7.22 10.79H17.09A1.91 2.07 0 0 1 19.11 13.1V18.97A1.99 2.12 0 0 1 16.98 20.86H7.2A2.01 2.1 0 0 1 5.18 19.2V13.19A2.11 1.93 0 0 1 7.22 10.99"/>
+    <path data-role="detail" d="M8.55 11.22V7.19A3.48 3.43 0 0 1 15.69 7.18V8.6"/>
+    <circle data-role="detail" cx="11.85" cy="17.05" r="1.56"/>
+  </g>
+</svg>

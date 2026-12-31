@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-theme="neon" data-style="duotone" data-eye="12,12">
+  <defs>
+    <filter id="ca-neon-glow" filterUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.67" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#ca-neon-glow)" stroke="var(--ca-accent,currentColor)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.64">
+    <path data-role="body" d="M5.5 3.5H8L10 8L7.5 9.5C8.8 12.4 11.6 15.2 14.5 16.5L16 14L20.5 16V18.5C20.5 19.6 19.6 20.5 18.5 20.5H18C10.2 20.5 3.5 13.8 3.5 6V5.5C3.5 4.4 4.4 3.5 5.5 3.5Z"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path data-role="body" d="M5.5 3.5H8L10 8L7.5 9.5C8.8 12.4 11.6 15.2 14.5 16.5L16 14L20.5 16V18.5C20.5 19.6 19.6 20.5 18.5 20.5H18C10.2 20.5 3.5 13.8 3.5 6V5.5C3.5 4.4 4.4 3.5 5.5 3.5Z" fill="var(--ca-accent,currentColor)" fill-opacity="0.3"/>
+  </g>
+</svg>

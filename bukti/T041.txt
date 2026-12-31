@@ -1,0 +1,146 @@
+T041 - Audit kebocoran aset Pro di repo publik caicon (PRD 6.4 L4)
+Skrip: C:/Product/caicon/scripts/audit-public.mjs (baru, belum di-commit)
+Periksa: (1) generator tema Pro di repo publik (2) isi dist/ build default (3) git ls-files:
+         generator Pro/.env/overrides/ (4) secret di git (nilai tidak dicetak) (5) varian situs hasil generate.
+Repo privat caicon-pro (generators/*.mjs, overrides) tetap terpisah; git ls-files publik = 441 berkas.
+
+== 1) SEBELUM perbaikan: dist/ berisi 10 tema x 7 gaya (3500 SVG, termasuk 9 tema Pro) ==
+$ cd /c/Product/caicon && node scripts/audit-public.mjs
+CAIcon audit publik (T041) — PRD 6.4 L4: aset Pro tidak ada di build publik
+repo: C:\Product\caicon
+
+--- hasil ---
+PASS  1. Tidak ada berkas generator tema Pro di repo publik
+      hanya scripts/generators/garis.mjs
+TEMUAN  2. dist/ build publik hanya garis/regular dan garis/solid
+      temuan: dist/boneka/ (350 berkas); dist/dot-bulat/ (350 berkas); dist/dot-kotak/ (350 berkas); dist/garis/bold/ (50 berkas); dist/garis/duotone/ (50 berkas); dist/garis/light/ (50 berkas); dist/garis/sharp/ (50 berkas); dist/garis/thin/ (50 berkas); dist/isometrik/ (350 berkas); dist/kertas/ (350 berkas); dist/krayon/ (350 berkas); dist/neon/ (350 berkas); dist/pensil/ (350 berkas); dist/piksel/ (350 berkas)
+PASS  3. git ls-files tidak memuat generator Pro, .env, atau path overrides/
+      441 berkas tracked bersih
+PASS  4. Tidak ada secret di git (pola token/api_key/secret)
+      437 berkas teks dipindai, 0 kandidat
+TEMUAN  5. Varian situs (site/static/varian, site/build/varian) hanya garis regular+solid
+      temuan: site/static/varian/boneka/ (350 berkas); site/static/varian/dot-bulat/ (350 berkas); site/static/varian/dot-kotak/ (350 berkas); site/static/varian/garis/bold/ (50 berkas); site/static/varian/garis/duotone/ (50 berkas); site/static/varian/garis/light/ (50 berkas); site/static/varian/garis/sharp/ (50 berkas); site/static/varian/garis/thin/ (50 berkas); site/static/varian/isometrik/ (350 berkas); site/static/varian/kertas/ (350 berkas); site/static/varian/krayon/ (350 berkas); site/static/varian/neon/ (350 berkas); site/static/varian/pensil/ (350 berkas); site/static/varian/piksel/ (350 berkas); site/build/varian/boneka/ (350 berkas); site/build/varian/dot-bulat/ (350 berkas); site/build/varian/dot-kotak/ (350 berkas); site/build/varian/garis/bold/ (50 berkas); site/build/varian/garis/duotone/ (50 berkas); site/build/varian/garis/light/ (50 berkas); site/build/varian/garis/sharp/ (50 berkas); site/build/varian/garis/thin/ (50 berkas); site/build/varian/isometrik/ (350 berkas); site/build/varian/kertas/ (350 berkas); site/build/varian/krayon/ (350 berkas); site/build/varian/neon/ (350 berkas); site/build/varian/pensil/ (350 berkas); site/build/varian/piksel/ (350 berkas) (jalankan ulang `npm run build` di site/ setelah dist bersih)
+
+--- rincian ---
+  varian Pro di dist: dist/boneka/ (350 berkas)
+  varian Pro di dist: dist/dot-bulat/ (350 berkas)
+  varian Pro di dist: dist/dot-kotak/ (350 berkas)
+  varian Pro di dist: dist/garis/bold/ (50 berkas)
+  varian Pro di dist: dist/garis/duotone/ (50 berkas)
+  varian Pro di dist: dist/garis/light/ (50 berkas)
+  varian Pro di dist: dist/garis/sharp/ (50 berkas)
+  varian Pro di dist: dist/garis/thin/ (50 berkas)
+  varian Pro di dist: dist/isometrik/ (350 berkas)
+  varian Pro di dist: dist/kertas/ (350 berkas)
+  varian Pro di dist: dist/krayon/ (350 berkas)
+  varian Pro di dist: dist/neon/ (350 berkas)
+  varian Pro di dist: dist/pensil/ (350 berkas)
+  varian Pro di dist: dist/piksel/ (350 berkas)
+  varian Pro di situs: site/static/varian/boneka/ (350 berkas)
+  varian Pro di situs: site/static/varian/dot-bulat/ (350 berkas)
+  varian Pro di situs: site/static/varian/dot-kotak/ (350 berkas)
+  varian Pro di situs: site/static/varian/garis/bold/ (50 berkas)
+  varian Pro di situs: site/static/varian/garis/duotone/ (50 berkas)
+  varian Pro di situs: site/static/varian/garis/light/ (50 berkas)
+  varian Pro di situs: site/static/varian/garis/sharp/ (50 berkas)
+  varian Pro di situs: site/static/varian/garis/thin/ (50 berkas)
+  varian Pro di situs: site/static/varian/isometrik/ (350 berkas)
+  varian Pro di situs: site/static/varian/kertas/ (350 berkas)
+  varian Pro di situs: site/static/varian/krayon/ (350 berkas)
+  varian Pro di situs: site/static/varian/neon/ (350 berkas)
+  varian Pro di situs: site/static/varian/pensil/ (350 berkas)
+  varian Pro di situs: site/static/varian/piksel/ (350 berkas)
+  varian Pro di situs: site/build/varian/boneka/ (350 berkas)
+  varian Pro di situs: site/build/varian/dot-bulat/ (350 berkas)
+  varian Pro di situs: site/build/varian/dot-kotak/ (350 berkas)
+  varian Pro di situs: site/build/varian/garis/bold/ (50 berkas)
+  varian Pro di situs: site/build/varian/garis/duotone/ (50 berkas)
+  varian Pro di situs: site/build/varian/garis/light/ (50 berkas)
+  varian Pro di situs: site/build/varian/garis/sharp/ (50 berkas)
+  varian Pro di situs: site/build/varian/garis/thin/ (50 berkas)
+  varian Pro di situs: site/build/varian/isometrik/ (350 berkas)
+  varian Pro di situs: site/build/varian/kertas/ (350 berkas)
+  varian Pro di situs: site/build/varian/krayon/ (350 berkas)
+  varian Pro di situs: site/build/varian/neon/ (350 berkas)
+  varian Pro di situs: site/build/varian/pensil/ (350 berkas)
+  varian Pro di situs: site/build/varian/piksel/ (350 berkas)
+
+KESIMPULAN: 2 TEMUAN — exit 1.
+  - 2. dist/ build publik hanya garis/regular dan garis/solid — temuan: dist/boneka/ (350 berkas); dist/dot-bulat/ (350 berkas); dist/dot-kotak/ (350 berkas); dist/garis/bold/ (50 berkas); dist/garis/duotone/ (50 berkas); dist/garis/light/ (50 berkas); dist/garis/sharp/ (50 berkas); dist/garis/thin/ (50 berkas); dist/isometrik/ (350 berkas); dist/kertas/ (350 berkas); dist/krayon/ (350 berkas); dist/neon/ (350 berkas); dist/pensil/ (350 berkas); dist/piksel/ (350 berkas)
+  - 5. Varian situs (site/static/varian, site/build/varian) hanya garis regular+solid — temuan: site/static/varian/boneka/ (350 berkas); site/static/varian/dot-bulat/ (350 berkas); site/static/varian/dot-kotak/ (350 berkas); site/static/varian/garis/bold/ (50 berkas); site/static/varian/garis/duotone/ (50 berkas); site/static/varian/garis/light/ (50 berkas); site/static/varian/garis/sharp/ (50 berkas); site/static/varian/garis/thin/ (50 berkas); site/static/varian/isometrik/ (350 berkas); site/static/varian/kertas/ (350 berkas); site/static/varian/krayon/ (350 berkas); site/static/varian/neon/ (350 berkas); site/static/varian/pensil/ (350 berkas); site/static/varian/piksel/ (350 berkas); site/build/varian/boneka/ (350 berkas); site/build/varian/dot-bulat/ (350 berkas); site/build/varian/dot-kotak/ (350 berkas); site/build/varian/garis/bold/ (50 berkas); site/build/varian/garis/duotone/ (50 berkas); site/build/varian/garis/light/ (50 berkas); site/build/varian/garis/sharp/ (50 berkas); site/build/varian/garis/thin/ (50 berkas); site/build/varian/isometrik/ (350 berkas); site/build/varian/kertas/ (350 berkas); site/build/varian/krayon/ (350 berkas); site/build/varian/neon/ (350 berkas); site/build/varian/pensil/ (350 berkas); site/build/varian/piksel/ (350 berkas) (jalankan ulang `npm run build` di site/ setelah dist bersih)
+exit code: 1
+
+== 2) node scripts/audit-public.mjs --clean-dist  (hapus 42 path Pro di dist/ + varian situs, lalu node scripts/build.mjs) ==
+$ node scripts/audit-public.mjs --clean-dist
+CAIcon audit publik (T041) — PRD 6.4 L4: aset Pro tidak ada di build publik
+repo: C:\Product\caicon
+
+--- clean-dist ---
+42 path Pro dihapus dari dist/ dan varian situs:
+  - dist/boneka/
+  - dist/dot-bulat/
+  - dist/dot-kotak/
+  - dist/garis/bold/
+  - dist/garis/duotone/
+  - dist/garis/light/
+  - dist/garis/sharp/
+  - dist/garis/thin/
+  - dist/isometrik/
+  - dist/kertas/
+  - dist/krayon/
+  - dist/neon/
+  - dist/pensil/
+  - dist/piksel/
+  - site/static/varian/boneka/
+  - site/static/varian/dot-bulat/
+  - site/static/varian/dot-kotak/
+  - site/static/varian/garis/bold/
+  - site/static/varian/garis/duotone/
+  - site/static/varian/garis/light/
+  ... dan 22 lainnya
+$ node scripts/build.mjs
+{"built":0,"skipped":100,"failed":0}
+build default: exit 0
+
+--- hasil ---
+PASS  1. Tidak ada berkas generator tema Pro di repo publik
+      hanya scripts/generators/garis.mjs
+PASS  2. dist/ build publik hanya garis/regular dan garis/solid
+      garis/regular=50, garis/solid=50
+PASS  3. git ls-files tidak memuat generator Pro, .env, atau path overrides/
+      441 berkas tracked bersih
+PASS  4. Tidak ada secret di git (pola token/api_key/secret)
+      437 berkas teks dipindai, 0 kandidat
+PASS  5. Varian situs (site/static/varian, site/build/varian) hanya garis regular+solid
+      bersih di site/static/varian, site/build/varian
+
+KESIMPULAN: BERSIH — 0 temuan (5/5 pemeriksaan PASS). Exit 0.
+exit code: 0
+
+== 3) VERIFIKASI ULANG setelah build situs T042 (npm run build di site/) ==
+$ node scripts/audit-public.mjs
+CAIcon audit publik (T041) — PRD 6.4 L4: aset Pro tidak ada di build publik
+repo: C:\Product\caicon
+
+--- hasil ---
+PASS  1. Tidak ada berkas generator tema Pro di repo publik
+      hanya scripts/generators/garis.mjs
+PASS  2. dist/ build publik hanya garis/regular dan garis/solid
+      garis/regular=50, garis/solid=50
+PASS  3. git ls-files tidak memuat generator Pro, .env, atau path overrides/
+      441 berkas tracked bersih
+PASS  4. Tidak ada secret di git (pola token/api_key/secret)
+      437 berkas teks dipindai, 0 kandidat
+PASS  5. Varian situs (site/static/varian, site/build/varian) hanya garis regular+solid
+      bersih di site/static/varian, site/build/varian
+
+KESIMPULAN: BERSIH — 0 temuan (5/5 pemeriksaan PASS). Exit 0.
+exit code: 0
+
+== Ringkasan ==
+Temuan sebelum perbaikan: 2 (dist/ 14 path Pro = 2450 SVG; varian situs 28 path Pro).
+Setelah --clean-dist + build default: dist/ hanya garis/regular (50) + garis/solid (50);
+site/static/varian dan site/build/varian hanya garis regular+solid (100 SVG).
+git ls-files: 0 generator Pro, 0 .env, 0 path overrides/; scan secret 437 berkas teks: 0 kandidat.
+
+STATUS: T041 PASS - audit exit 0 setelah pembersihan (5/5 PASS).

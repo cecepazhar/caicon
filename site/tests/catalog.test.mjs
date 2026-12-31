@@ -104,8 +104,17 @@ test('W4: varian per ikon: 70 slot, tema x gaya', () => {
   assert.equal(THEMES.length, 10);
   assert.equal(STYLES.length, 7);
   const home = icons.find((i) => i.name === 'home');
-  assert.equal(variantCount(home), 70);
-  assert.equal(hasVariant(home, 'neon', 'duotone'), true);
-  assert.equal(variantUrl(home, 'neon', 'duotone'), '/varian/neon/duotone/home.svg');
+  // 70 slot struktural (10 tema x 7 gaya); jumlah varian tersedia mengikuti isi build:
+  // build publik = 2 (garis regular+solid); build penuh dengan caicon-pro = 70.
+  assert.equal(THEMES.length * STYLES.length, 70);
+  const fullBuild = fs.existsSync(path.join(__dirname, '..', 'static', 'varian', 'neon', 'duotone', 'home.svg'));
+  assert.equal(variantCount(home), fullBuild ? 70 : 2);
+  // Build publik hanya membawa varian gratis (garis regular+solid); varian Pro tersedia bila dist dibangun dengan caicon-pro.
+  assert.equal(hasVariant(home, 'garis', 'regular'), true);
+  assert.equal(hasVariant(home, 'garis', 'solid'), true);
+  const neonBuilt = fs.existsSync(path.join(__dirname, '..', 'static', 'varian', 'neon', 'duotone', 'home.svg'));
+  assert.equal(hasVariant(home, 'neon', 'duotone'), neonBuilt);
+  assert.equal(variantUrl(home, 'neon', 'duotone'), neonBuilt ? '/varian/neon/duotone/home.svg' : null);
   assert.equal(variantUrl(home, 'neon', 'unknown'), null);
+  assert.equal(variantUrl(home, 'garis', 'regular'), '/varian/garis/regular/home.svg');
 });

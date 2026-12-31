@@ -1,0 +1,269 @@
+{
+  "task": "T037",
+  "baseUrl": "http://127.0.0.1:4342",
+  "browser": "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
+  "ranAt": "2026-12-31T05:18:36.982Z",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "results": [
+    {
+      "id": "g1",
+      "name": "W3 virtualisasi: /?semua=1 total 2450 ikon, sel DOM & node jauh < 2450",
+      "pass": true,
+      "details": {
+        "scenarios": [
+          {
+            "label": "default /",
+            "navLoadMs": 489,
+            "ttfbMs": 8,
+            "domNodes": 709,
+            "cells": 50,
+            "cellWraps": 50,
+            "dataTotal": 50,
+            "dataRendered": 50,
+            "dataCols": 9,
+            "windowingNote": "Virtualisasi aktif: 50 dari 50 sel dirender (6 baris × 9 kolom).",
+            "resources": 20,
+            "totalTransferBytes": 124757,
+            "totalDecodedBytes": 733800
+          },
+          {
+            "label": "semua=1 (2450 nama)",
+            "navLoadMs": 227,
+            "ttfbMs": 6,
+            "domNodes": 761,
+            "cells": 63,
+            "cellWraps": 50,
+            "dataTotal": 2450,
+            "dataRendered": 63,
+            "dataCols": 9,
+            "windowingNote": "Virtualisasi aktif: 63 dari 2450 sel dirender (273 baris × 9 kolom).",
+            "resources": 20,
+            "totalTransferBytes": 124757,
+            "totalDecodedBytes": 733800
+          }
+        ],
+        "largestResources": [
+          {
+            "label": "default /",
+            "top": [
+              {
+                "name": "D53asmzv.js",
+                "transfer": 62630,
+                "decoded": 566298,
+                "dur": 222
+              },
+              {
+                "name": "X5HBHfsT.js",
+                "transfer": 11287,
+                "decoded": 28717,
+                "dur": 61
+              },
+              {
+                "name": "Dnsk11fl.js",
+                "transfer": 9433,
+                "decoded": 23186,
+                "dur": 33
+              },
+              {
+                "name": "2.CSOMckex.js",
+                "transfer": 6432,
+                "decoded": 15034,
+                "dur": 216
+              },
+              {
+                "name": "QNbSDQa_.js",
+                "transfer": 5408,
+                "decoded": 11188,
+                "dur": 189
+              }
+            ]
+          },
+          {
+            "label": "semua=1 (2450 nama)",
+            "top": [
+              {
+                "name": "D53asmzv.js",
+                "transfer": 62630,
+                "decoded": 566298,
+                "dur": 38
+              },
+              {
+                "name": "X5HBHfsT.js",
+                "transfer": 11287,
+                "decoded": 28717,
+                "dur": 21
+              },
+              {
+                "name": "Dnsk11fl.js",
+                "transfer": 9433,
+                "decoded": 23186,
+                "dur": 20
+              },
+              {
+                "name": "2.CSOMckex.js",
+                "transfer": 6432,
+                "decoded": 15034,
+                "dur": 35
+              },
+              {
+                "name": "QNbSDQa_.js",
+                "transfer": 5408,
+                "decoded": 11188,
+                "dur": 32
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "g2",
+      "name": "W3 scroll grid 2450 ikon: frame avg < 33ms, sel DOM tetap sedikit, window berganti",
+      "pass": true,
+      "details": {
+        "avgFrameMs": 16.85,
+        "p95FrameMs": 16.8,
+        "maxFrameMs": 33.4,
+        "longFramesOver33ms": 2,
+        "framesOver50ms": 0,
+        "minRenderedCells": 81,
+        "maxRenderedCells": 90,
+        "distinctRenderedCounts": [
+          81,
+          90
+        ],
+        "distinctWindowsObserved": 60,
+        "totalDuringScroll": [
+          2450
+        ],
+        "scrollHeight": 40404,
+        "clientHeight": 630,
+        "domNodesAfterScroll": 460,
+        "sampleFrames": [
+          -5.5,
+          16.6,
+          33.3,
+          16.7,
+          16.7,
+          16.7,
+          16.6,
+          16.7,
+          16.6,
+          16.7,
+          16.7,
+          16.7
+        ]
+      }
+    },
+    {
+      "id": "g3",
+      "name": "W3 muat awal 4G (1.6 Mbps / 150 ms RTT): load < 3000 ms dan interaktif < 3000 ms",
+      "pass": true,
+      "details": {
+        "network": "CDP Network.emulateNetworkConditions: offline=false, latency=150ms, download=1.6Mbps, upload=750kbps, cache disabled",
+        "scenarios": [
+          {
+            "label": "default /",
+            "url": "http://127.0.0.1:4342/",
+            "wallLoadMs": 739,
+            "ttfbMs": 155,
+            "domContentLoadedMs": 710,
+            "loadMs": 713,
+            "interactiveAtMs": 1446,
+            "domNodes": 697,
+            "cells": 49,
+            "dataTotal": 50,
+            "dataRendered": 49,
+            "resources": 14,
+            "totalTransferBytes": 48314,
+            "afterInteractiveTransferBytes": 124757,
+            "afterInteractiveResources": 20,
+            "afterInteractiveLargest": [
+              {
+                "name": "D53asmzv.js",
+                "transfer": 62630,
+                "decoded": 566298,
+                "dur": 1006
+              },
+              {
+                "name": "X5HBHfsT.js",
+                "transfer": 11287,
+                "decoded": 28717,
+                "dur": 334
+              },
+              {
+                "name": "Dnsk11fl.js",
+                "transfer": 9433,
+                "decoded": 23186,
+                "dur": 319
+              },
+              {
+                "name": "2.CSOMckex.js",
+                "transfer": 6432,
+                "decoded": 15034,
+                "dur": 711
+              },
+              {
+                "name": "QNbSDQa_.js",
+                "transfer": 5408,
+                "decoded": 11188,
+                "dur": 644
+              }
+            ]
+          },
+          {
+            "label": "semua=1 (2450 nama)",
+            "url": "http://127.0.0.1:4342/?semua=1",
+            "wallLoadMs": 712,
+            "ttfbMs": 155,
+            "domContentLoadedMs": 687,
+            "loadMs": 690,
+            "interactiveAtMs": 1375,
+            "domNodes": 697,
+            "cells": 49,
+            "dataTotal": 50,
+            "dataRendered": 49,
+            "resources": 14,
+            "totalTransferBytes": 48314,
+            "afterInteractiveTransferBytes": 124757,
+            "afterInteractiveResources": 20,
+            "afterInteractiveLargest": [
+              {
+                "name": "D53asmzv.js",
+                "transfer": 62630,
+                "decoded": 566298,
+                "dur": 1042
+              },
+              {
+                "name": "X5HBHfsT.js",
+                "transfer": 11287,
+                "decoded": 28717,
+                "dur": 335
+              },
+              {
+                "name": "Dnsk11fl.js",
+                "transfer": 9433,
+                "decoded": 23186,
+                "dur": 319
+              },
+              {
+                "name": "2.CSOMckex.js",
+                "transfer": 6432,
+                "decoded": 15034,
+                "dur": 744
+              },
+              {
+                "name": "QNbSDQa_.js",
+                "transfer": 5408,
+                "decoded": 11188,
+                "dur": 618
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

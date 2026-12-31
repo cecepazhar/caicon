@@ -1,0 +1,80 @@
+BASE_URL=http://127.0.0.1:4342
+BROWSER=C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe
+[PASS] a W1 / -> grid tampil; ketik 'rumah' -> hasil memuat 'home'
+      gridVisible: true
+      dataTotalDefault: 50
+      cellsRenderedBeforeSearch: 50
+      dataRenderedBeforeSearch: 50
+      urlAfterSearch: http://127.0.0.1:4342/?q=rumah
+      resultBar: 1 ikon cocok untuk “rumah” · pratinjau tema garis / gaya regular
+      cellsShown: 1
+      namesShown: home
+      homeFound: true
+[PASS] b W2 filter kategori navigation + tema garis + gaya regular -> URL berisi query
+      url1: http://127.0.0.1:4342/?kategori=navigation&tema=garis&gaya=regular
+      url2AfterNeonBold: http://127.0.0.1:4342/?kategori=navigation&tema=neon&gaya=bold
+      selectsBeforeReload: {"kategori":"navigation","tema":"garis","gaya":"regular"}
+      selectsAfterReload: {"kategori":"navigation","tema":"garis","gaya":"regular"}
+      resultBarAfterNeonBold: 5 ikon cocok di kategori Navigasi · pratinjau tema neon / gaya bold Varian yang belum tersedia ditampilkan dengan master garis Regular.
+      allCellsCategoryNavigation: true
+      sampleCellCount: 5
+[FAIL] c W4 /ikon/home.html -> nama, kata kunci, 70 slot varian
+      urlHtml: http://127.0.0.1:4342/ikon/home.html
+      htmlHttpStatus: 200
+      htmlH1AfterHydration: 404
+      htmlKeywordsId: 
+      htmlSlotCount: 0
+      urlClean: http://127.0.0.1:4342/ikon/home
+      cleanHttpStatus: 200
+      cleanH1: home
+      cleanKeywordsId: rumah, beranda
+      cleanKeywordsEn: house, home, main
+      cleanSlotCount: 70
+      cleanFilledSlots: 70
+      cleanEmptySlots: 0
+      cleanVariantSummary: KATEGORI Navigasi navigation BATCH 1 VARIAN TERSEDIA 70 / 70
+      cleanCodeStartsWithSvg: true
+      cleanUrlOk: true
+      note: URL .html tampil 200 saat HTTP tetapi setelah hidrasi berubah jadi 404 (param nama="home.html"); URL bersih /ikon/home (yang dipakai link situs) menampilkan 70/70 slot.
+[PASS] d W6 salin kode SVG, Svelte, Templ (clipboard = isi panel tiap tab)
+      perTab: [{"tab":"svg","copyButtonTextAfterClick":"Tersalin ✓","shownLength":333,"clipboardLength":336,"clipboardHasCRLF":true,"clipboardEqualsPanel":true,"contentValid":true,"head":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#e2e8f0\" stroke-widt"},{"tab":"svelte","copyButtonTextAfterClick":"Tersalin ✓","shownLength":131,"clipboardLength":135,"clipboardHasCRLF":true,"clipboardEqualsPanel":true,"contentValid":true,"head":"<script>\r\\n  import { Home } from '@caicon/svelte/garis';\r\\n</script>\r\\n\r\\n<Home size={96} color=\"#e2e8f"},{"tab":"templ","copyButtonTextAfterClick":"Tersalin ✓","shownLength":312,"clipboardLength":322,"clipboardHasCRLF":true,"clipboardEqualsPanel":true,"contentValid":true,"head":"// ikon_home.templ — komponen Templ CAIcon (tema garis, gaya regular)\r\\npackage komponen\r\\n\r\\nimport (\r"}]
+[PASS] e W6 unduh SVG (event download, isi = pratinjau) dan PNG 256 sukses (>1KB, 256x256)
+      svgDefaultFile: e2e\downloads\home-garis-regular.svg
+      svgDefaultSuggested: home-garis-regular.svg
+      svgDefaultSizeBytes: 333
+      svgDefaultValid: true
+      svgDefaultEqualsSnippet: true
+      svgNeonFile: e2e\downloads\home-neon-regular.svg
+      svgNeonSuggested: home-neon-regular.svg
+      svgNeonSizeBytes: 1058
+      svgNeonValid: true
+      svgNeonOver1KB: true
+      svgNeonEqualsSnippet: true
+      png256File: e2e\downloads\home-neon-regular-256.png
+      png256Suggested: home-neon-regular-256.png
+      png256SizeBytes: 61909
+      png256Signature: true
+      png256Dimensions: 256x256
+      png256Over1KB: true
+[PASS] f halaman harga/lisensi/pasang/changelog tidak 404 (langsung .html, clean URL, klik nav)
+      htmlUrls: ["/harga.html -> 200 h1=\"Free dan Pro\"","/lisensi.html -> 200 h1=\"Lisensi ikon\"","/pasang.html -> 200 h1=\"Cara memasang CAIcon\"","/changelog.html -> 200 h1=\"Riwayat perubahan\""]
+      cleanUrls: ["/harga -> 200 h1=\"Free dan Pro\"","/lisensi -> 200 h1=\"Lisensi ikon\"","/pasang -> 200 h1=\"Cara memasang CAIcon\"","/changelog -> 200 h1=\"Riwayat perubahan\""]
+      navClicks: ["/harga -> url=http://127.0.0.1:4342/harga h1=\"Free dan Pro\"","/lisensi -> url=http://127.0.0.1:4342/lisensi h1=\"Lisensi ikon\"","/pasang -> url=http://127.0.0.1:4342/pasang h1=\"Cara memasang CAIcon\"","/changelog -> url=http://127.0.0.1:4342/changelog h1=\"Riwayat perubahan\""]
+[PASS] w5 W5 pengaturan (warna, putar, balik, ukuran, tebal tetap, latar) -> pratinjau berubah dan ekspor sama
+      checks: {"colorApplied":true,"rotateApplied":true,"flipApplied":true,"sizeApplied":true,"fixedStrokeChangedPreview":true,"backgroundApplied":true}
+      previewRendered: true
+      exportEqualsSnippet: true
+      exportHasSettings: true
+      exportSvgSizeBytes: 460
+      png256DimensionsAfterSettings: 256x256
+      png256SizeBytes: 6305
+[PASS] w7 W7 pilih 2 ikon -> Unduh ZIP berisi 2 SVG sesuai pilihan
+      selectedBar: 2 ikon dipilih · zip varian garis/regular Unduh ZIP (2 SVG) Kosongkan
+      zipButton: Unduh ZIP (2 SVG)
+      suggestedFilename: caicon-garis-regular-2ikon.zip
+      zipSizeBytes: 940
+      entries: garis/regular/home.svg (315 B, svg=true), garis/regular/menu.svg (363 B, svg=true)
+      zipFile: e2e\downloads\pilihan-2.zip
+
+RINGKASAN e2e: 7/8 PASS, 1 FAIL
+Hasil JSON: C:\Product\caicon\site\e2e\e2e-results.json

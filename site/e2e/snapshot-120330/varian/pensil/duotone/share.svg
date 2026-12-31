@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="duotone" data-eye="12,12">
+  <defs>
+    <filter id="pg0btzjt" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="75" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="pg0btzjm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle data-role="body" cx="4.98" cy="11.98" r="2.46"/>
+        <circle data-role="body" cx="17.97" cy="5.71" r="2.45"/>
+        <circle data-role="body" cx="17.84" cy="18.71" r="2.56"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M7.16 10.64L16.21 7.16"/>
+        <path data-role="detail" d="M6.84 13.52L16.23 17.23"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#pg0btzjm)">
+    <g fill="var(--ca-accent,currentColor)" fill-opacity="0.16" stroke="none">
+      <circle data-role="body" cx="4.98" cy="11.98" r="2.46"/>
+      <circle data-role="body" cx="17.97" cy="5.71" r="2.45"/>
+      <circle data-role="body" cx="17.84" cy="18.71" r="2.56"/>
+    </g>
+    <g filter="url(#pg0btzjt)" fill="var(--ca-accent,currentColor)" stroke="none">
+      <path d="M-25.35 0.18L-1.33 24.18L-0.97 23.82L-24.99 -0.18ZM-22.4 0.18L1.57 24.18L1.93 23.82L-22.04 -0.18ZM-20.07 0.18L3.94 24.18L4.3 23.82L-19.71 -0.18ZM-17.85 0.18L6.45 24.18L6.81 23.82L-17.49 -0.18ZM-14.73 0.18L9.13 24.18L9.49 23.82L-14.37 -0.18ZM-12.23 0.18L11.55 24.18L11.91 23.82L-11.87 -0.18ZM-9.77 0.18L14.27 24.18L14.63 23.82L-9.41 -0.18ZM-7.32 0.18L16.64 24.18L17 23.82L-6.96 -0.18ZM-4.82 0.18L19.43 24.18L19.79 23.82L-4.46 -0.18ZM-2.07 0.18L21.46 24.18L21.82 23.82L-1.71 -0.18ZM0.12 0.18L24.53 24.18L24.89 23.82L0.48 -0.18ZM2.54 0.18L26.72 24.18L27.08 23.82L2.9 -0.18ZM5.55 0.18L29.6 24.18L29.96 23.82L5.91 -0.18ZM7.87 0.18L31.92 24.18L32.28 23.82L8.23 -0.18ZM10.66 0.18L34.37 24.18L34.73 23.82L11.02 -0.18ZM12.88 0.18L36.87 24.18L37.23 23.82L13.24 -0.18ZM15.63 0.18L39.65 24.18L40.01 23.82L15.99 -0.18ZM18.37 0.18L41.83 24.18L42.19 23.82L18.73 -0.18ZM20.53 0.18L44.41 24.18L44.77 23.82L20.89 -0.18ZM23.16 0.18L47.45 24.18L47.81 23.82L23.52 -0.18Z"/>
+    </g>
+  </g>
+  <g filter="url(#pg0btzjt)" fill="none">
+    <circle data-role="body" cx="4.98" cy="11.98" r="2.46"/>
+    <circle data-role="body" cx="17.97" cy="5.71" r="2.45"/>
+    <circle data-role="body" cx="17.84" cy="18.71" r="2.56"/>
+    <path data-role="detail" d="M7.16 10.64L16.21 7.16"/>
+    <path data-role="detail" d="M6.84 13.52L16.23 17.23"/>
+  </g>
+</svg>

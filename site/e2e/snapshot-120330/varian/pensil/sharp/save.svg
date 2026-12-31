@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="butt" stroke-linejoin="miter" data-theme="pensil" data-style="sharp" data-eye="12,11">
+  <defs>
+    <filter id="po2pe2nt" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="1.05" numOctaves="1" seed="37" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.42" xChannelSelector="R" yChannelSelector="G"/></filter>
+  </defs>
+  <g filter="url(#po2pe2nt)">
+    <path data-role="body" d="M3.07 3.01H14.92L21.04 8.99V20.98H3.02"/>
+    <path data-role="detail" d="M7.02 2.95V7.43H12.95V2.98"/>
+    <path data-role="detail" d="M5.99 21.06V13.99H16V21.02"/>
+  </g>
+</svg>

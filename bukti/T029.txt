@@ -1,0 +1,91 @@
+T029 — Override manual caicon-pro/overrides/<tema>/<nama>-<gaya>.svg
+Berkas diubah: scripts/build.mjs, tests/build.test.mjs, docs/CONTRACTS.md, bukti/T029.txt
+Repo: C:/Product/caicon (publik) + C:/Product/caicon-pro (privat, overrides sementara lalu dihapus)
+Tidak ada git commit.
+
+===============================================================================
+1) npm test (39 tes, termasuk 2 tes baru T029)
+===============================================================================
+$ cd /c/Product/caicon && npm test
+--- potongan output relevan ---
+✔ gerbang build: --force membangun master tidak valid dan mencatatnya di pesan (274.22ms)
+✔ T029: override dipakai apa adanya ke dist; tanpa override hasil generator biasa (332.3718ms)
+✔ T029: cache key memuat hash override; ubah/hapus override memicu rebuild (563.5372ms)
+...
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5818.2608
+exit=0
+
+Cakupan tes baru (tests/build.test.mjs, memakai CAICON_PRO_DIR sementara di os.tmpdir()):
+- overrides/garis/home-regular.svg (gratis) + overrides/garis/home-bold.svg (Pro, gerbang Pro lolos
+  karena PRO_DIR tmp berisi generators/) -> dist identik byte-per-byte dengan isi override; ikon lain
+  (box) dan gaya lain (solid) tetap hasil generator; stderr memuat "override dipakai: <path>";
+  master di repo publik tidak berubah (override tidak disalin balik).
+- tanpa override -> dist/garis/regular/home.svg == generate(MASTER_HOME, 'regular').
+- cache: build ulang -> skipped 4; ubah override -> built 1/skipped 3 dan dist ikut berubah;
+  override tanpa viewBox -> exit 1, failed 1, stderr "override tidak valid", dist lama tidak ditimpa;
+  override kosong -> exit 1, stderr "berkas kosong"; override dihapus -> built 1, kembali ke generator.
+
+===============================================================================
+2) Demonstrasi nyata dengan override sementara di C:/Product/caicon-pro (lalu dihapus)
+===============================================================================
+Override sementara (overrides/garis/home-regular.svg):
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-role="body">
+  <path d="M4 12h16"/>
+</svg>
+
+Perintah (dist/cache/validate diarahkan ke dir scratch agar dist repo tidak berubah):
+$ CAICON_PRO_DIR=C:/Product/caicon-pro CAICON_DIST_DIR=<scratch>/t029-demo/dist \
+  CAICON_CACHE_FILE=<scratch>/t029-demo/cache.json CAICON_VALIDATE_FILE=<scratch>/t029-demo/validate.json \
+  node scripts/build.mjs --names home --theme garis --style regular
+
+== [1] build dengan override sementara ==
+CAIcon build: override dipakai: C:\Product\caicon-pro\overrides\garis\home-regular.svg
+{"built":1,"skipped":0,"failed":0}
+exit=0
+dist/garis/regular/home.svg:
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-role="body">
+  <path d="M4 12h16"/>
+</svg>
+cmp override vs dist -> SAMA PERSIS (cmp OK)
+
+== [2] build ulang (cache) ==
+{"built":0,"skipped":1,"failed":0}
+exit=0
+
+== [3] ubah override (path jadi M6 6l12 12) -> rebuild ==
+CAIcon build: override dipakai: C:\Product\caicon-pro\overrides\garis\home-regular.svg
+{"built":1,"skipped":0,"failed":0}
+exit=0
+dist/garis/regular/home.svg:
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-role="body">
+  <path d="M6 6l12 12"/>
+</svg>
+
+== [4] hapus override -> generator biasa ==
+{"built":1,"skipped":0,"failed":0}
+exit=0
+dist/garis/regular/home.svg:
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-eye="12,12">
+  <path data-role="body" d="M3.5 11 L12 3.5 L20.5 11 H18 V20.5 H6 V11 Z"/>
+  <path data-role="detail" d="M10 20.5 V14.5 H14 V20.5"/>
+</svg>
+
+== pembersihan ==
+$ rm -f /c/Product/caicon-pro/overrides/garis/home-regular.svg
+$ rmdir /c/Product/caicon-pro/overrides/garis
+$ find /c/Product/caicon-pro/overrides -type f | wc -l
+0
+
+===============================================================================
+3) Kebocoran aset Pro
+===============================================================================
+- Override hanya dibaca dari CAICON_PRO_DIR (default ../caicon-pro) dan ditulis ke dist/ yang git-ignored;
+  tidak ada berkas Pro yang ditulis ke icons/master, scripts, atau sumber repo publik.
+- Di repo privat caicon-pro: overrides/ kembali kosong setelah demo.

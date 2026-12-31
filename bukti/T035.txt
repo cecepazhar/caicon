@@ -1,0 +1,62 @@
+T035 — Panel pengaturan, pratinjau = ekspor (W5)
+Sumber: site/src/lib/transform.js (fungsi tunggal transformSvg), site/src/routes/ikon/[name]/+page.svelte (panel Pengaturan)
+Status: SELESAI
+
+Kontrol di panel Pengaturan:
+- Warna utama (color picker / currentColor)
+- Warna kedua (accent duotone, fallback ke warna utama bila kosong)
+- Ukuran (size 16..256 langkah 8; ekspor PNG 64/128/256/512)
+- Tebal garis (strokeWidth 0.5..6, hanya tema bergaris) + checkbox "Garis tidak ikut membesar" (fixedStroke)
+- Putar 0/90/180/270 derajat (rotate di pusat 12,12)
+- Balik H dan Balik V
+- Latar (rect 24x24 di luar grup rotasi, bisa transparan)
+- Ukuran titik (radius untuk dot-bulat/dot-kotak non-solid)
+Semua nilai masuk ke satu fungsi murni transformSvg(rawSvg, settings); pratinjau memakai string yang sama dengan unduhan SVG/PNG dan kode yang disalin (buildPreviewSvg === buildExportSvg === transformSvg).
+
+$ cd C:/Product/caicon/site && npm test
+✔ W5: transform default mempertahankan viewBox 24 dan ukuran mengatur width/height
+✔ W5: warna utama mengganti currentColor; warna kosong mempertahankan currentColor
+✔ W5: warna kedua (accent) untuk duotone; fallback ke warna utama
+✔ W5: tebal garis menimpa stroke-width root dan turunannya secara proporsional
+✔ W5: garis tidak ikut membesar (fixedStroke) -> tebal visual tetap, viewBox tetap
+✔ W5: putar 0/90/180/270 memakai rotasi tengah 12,12 dan menolak nilai lain
+✔ W5: balik H/V dan kombinasinya berada di dalam amplop transform yang sama
+✔ W5: latar menambah rect penuh di luar grup rotasi
+✔ W5: defs tetap di luar grup transform dan ikut dipertahankan
+✔ W5: ukuran titik (dot-bulat) mengubah radius semua arc, posisi titik tetap
+✔ W5: ukuran titik (dot-kotak) mengubah sisi kotak dan mempertahankan pusat tiap titik
+✔ W5: ukuran titik diabaikan untuk gaya solid tema dot (bukan grid titik)
+✔ W5: pratinjau dan ekspor identik karena memakai fungsi yang sama
+✔ W5: svgForPng memakai transform yang sama dengan ukuran target 64..512
+✔ W5: masukan berbahaya dinetralkan (hanya warna hex yang diterima)
+✔ W5: transform bekerja pada SVG asli dari katalog (icons.json)
+ℹ tests 38
+ℹ pass 38
+ℹ fail 0
+
+# uji asap seluruh 3500 varian x 3 setelan (10.500 transformasi), dot radius 0.25 pada 600 varian grid titik:
+$ node --input-type=module -e "<skrip site/src/lib/transform.js atas dist/*/*/*.svg>"
+files=3500 transform_ok=10500 dot_grid_variants=600 dot_radius_mismatch=0
+
+# contoh nyata (garis/regular/home.svg + {size:64, strokeWidth:3, fixedStroke:true, rotate:90, color:#22d3ee}):
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.125" stroke-linecap="round" stroke-linejoin="round" data-eye="12,12" width="64" height="64"><g transform="rotate(90 12 12)">
+  <path data-role="body" d="M3.5 11 L12 3.5 L20.5 11 H18 V20.5 H6 V11 Z"/>
+  <path data-role="detail" d="M10 20.5 V14.5 H14 V20.5"/>
+</g></svg>
+(viewBox tetap 0 0 24 24; stroke-width 1.125 user unit * 64/24 = 3 px -> tebal visual tetap 3 px, "garis tidak ikut membesar")
+
+# verifikasi SSR panel pengaturan:
+$ curl -s http://localhost:4319/ikon/home.html | grep -o 'Pengaturan\|Warna kedua (accent duotone)\|Garis tidak ikut membesar\|Ukuran titik\|data-preview-size="[0-9]*"' | sort | uniq -c
+      2 Pengaturan
+      1 Warna kedua (accent duotone)
+      1 Garis tidak ikut membesar
+      2 Ukuran titik
+      1 data-preview-size="96"
+
+# pratinjau SSR (default: color #e2e8f0, size 96):
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#e2e8f0" stroke-width="2" ... width="96" height="96">
+
+Keputusan desain (dicatat):
+- Warna hanya menerima hex (regex ^#(?:[0-9a-f]{3,8})$); masukan lain dinetralkan (uji injeksi ada).
+- "Garis tidak ikut membesar": viewBox tetap 24; root stroke-width = nilai * 24/size sehingga tebal px tetap.
+- Dot radius: dot-bulat menulis ulang radius arc (a<R><R> 0 11.001 0), dot-kotak menulis ulang rect per titik dengan pusat tetap; gaya solid tema dot bukan grid titik -> kontrol dinonaktifkan dan diabaikan (dotBaseRadius null).

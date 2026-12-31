@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter" data-style="sharp" data-eye="9,8">
+  <circle data-role="body" cx="9" cy="8" r="3.5"/>
+  <path data-role="body" d="M2 21 V19.5 C2 16 5 14 9 14 C13 14 16 16 16 19.5 V21 Z"/>
+  <circle data-role="body" cx="17.5" cy="8" r="3"/>
+  <circle cx="9" cy="8" r="3.5" fill="none" stroke-dasharray="0.65 1.15" stroke-width="0.8" stroke-linecap="butt" transform="translate(9 8) scale(0.428) translate(-9 -8)" data-part="jahitan"/>
+  <path d="M2 21 V19.5 C2 16 5 14 9 14 C13 14 16 16 16 19.5 V21 Z" fill="none" stroke-dasharray="0.65 1.15" stroke-width="0.8" stroke-linecap="butt" transform="translate(9 17.5) scale(0.429) translate(-9 -17.5)" data-part="jahitan"/>
+  <circle cx="17.5" cy="8" r="3" fill="none" stroke-dasharray="0.65 1.15" stroke-width="0.8" stroke-linecap="butt" transform="translate(17.501 8) scale(0.333) translate(-17.501 -8)" data-part="jahitan"/>
+  <path data-role="detail" d="M17 14 C19.5 14 22 16 22 19.5 V21" stroke-width="1.5"/>
+  <circle data-part="mata" cx="7.8" cy="8" r="0.9" fill="currentColor" stroke="none"/>
+  <circle data-part="mata" cx="10.2" cy="8" r="0.9" fill="currentColor" stroke="none"/>
+</svg>

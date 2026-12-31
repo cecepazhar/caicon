@@ -418,3 +418,125 @@ test('gerbang build: --force membangun master tidak valid dan mencatatnya di pes
   assert.equal(denied.status, 3, denied.stderr);
   assert.deepEqual(listFiles(ws2.distDir), ['garis/regular/home.svg', 'garis/solid/home.svg']);
 });
+
+// ---------------------------------------------------------------------------
+// T029: override manual caicon-pro/overrides/<tema>/<nama>-<gaya>.svg
+// ---------------------------------------------------------------------------
+
+const OVERRIDE_HOME = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" data-role="body">
+  <path d="M4 12h16"/>
+</svg>
+`;
+
+const OVERRIDE_HOME_2 = OVERRIDE_HOME.replace('M4 12h16', 'M6 6l12 12');
+
+function writeOverride(ws, theme, file, content) {
+  const dir = path.join(ws.proDir, 'overrides', theme);
+  fs.mkdirSync(dir, { recursive: true });
+  const full = path.join(dir, file);
+  fs.writeFileSync(full, content, 'utf8');
+  return full;
+}
+
+test('T029: override dipakai apa adanya ke dist; tanpa override hasil generator biasa', (t) => {
+  const ws = makeWorkspace(t);
+  const ovFile = writeOverride(ws, 'garis', 'home-regular.svg', OVERRIDE_HOME);
+  // Override untuk gaya Pro (bold) juga berlaku; gerbang Pro lolos karena PRO_DIR punya generators/.
+  const ovBold = writeOverride(ws, 'garis', 'home-bold.svg', OVERRIDE_HOME_2);
+
+  const run = runBuild([], ws.env);
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(run.json, { built: 4, skipped: 0, failed: 0 });
+  // Override dipakai byte-per-byte, bukan hasil generator.
+  assert.equal(fs.readFileSync(path.join(ws.distDir, 'garis', 'regular', 'home.svg'), 'utf8'), OVERRIDE_HOME);
+  assert.notEqual(OVERRIDE_HOME, generate(MASTER_HOME, 'regular'));
+  // Ikon lain tetap dari generator.
+  assert.equal(
+    fs.readFileSync(path.join(ws.distDir, 'garis', 'regular', 'box.svg'), 'utf8'),
+    generate(MASTER_BOX, 'regular'),
+  );
+  assert.equal(
+    fs.readFileSync(path.join(ws.distDir, 'garis', 'solid', 'home.svg'), 'utf8'),
+    generate(MASTER_HOME, 'solid'),
+  );
+  // Pesan stderr menyebut override yang dipakai.
+  assert.match(run.stderr, /override dipakai: /);
+  assert.ok(run.stderr.includes(ovFile), `stderr harus menyebut ${ovFile}: ${run.stderr}`);
+  // Override tidak disalin ke repo publik (master tidak berubah).
+  assert.deepEqual(listFiles(ws.masterDir), ['box.svg', 'home.svg']);
+  assert.equal(fs.readFileSync(path.join(ws.masterDir, 'home.svg'), 'utf8'), MASTER_HOME);
+
+  // Gaya Pro bold: override dipakai bila ada (master valid, generator garis bawaan).
+  const bold = runBuild(['--style', 'bold'], ws.env);
+  assert.equal(bold.status, 0, bold.stderr);
+  assert.deepEqual(bold.json, { built: 2, skipped: 0, failed: 0 });
+  assert.equal(fs.readFileSync(path.join(ws.distDir, 'garis', 'bold', 'home.svg'), 'utf8'), OVERRIDE_HOME_2);
+  assert.equal(
+    fs.readFileSync(path.join(ws.distDir, 'garis', 'bold', 'box.svg'), 'utf8'),
+    generate(MASTER_BOX, 'bold'),
+  );
+  assert.ok(bold.stderr.includes(ovBold));
+
+  // Tanpa override -> hasil generator biasa.
+  const wsNo = makeWorkspace(t);
+  const plain = runBuild([], wsNo.env);
+  assert.equal(plain.status, 0, plain.stderr);
+  assert.deepEqual(plain.json, { built: 4, skipped: 0, failed: 0 });
+  assert.equal(
+    fs.readFileSync(path.join(wsNo.distDir, 'garis', 'regular', 'home.svg'), 'utf8'),
+    generate(MASTER_HOME, 'regular'),
+  );
+  assert.doesNotMatch(plain.stderr, /override/);
+});
+
+test('T029: cache key memuat hash override; ubah/hapus override memicu rebuild', (t) => {
+  const ws = makeWorkspace(t);
+  const ovFile = writeOverride(ws, 'garis', 'home-regular.svg', OVERRIDE_HOME);
+
+  const first = runBuild([], ws.env);
+  assert.equal(first.status, 0, first.stderr);
+  assert.deepEqual(first.json, { built: 4, skipped: 0, failed: 0 });
+
+  const second = runBuild([], ws.env);
+  assert.equal(second.status, 0, second.stderr);
+  assert.deepEqual(second.json, { built: 0, skipped: 4, failed: 0 });
+  assert.doesNotMatch(second.stderr, /override dipakai/);
+
+  // Isi override berubah -> hanya varian itu yang dibangun ulang.
+  fs.writeFileSync(ovFile, OVERRIDE_HOME_2, 'utf8');
+  const changed = runBuild([], ws.env);
+  assert.equal(changed.status, 0, changed.stderr);
+  assert.deepEqual(changed.json, { built: 1, skipped: 3, failed: 0 });
+  assert.equal(
+    fs.readFileSync(path.join(ws.distDir, 'garis', 'regular', 'home.svg'), 'utf8'),
+    OVERRIDE_HOME_2,
+  );
+
+  // Override tidak valid (tanpa viewBox) -> dihitung gagal, dist lama tidak ditimpa.
+  fs.writeFileSync(ovFile, '<svg xmlns="http://www.w3.org/2000/svg"><path d="M4 12h16"/></svg>', 'utf8');
+  const invalid = runBuild([], ws.env);
+  assert.equal(invalid.status, 1, invalid.stderr);
+  assert.deepEqual(invalid.json, { built: 0, skipped: 3, failed: 1 });
+  assert.match(invalid.stderr, /override tidak valid/);
+  assert.equal(
+    fs.readFileSync(path.join(ws.distDir, 'garis', 'regular', 'home.svg'), 'utf8'),
+    OVERRIDE_HOME_2,
+  );
+
+  // Override kosong juga ditolak.
+  fs.writeFileSync(ovFile, '   \n', 'utf8');
+  const empty = runBuild([], ws.env);
+  assert.equal(empty.status, 1, empty.stderr);
+  assert.deepEqual(empty.json, { built: 0, skipped: 3, failed: 1 });
+  assert.match(empty.stderr, /berkas kosong/);
+
+  // Override dihapus -> kembali ke hasil generator.
+  fs.rmSync(ovFile);
+  const removed = runBuild([], ws.env);
+  assert.equal(removed.status, 0, removed.stderr);
+  assert.deepEqual(removed.json, { built: 1, skipped: 3, failed: 0 });
+  assert.equal(
+    fs.readFileSync(path.join(ws.distDir, 'garis', 'regular', 'home.svg'), 'utf8'),
+    generate(MASTER_HOME, 'regular'),
+  );
+});

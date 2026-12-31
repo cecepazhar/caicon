@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" data-theme="pensil" data-style="duotone" data-eye="8,8">
+  <defs>
+    <filter id="py3wnait" x="0" y="0" width="24" height="24" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="48" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="0.85" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <mask id="py3wnaim" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="body" d="M14.12 3.12H6.77A1.94 2 0 0 0 4.96 4.94V18.94A2.01 2.07 0 0 0 6.8 20.85H13.8"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M19.83 12.15H10.52M13.52 9.07L10.67 11.95L13.73 14.79"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#py3wnaim)">
+    <g fill="var(--ca-accent,currentColor)" fill-opacity="0.16" stroke="none">
+      <path data-role="body" d="M14.12 3.12H6.77A1.94 2 0 0 0 4.96 4.94V18.94A2.01 2.07 0 0 0 6.8 20.85H13.8"/>
+    </g>
+    <g filter="url(#py3wnait)" fill="var(--ca-accent,currentColor)" stroke="none">
+      <path d="M-25.23 0.18L-1.4 24.18L-1.04 23.82L-24.87 -0.18ZM-22.86 0.18L1.67 24.18L2.03 23.82L-22.5 -0.18ZM-19.94 0.18L3.78 24.18L4.14 23.82L-19.58 -0.18ZM-17.49 0.18L6.68 24.18L7.04 23.82L-17.13 -0.18ZM-14.98 0.18L9.26 24.18L9.62 23.82L-14.62 -0.18ZM-12.31 0.18L11.79 24.18L12.15 23.82L-11.95 -0.18ZM-10.13 0.18L14.05 24.18L14.41 23.82L-9.77 -0.18ZM-7.14 0.18L16.62 24.18L16.98 23.82L-6.78 -0.18ZM-4.56 0.18L18.87 24.18L19.23 23.82L-4.2 -0.18ZM-2.53 0.18L21.42 24.18L21.78 23.82L-2.17 -0.18ZM0.47 0.18L24.59 24.18L24.95 23.82L0.83 -0.18ZM2.77 0.18L26.88 24.18L27.24 23.82L3.13 -0.18ZM5.54 0.18L29.21 24.18L29.57 23.82L5.9 -0.18ZM7.83 0.18L31.85 24.18L32.21 23.82L8.19 -0.18ZM10.46 0.18L34.7 24.18L35.06 23.82L10.82 -0.18ZM13.2 0.18L37.27 24.18L37.63 23.82L13.56 -0.18ZM15.72 0.18L39.82 24.18L40.18 23.82L16.08 -0.18ZM17.84 0.18L42.41 24.18L42.77 23.82L18.2 -0.18ZM20.6 0.18L44.66 24.18L45.02 23.82L20.96 -0.18ZM22.99 0.18L47.1 24.18L47.46 23.82L23.35 -0.18Z"/>
+    </g>
+  </g>
+  <g filter="url(#py3wnait)" fill="none">
+    <path data-role="body" d="M14.12 3.12H6.77A1.94 2 0 0 0 4.96 4.94V18.94A2.01 2.07 0 0 0 6.8 20.85H13.8"/>
+    <path data-role="detail" d="M19.83 12.15H10.52M13.52 9.07L10.67 11.95L13.73 14.79"/>
+  </g>
+</svg>

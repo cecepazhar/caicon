@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" data-theme="neon" data-style="sharp" data-eye="12,12">
+  <defs>
+    <filter id="ca-neon-glow" filterUnits="userSpaceOnUse" x="-6" y="-6" width="36" height="36">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.88" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#ca-neon-glow)" stroke="currentColor" stroke-width="2.5" stroke-linecap="butt" stroke-linejoin="miter" opacity="0.46">
+    <circle data-role="body" cx="5" cy="12" r="2.5"/>
+    <circle data-role="body" cx="18" cy="5.5" r="2.5"/>
+    <circle data-role="body" cx="18" cy="18.5" r="2.5"/>
+    <path data-role="detail" d="M7 10.5L16 7"/>
+    <path data-role="detail" d="M7 13.5L16 17"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">
+    <circle data-role="body" cx="5" cy="12" r="2.5"/>
+    <circle data-role="body" cx="18" cy="5.5" r="2.5"/>
+    <circle data-role="body" cx="18" cy="18.5" r="2.5"/>
+    <path data-role="detail" d="M7 10.5L16 7"/>
+    <path data-role="detail" d="M7 13.5L16 17"/>
+  </g>
+</svg>

@@ -1,0 +1,391 @@
+T042 - Lisensi Free (MIT) + draf lisensi Pro + dokumen harga
+Berkas baru: C:/Product/caicon/LICENSE, docs/LISENSI-PRO.md, docs/HARGA.md
+Tidak mengubah logika situs, TASKS.md, approvals.json, maupun kode situs (site/src/routes/harga dan
+site/src/routes/lisensi sudah ada; halaman /harga.html dan /lisensi.html dihasilkan oleh build situs).
+
+== 1) LICENSE (MIT, Free theme garis Regular+Solid) ==
+--- C:/Product/caicon/LICENSE ---
+MIT License
+
+Copyright (c) 2026 Cecep Saeful Azhar Hidayat, ST
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+CAIcon Free: icons of theme "garis" (line theme), styles "Regular" and "Solid",
+plus the public packages in this repository. Other themes and styles are Pro and
+licensed separately — see docs/LISENSI-PRO.md.
+
+== 2) docs/LISENSI-PRO.md (DRAF - perlu tinjauan manusia, bukan nasihat hukum) ==
+--- C:/Product/caicon/docs/LISENSI-PRO.md ---
+# Lisensi CAIcon Pro — DRAF
+
+> **DRAF - perlu tinjauan manusia, bukan nasihat hukum.** Dokumen ini belum final dan belum pernah diuji
+> secara hukum. Jangan dijual sebelum ditinjau penasihat hukum atau minimal oleh Cecep sendiri.
+> Sumber keputusan: `01-PRD.md` (D7, bagian 9), `05-Lisensi-dan-Penjualan.md`.
+
+## Ruang lingkup
+
+Lisensi ini berlaku untuk **aset Pro**: 9 tema selain `garis` (neon, pensil, krayon, kertas, piksel,
+isometrik, boneka, dot-bulat, dot-kotak) dan 5 gaya tambahan pada tema `garis` (thin, light, bold,
+duotone, sharp) — seluruhnya 70 varian per ikon, termasuk generator dan paket Pro yang hanya ada di
+repo privat `caicon-pro`.
+
+Aset Free (tema `garis`, gaya Regular dan Solid) memakai lisensi MIT — lihat `LICENSE` di akar repo.
+
+## Hak yang diberikan
+
+Pembeli Pro mendapat hak **satu orang**, untuk **proyek tanpa batas, termasuk pekerjaan untuk klien**
+(agensi/freelance boleh memakai ikon di hasil kerja klien).
+
+1. **Boleh**
+   - Memakai, menyalin, dan mengubah warna/ukuran ikon Pro di produk, situs, aplikasi, dan materi klien.
+   - Menyertakan ikon Pro di dalam produk jadi yang dikirim ke klien.
+   - Memakai ikon Pro untuk proyek komersial maupun pribadi, tanpa batas jumlah proyek.
+2. **Tidak boleh**
+   - Menjual, menyewakan, melisensikan ulang, atau menyebarkan ulang **berkas ikon** (SVG/PNG/zip,
+     mentah maupun hasil modifikasi) sebagai ikon, set ikon, aset, atau produk sejenis.
+   - Menyalin folder ikon Pro ke repositori publik atau membagikannya di forum/marketplace/kelompok bersama.
+   - Membagikan kredensial unduhan atau tautan bertanda tangan kepada orang lain.
+
+## Pembaruan
+
+- Termasuk pembaruan **versi 1.x** (perbaikan dan ikon baru di jalur 1.x) tanpa biaya tambahan.
+- Versi 2.0 dan seterusnya belum diputuskan; bila ada biaya, akan diumumkan terpisah.
+
+## Yang belum diputuskan
+
+- **Refund:** kebijakan pengembalian dana belum ditetapkan.
+- **Lisensi tim:** pemakaian oleh lebih dari satu orang (tim/agensi) belum ditetapkan.
+- **Cara distribusi paket Pro:** tautan bertanda tangan yang kedaluwarsa (PRD L3) direncanakan, detail teknis menyusul.
+
+## Penafian
+
+Perangkat lunak/aset diberikan "sebagaimana adanya", tanpa jaminan apa pun. Pembeli bertanggung jawab
+memastikan pemakaian ikon sesuai hukum yang berlaku di wilayahnya. Dokumen ini bukan nasihat hukum.
+
+== 3) docs/HARGA.md (tabel Free vs Pro) ==
+--- C:/Product/caicon/docs/HARGA.md ---
+# Harga CAIcon — Free vs Pro
+
+Sumber: `01-PRD.md` D7 dan `05-Lisensi-dan-Penjualan.md`. Harga Pro belum diuji pasar.
+Halaman situs: `/harga` dan `/lisensi`.
+
+| | Free | Pro |
+|---|---|---|
+| Harga | Rp0 | ± Rp299.000 sekali bayar |
+| Ikon | semua ikon (2.000+ saat katalog lengkap) | semua ikon (2.000+ saat katalog lengkap) |
+| Varian | tema `garis`, gaya Regular dan Solid | 70 varian per ikon (10 tema x 7 gaya, 140.000+ saat lengkap) |
+| Cari ikon | ya | ya |
+| Salin SVG | ya | ya |
+| Pengaturan (warna, ukuran, tebal, putar, balik, latar, dll.) | tidak | ya |
+| Ekspor PNG 64-512 | tidak | ya |
+| Unduh banyak (zip) | tidak | ya |
+| Lisensi | MIT (`LICENSE`) | satu orang, proyek tanpa batas termasuk klien (`docs/LISENSI-PRO.md`) |
+| Update | versi publik apa pun (MIT) | pembaruan versi 1.x |
+
+Catatan:
+
+- Free: tema `garis` gaya Regular dan Solid untuk semua ikon; cari dan salin SVG.
+- Pro: 70 varian per ikon, pengaturan, ekspor PNG, unduh zip. Masuk bundle produk CA.
+- Refund dan lisensi tim belum diputuskan. Lisensi Pro masih **DRAF**.
+
+== 4) npm run build situs (site/) ==
+Catatan: percobaan pertama gagal di adapter-static (EPERM site/build) karena folder dikunci server
+preview lain (python http.server port 4319, cwd=site/build). Server dihentikan, lalu build diulang.
+Hasil generate: 2450 ikon katalog, 50 tersedia, 100 berkas varian (garis regular+solid saja), 24 kategori.
+$ cd /c/Product/caicon/site && npm run build
+
+> caicon-site@0.1.0 build
+> node scripts/generate-icons.mjs && vite build
+
+generated site\src\lib\icons.json: 2450 icons, 50 available, 100 variant files copied, 24 categories, 512.0 KB
+[36mvite v7.3.8 [32mbuilding ssr environment for production...[36m[39m
+transforming...
+11.49.13 [vite-plugin-svelte] src/routes/+layout.svelte:33:28 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+31:     <nav aria-label="Navigasi utama">
+32:       {#each nav as item}
+33:         <a href={item.href} class:active={isActive(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+                                                                  ^
+34:       {/each}
+35:     </nav>
+11.49.14 [vite-plugin-svelte] src/routes/+page.svelte:83:22 This reference only captures the initial value of `filterKey`. Did you mean to reference it inside a `$derived(...)` instead?
+https://svelte.dev/e/state_referenced_locally
+81:   // Reset scroll to top whenever the filter set changes (not on scroll).
+82:   let filterKey = $derived(`${q}\u0000${kategori}\u0000${showUnavailable}`);
+83:   let lastFilterKey = filterKey;
+                                   ^
+84:   $effect(() => {
+85:     if (filterKey !== lastFilterKey) {
+11.49.14 [vite-plugin-svelte] src/routes/+page.svelte:212:4 noninteractive element cannot have nonnegative tabIndex value
+https://svelte.dev/e/a11y_no_noninteractive_tabindex
+210: {:else}
+211:   <div class="grid-wrap">
+212:     <div
+             ^
+213:       class="viewport"
+214:       bind:this={viewport}
+11.49.14 [vite-plugin-svelte] src/routes/+page.svelte:226:12 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+224:         <div class="grid" style="top: {offsetTop}px; grid-template-columns: repeat({cols}, minmax(0, 1fr));">
+225:           {#each visible as icon (icon.name)}
+226:             {@const preview = previewFor(icon)}
+                                                    ^
+227:             {#if icon.available}
+228:               <a class="cell" href={`/ikon/${icon.name}`} title={`${icon.name} — ${categoryLabel(icon.category)}`}>
+11.49.14 [vite-plugin-svelte] src/routes/+page.svelte:229:36 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+227:             {#if icon.available}
+228:               <a class="cell" href={`/ikon/${icon.name}`} title={`${icon.name} — ${categoryLabel(icon.category)}`}>
+229:                 <span class="thumb" class:tile={preview.kind === 'img'}>
+                                                                            ^
+230:                   {#if preview.kind === 'img'}
+231:                     <img src={preview.url} alt="" width="44" height="44" loading="lazy" decoding="async" />
+11.49.14 [vite-plugin-svelte] src/routes/ikon/[name]/+page.svelte:43:20 This reference only captures the initial value of `icon`. Did you mean to reference it inside a `$derived(...)` instead?
+https://svelte.dev/e/state_referenced_locally
+41:   const selectedUrl = $derived(variantUrl(icon, tema, gaya));
+42: 
+43:   let code = $state(icon.svgInline ?? '');
+                            ^
+44:   let codeLoading = $state(false);
+45:   let copied = $state(false);
+11.49.14 [vite-plugin-svelte] src/routes/ikon/[name]/+page.svelte:134:27 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+132: <section class="head">
+133:   <div class="preview-box">
+134:     <span class="big-icon" class:tile={tema !== 'garis' || gaya === 'solid'}>
+                                                                                 ^
+135:       {#if selectedUrl && !(tema === 'garis' && gaya === 'regular')}
+136:         <img src={selectedUrl} alt={`Ikon ${icon.name} tema ${tema} gaya ${gaya}`} width="96" height="96" />
+11.49.14 [vite-plugin-svelte] src/routes/ikon/[name]/+page.svelte:226:12 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+224:         <div class="style-grid">
+225:           {#each STYLES as s}
+226:             {@const ok = hasVariant(icon, t.id, s.id)}
+                                                           ^
+227:             {#if ok}
+228:               <button
+11.49.14 [vite-plugin-svelte] src/routes/ikon/[name]/+page.svelte:231:16 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+229:                 type="button"
+230:                 class="slot"
+231:                 class:active={t.id === tema && s.id === gaya}
+                                                                  ^
+232:                 class:tile={t.id !== 'garis' || s.id === 'solid'}
+233:                 onclick={() => selectVariant(t.id, s.id)}
+11.49.14 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+46: 
+47: {#if constructors[1]}
+48:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+49:               <!-- svelte-ignore binding_property_non_reactive -->
+50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>
+11.49.14 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+54: 
+55: {:else}
+56:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+57:   <!-- svelte-ignore binding_property_non_reactive -->
+58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />
+[32m✓[39m 164 modules transformed.
+rendering chunks...
+[36mvite v7.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+11.49.17 [vite-plugin-svelte] src/routes/+layout.svelte:33:28 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+31:     <nav aria-label="Navigasi utama">
+32:       {#each nav as item}
+33:         <a href={item.href} class:active={isActive(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+                                                                  ^
+34:       {/each}
+35:     </nav>
+11.49.17 [vite-plugin-svelte] src/routes/+page.svelte:83:22 This reference only captures the initial value of `filterKey`. Did you mean to reference it inside a `$derived(...)` instead?
+https://svelte.dev/e/state_referenced_locally
+81:   // Reset scroll to top whenever the filter set changes (not on scroll).
+82:   let filterKey = $derived(`${q}\u0000${kategori}\u0000${showUnavailable}`);
+83:   let lastFilterKey = filterKey;
+                                   ^
+84:   $effect(() => {
+85:     if (filterKey !== lastFilterKey) {
+11.49.17 [vite-plugin-svelte] src/routes/+page.svelte:212:4 noninteractive element cannot have nonnegative tabIndex value
+https://svelte.dev/e/a11y_no_noninteractive_tabindex
+210: {:else}
+211:   <div class="grid-wrap">
+212:     <div
+             ^
+213:       class="viewport"
+214:       bind:this={viewport}
+11.49.17 [vite-plugin-svelte] src/routes/+page.svelte:226:12 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+224:         <div class="grid" style="top: {offsetTop}px; grid-template-columns: repeat({cols}, minmax(0, 1fr));">
+225:           {#each visible as icon (icon.name)}
+226:             {@const preview = previewFor(icon)}
+                                                    ^
+227:             {#if icon.available}
+228:               <a class="cell" href={`/ikon/${icon.name}`} title={`${icon.name} — ${categoryLabel(icon.category)}`}>
+11.49.17 [vite-plugin-svelte] src/routes/+page.svelte:229:36 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+227:             {#if icon.available}
+228:               <a class="cell" href={`/ikon/${icon.name}`} title={`${icon.name} — ${categoryLabel(icon.category)}`}>
+229:                 <span class="thumb" class:tile={preview.kind === 'img'}>
+                                                                            ^
+230:                   {#if preview.kind === 'img'}
+231:                     <img src={preview.url} alt="" width="44" height="44" loading="lazy" decoding="async" />
+11.49.17 [vite-plugin-svelte] src/routes/ikon/[name]/+page.svelte:43:20 This reference only captures the initial value of `icon`. Did you mean to reference it inside a `$derived(...)` instead?
+https://svelte.dev/e/state_referenced_locally
+41:   const selectedUrl = $derived(variantUrl(icon, tema, gaya));
+42: 
+43:   let code = $state(icon.svgInline ?? '');
+                            ^
+44:   let codeLoading = $state(false);
+45:   let copied = $state(false);
+11.49.17 [vite-plugin-svelte] src/routes/ikon/[name]/+page.svelte:134:27 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+132: <section class="head">
+133:   <div class="preview-box">
+134:     <span class="big-icon" class:tile={tema !== 'garis' || gaya === 'solid'}>
+                                                                                 ^
+135:       {#if selectedUrl && !(tema === 'garis' && gaya === 'regular')}
+136:         <img src={selectedUrl} alt={`Ikon ${icon.name} tema ${tema} gaya ${gaya}`} width="96" height="96" />
+11.49.17 [vite-plugin-svelte] src/routes/ikon/[name]/+page.svelte:226:12 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+224:         <div class="style-grid">
+225:           {#each STYLES as s}
+226:             {@const ok = hasVariant(icon, t.id, s.id)}
+                                                           ^
+227:             {#if ok}
+228:               <button
+11.49.17 [vite-plugin-svelte] src/routes/ikon/[name]/+page.svelte:231:16 `class:` directives are deprecated. Use a `class` attribute with an object or array instead
+https://svelte.dev/e/class_directive_deprecated
+229:                 type="button"
+230:                 class="slot"
+231:                 class:active={t.id === tema && s.id === gaya}
+                                                                  ^
+232:                 class:tile={t.id !== 'garis' || s.id === 'solid'}
+233:                 onclick={() => selectVariant(t.id, s.id)}
+11.49.17 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:48:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+46: 
+47: {#if constructors[1]}
+48:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+49:               <!-- svelte-ignore binding_property_non_reactive -->
+50:               <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params}>
+11.49.17 [vite-plugin-svelte] .svelte-kit/generated/root.svelte:56:1 `{@const ...}` is deprecated in runes mode. Use declaration tags with `$derived` instead. You can auto-migrate with `npx sv migrate const`
+https://svelte.dev/e/const_tag_deprecated
+54: 
+55: {:else}
+56:   {@const Pyramid_0 = constructors[0]}
+                                          ^
+57:   <!-- svelte-ignore binding_property_non_reactive -->
+58:   <Pyramid_0 bind:this={components[0]} data={data_0} {form} params={page.params} />
+[32m✓[39m 185 modules transformed.
+rendering chunks...
+computing gzip size...
+[2m.svelte-kit/output/client/[22m[32m_app/version.json                       [39m[1m[2m  0.03 kB[22m[1m[22m[2m │ gzip:  0.05 kB[22m
+[2m.svelte-kit/output/client/[22m[32m.vite/manifest.json                     [39m[1m[2m  7.27 kB[22m[1m[22m[2m │ gzip:  1.05 kB[22m
+[2m.svelte-kit/output/client/[22m[35m_app/immutable/assets/6.BJzRHtKv.css    [39m[1m[2m  0.55 kB[22m[1m[22m[2m │ gzip:  0.28 kB[22m
+[2m.svelte-kit/output/client/[22m[35m_app/immutable/assets/7.CSshdkTt.css    [39m[1m[2m  0.69 kB[22m[1m[22m[2m │ gzip:  0.32 kB[22m
+[2m.svelte-kit/output/client/[22m[35m_app/immutable/assets/3.Dhxj3oCz.css    [39m[1m[2m  0.72 kB[22m[1m[22m[2m │ gzip:  0.35 kB[22m
+[2m.svelte-kit/output/client/[22m[35m_app/immutable/assets/4.CS_6mniQ.css    [39m[1m[2m  1.18 kB[22m[1m[22m[2m │ gzip:  0.48 kB[22m
+[2m.svelte-kit/output/client/[22m[35m_app/immutable/assets/0.DlUiMgt_.css    [39m[1m[2m  2.22 kB[22m[1m[22m[2m │ gzip:  0.94 kB[22m
+[2m.svelte-kit/output/client/[22m[35m_app/immutable/assets/2.IPYtGqNF.css    [39m[1m[2m  3.68 kB[22m[1m[22m[2m │ gzip:  1.07 kB[22m
+[2m.svelte-kit/output/client/[22m[35m_app/immutable/assets/5.DnuOK-eR.css    [39m[1m[2m  4.77 kB[22m[1m[22m[2m │ gzip:  1.31 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/D9VsFc4N.js       [39m[1m[2m  0.04 kB[22m[1m[22m[2m │ gzip:  0.06 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/entry/start.Bjre-u19.js  [39m[1m[2m  0.12 kB[22m[1m[22m[2m │ gzip:  0.11 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/CV0l_f-E.js       [39m[1m[2m  0.15 kB[22m[1m[22m[2m │ gzip:  0.13 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/nodes/1.Bkm80iHO.js      [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:  0.26 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/BCrqeZxY.js       [39m[1m[2m  0.40 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/BMBwqGWa.js       [39m[1m[2m  0.45 kB[22m[1m[22m[2m │ gzip:  0.29 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/CftQevZW.js       [39m[1m[2m  0.54 kB[22m[1m[22m[2m │ gzip:  0.35 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/DWWIUlju.js       [39m[1m[2m  1.17 kB[22m[1m[22m[2m │ gzip:  0.67 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/BRHm1pbz.js       [39m[1m[2m  1.22 kB[22m[1m[22m[2m │ gzip:  0.69 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/nodes/6.fnASF3_l.js      [39m[1m[2m  1.33 kB[22m[1m[22m[2m │ gzip:  0.66 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/wbPk3Yxo.js       [39m[1m[2m  1.37 kB[22m[1m[22m[2m │ gzip:  0.66 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/nodes/7.Bi4E3DjQ.js      [39m[1m[2m  1.65 kB[22m[1m[22m[2m │ gzip:  0.82 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/RyP-gghK.js       [39m[1m[2m  1.69 kB[22m[1m[22m[2m │ gzip:  0.81 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/nodes/4.CZA32qyW.js      [39m[1m[2m  1.72 kB[22m[1m[22m[2m │ gzip:  0.75 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/nodes/3.CjeaXshb.js      [39m[1m[2m  1.87 kB[22m[1m[22m[2m │ gzip:  0.82 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/nodes/0.DDqsItjT.js      [39m[1m[2m  2.44 kB[22m[1m[22m[2m │ gzip:  1.26 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/DBkJoa9L.js       [39m[1m[2m  6.63 kB[22m[1m[22m[2m │ gzip:  3.05 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/entry/app.DNJVXXnm.js    [39m[1m[2m  7.74 kB[22m[1m[22m[2m │ gzip:  3.48 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/DWrnRPBp.js       [39m[1m[2m  8.58 kB[22m[1m[22m[2m │ gzip:  3.95 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/nodes/5.B_6otIDR.js      [39m[1m[2m  9.60 kB[22m[1m[22m[2m │ gzip:  3.82 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/nodes/2.B4yCoyTw.js      [39m[1m[2m 10.40 kB[22m[1m[22m[2m │ gzip:  4.38 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/D3HtV4vc.js       [39m[1m[2m 10.49 kB[22m[1m[22m[2m │ gzip:  4.82 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/DHbkUxQP.js       [39m[1m[2m 23.18 kB[22m[1m[22m[2m │ gzip:  9.13 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/Urk0cx2s.js       [39m[1m[2m 28.72 kB[22m[1m[22m[2m │ gzip: 10.99 kB[22m
+[2m.svelte-kit/output/client/[22m[36m_app/immutable/chunks/Djtag0Wd.js       [39m[1m[33m526.79 kB[39m[22m[2m │ gzip: 58.91 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 2.06s[39m
+[2m.svelte-kit/output/server/[22m[32m.vite/manifest.json                         [39m[1m[2m  5.69 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_page.BJzRHtKv.css    [39m[1m[2m  0.55 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_page.CSshdkTt.css    [39m[1m[2m  0.69 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_page.Dhxj3oCz.css    [39m[1m[2m  0.72 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_page.CS_6mniQ.css    [39m[1m[2m  1.18 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_layout.B0ZqJ8Og.css  [39m[1m[2m  2.18 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_page.IPYtGqNF.css    [39m[1m[2m  3.68 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[35m_app/immutable/assets/_page.DnuOK-eR.css    [39m[1m[2m  4.77 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/_layout.js                    [39m[1m[2m  0.10 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36menv.js                                      [39m[1m[2m  0.23 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/html.js                              [39m[1m[2m  0.32 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/fallbacks/error.svelte.js           [39m[1m[2m  0.33 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36minternal.js                                 [39m[1m[2m  0.35 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/ikon/_name_/_page.js          [39m[1m[2m  0.45 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/index2.js                            [39m[1m[2m  0.50 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/server.js                            [39m[1m[2m  0.62 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/state.svelte.js                      [39m[1m[2m  0.63 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/utils2.js                            [39m[1m[2m  1.09 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/lisensi/_page.svelte.js       [39m[1m[2m  1.34 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/pasang/_page.svelte.js        [39m[1m[2m  1.56 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/harga/_page.svelte.js         [39m[1m[2m  1.73 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/changelog/_page.svelte.js     [39m[1m[2m  1.88 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/_layout.svelte.js             [39m[1m[2m  2.43 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/internal.js                          [39m[1m[2m  3.57 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/catalog.js                           [39m[1m[2m  4.06 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/exports.js                           [39m[1m[2m  5.59 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/ikon/_name_/_page.svelte.js   [39m[1m[2m  9.22 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mentries/pages/_page.svelte.js               [39m[1m[2m 11.27 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/utils.js                             [39m[1m[2m 34.22 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mremote-entry.js                             [39m[1m[2m 37.10 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/index.js                             [39m[1m[2m 43.98 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/root.js                              [39m[1m[2m 98.03 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mindex.js                                    [39m[1m[2m132.42 kB[22m[1m[22m
+[2m.svelte-kit/output/server/[22m[36mchunks/icons.js                             [39m[1m[33m526.09 kB[39m[22m
+[32m✓ built in 7.14s[39m
+
+Run npm run preview to preview your production build locally.
+
+> Using @sveltejs/adapter-static
+  Wrote site to "build"
+  ✔ done
+exit code: 0
+
+== 5) Verifikasi keluaran situs ==
+site/build/harga.html dan site/build/lisensi.html ada.
+site/build/varian = 100 SVG, hanya garis/regular dan garis/solid (dirujuk audit T041 butir 5).
+
+STATUS: T042 PASS - LICENSE + docs/LISENSI-PRO.md + docs/HARGA.md ditulis; npm run build situs exit 0.
+Catatan: LISENSI-PRO.md masih DRAF dan butuh keputusan manusia soal refund/lisensi tim.

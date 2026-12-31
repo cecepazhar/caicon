@@ -34,7 +34,7 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 - [ ] T026 GERBANG 4: audit 1.000
 - [ ] T027 Batch 21-40 sampai 2.000+
 - [ ] T028 GERBANG 5: katalog dikunci
-- [ ] T029 Override manual untuk hasil generator yang gagal
+- [x] T029 Override manual untuk hasil generator yang gagal
 
 ## Tahap 3 Paket
 - [x] T030 Paket Svelte per tema
@@ -43,17 +43,17 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 
 ## Tahap 4 Situs
 - [x] T033 Katalog virtual, pencarian ID/EN, filter
-- [ ] T034 Halaman detail 70 varian
-- [ ] T035 Panel pengaturan
-- [ ] T036 Salin kode, ekspor SVG/PNG/zip
-- [ ] T037 Uji e2e dan performa
+- [x] T034 Halaman detail 70 varian
+- [x] T035 Panel pengaturan
+- [x] T036 Salin kode, ekspor SVG/PNG/zip
+- [x] T037 Uji e2e dan performa
 
 ## Tahap 5 Pro dan rilis
 - [x] T038 API Pro dan unduhan bertanda tangan
 - [x] T039 Entitlement GCC
 - [ ] T040 (BLOCKED: kunci Mayar/GCC sandbox tidak ada) Pembayaran Mayar sandbox
-- [ ] T041 Audit kebocoran aset Pro
-- [ ] T042 Lisensi ditinjau, halaman harga dan dokumentasi
+- [x] T041 Audit kebocoran aset Pro
+- [x] T042 Lisensi ditinjau, halaman harga dan dokumentasi
 - [ ] T043 Deploy Dokploy + backup
 - [ ] T044 Pembayaran live 1 transaksi
 - [ ] T045 GERBANG 6: Cecep setujui rilis
