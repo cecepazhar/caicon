@@ -6,7 +6,8 @@ const here=path.dirname(fileURLToPath(import.meta.url)), root=path.resolve(here,
 const p=(...a)=>path.join(root,...a);
 const THEMES='garis neon pensil krayon kertas piksel isometrik boneka dot-bulat dot-kotak'.split(' ');
 const STYLES='thin light regular bold solid duotone sharp'.split(' ');
-const TARGET=2000, STALE_MIN=10;
+// Target = jumlah ikon katalog terkunci (catalog/LOCK.json). Varian target = TARGET x 70 (10 tema x 7 gaya).
+const TARGET=2450, STALE_MIN=10;
 const read=f=>{try{return fs.readFileSync(p(f),'utf8')}catch{return ''}};
 const errors=new Set();
 const json=(f,d)=>{const s=read(f); if(!s.trim())return d; try{return JSON.parse(s)??d}catch{errors.add('JSON rusak: '+f);return d}};
