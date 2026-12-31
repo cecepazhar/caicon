@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" data-style="solid" data-eye="8,8">
+  <defs>
+    <mask id="ca-solid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="none">
+        <circle data-role="body" cx="8" cy="8" r="3.5"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#ca-solid-mask)">
+    <circle data-role="body" cx="8" cy="8" r="3.5"/>
+  </g>
+</svg>

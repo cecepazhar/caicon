@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" data-style="solid" data-eye="12,11">
+  <defs>
+    <mask id="ca-solid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="none">
+        <path data-role="body" d="M2 12C5 6.5 8.5 4 12 4C15.5 4 19 6.5 22 12C19 17.5 15.5 20 12 20C8.5 20 5 17.5 2 12Z"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M3.5 3.5l17 17"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#ca-solid-mask)">
+    <path data-role="body" d="M2 12C5 6.5 8.5 4 12 4C15.5 4 19 6.5 22 12C19 17.5 15.5 20 12 20C8.5 20 5 17.5 2 12Z"/>
+  </g>
+</svg>

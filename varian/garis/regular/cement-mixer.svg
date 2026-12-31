@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-eye="10,11">
+  <ellipse data-role="body" cx="10.5" cy="9.5" rx="6.5" ry="4.5"/>
+  <path data-role="detail" d="M6.5 13.5L4.5 20.5H12.5L11 13.5"/>
+  <line data-role="detail" x1="12.5" y1="18.5" x2="16.5" y2="18.5"/>
+  <circle data-role="detail" cx="18.5" cy="17.5" r="2.5"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" data-style="solid" data-eye="12,12">
+  <defs>
+    <mask id="ca-solid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="none">
+        <ellipse data-role="body" cx="12" cy="16.5" rx="9.5" ry="3.5"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M4.5 15 C4 10.5 6 7 10 6 C11 10 9 14 4.5 15 Z"/>
+        <line data-role="detail" x1="6" y1="13.5" x2="9" y2="8"/>
+        <rect data-role="detail" x="11.5" y="10.5" width="4" height="4" rx="1"/>
+        <circle data-role="detail" cx="18.5" cy="12.5" r="2"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#ca-solid-mask)">
+    <ellipse data-role="body" cx="12" cy="16.5" rx="9.5" ry="3.5"/>
+  </g>
+</svg>
