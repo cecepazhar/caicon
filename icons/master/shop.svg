@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-eye="12,12">
+  <rect data-role="body" x="4.5" y="10.5" width="15" height="10" rx="1"/>
+  <rect data-role="detail" x="7" y="4.5" width="10" height="4.5" rx="1"/>
+  <line data-role="detail" x1="9.5" y1="9" x2="9.5" y2="10.5"/>
+  <line data-role="detail" x1="14.5" y1="9" x2="14.5" y2="10.5"/>
+  <path data-role="detail" d="M10 20.5V15H14V20.5"/>
+</svg>
