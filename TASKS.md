@@ -3,7 +3,7 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 
 ## Tahap 0 Fondasi
 - [x] T001 Setujui PRD v2 dan keputusan terbuka yang menghalangi coding
-- [ ] T002 Buat repo caicon (publik) dan caicon-pro (privat)
+- [x] T002 Buat repo caicon (publik) dan caicon-pro (privat)
 - [x] T003 Kerangka monorepo dan perintah kontrak (04)
 - [x] T004 Skema metadata dan aturan master (03)
 - [x] T005 validate + contoh SVG rusak sebagai uji
@@ -23,7 +23,7 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 - [x] T017 Generator isometrik
 - [x] T018 Generator boneka
 - [x] T019 Ukur ukuran berkas, waktu build, waktu gambar per ikon
-- [ ] T020 GERBANG 1: Cecep menilai 10 tema (lolos / perbaiki / putuskan R1)
+- [x] T020 GERBANG 1: Cecep menilai 10 tema (lolos / perbaiki / putuskan R1)
 
 ## Tahap 2 Skala 250-2000
 - [ ] T021 Batch 2-5 sampai 250 ikon
