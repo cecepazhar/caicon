@@ -1,0 +1,9 @@
+T023 - Batch 6-10 sampai 500 ikon
+Masters total: 1050
+{"names":50,"ok":50,"missing":0,"invalid":0}
+{"names":50,"ok":50,"missing":0,"invalid":0}
+{"names":50,"ok":50,"missing":0,"invalid":0}
+{"names":50,"ok":50,"missing":0,"invalid":0}
+{"names":50,"ok":50,"missing":0,"invalid":0}
+$ npm run validate
+{"total":1050,"passed":1050,"failed":0,"ok":true}

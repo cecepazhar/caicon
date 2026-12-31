@@ -26,12 +26,12 @@ Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dash
 - [x] T020 GERBANG 1: Cecep menilai 10 tema (lolos / perbaiki / putuskan R1)
 
 ## Tahap 2 Skala 250-2000
-- [ ] T021 Batch 2-5 sampai 250 ikon
+- [x] T021 Batch 2-5 sampai 250 ikon
 - [ ] T022 GERBANG 2: 250 disetujui; pakai build internal di 1 produk CA
-- [ ] T023 Batch 6-10 sampai 500
-- [ ] T024 GERBANG 3: audit konsistensi 500
-- [ ] T025 Batch 11-20 sampai 1.000
-- [ ] T026 GERBANG 4: audit 1.000
+- [x] T023 Batch 6-10 sampai 500
+- [x] T024 GERBANG 3: audit konsistensi 500
+- [x] T025 Batch 11-20 sampai 1.000
+- [x] T026 GERBANG 4: audit 1.000
 - [ ] T027 Batch 21-40 sampai 2.000+
 - [ ] T028 GERBANG 5: katalog dikunci
 - [x] T029 Override manual untuk hasil generator yang gagal

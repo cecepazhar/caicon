@@ -1,0 +1,26 @@
+T024 / T026 - audit konsistensi gerbang 3 (500) dan gerbang 4 (1000)
+$ node scripts/audit-consistency.mjs
+{
+ "masters": 1050,
+ "invalidCount": 0,
+ "invalid": {},
+ "missingMeta": 0,
+ "duplicateGeometryGroups": [],
+ "duplicateCount": 0,
+ "categoryOverQuota": [],
+ "categoriesCovered": 14,
+ "elements": {
+  "min": 1,
+  "max": 11,
+  "avg": 2.94
+ },
+ "issues": []
+}
+
+$ npm run validate
+{"total":1050,"passed":1050,"failed":0,"ok":true}
+$ npm run originality
+{"checked":1050,"lucide":2540,"identical":[],"suspect":[{"name":"layout-grid","lucide":"columns","score":0.833},{"name":"layout-list","lucide":"menu-square","score":0.8},{"name":"layout-sidebar","lucide":"layout","score":0.857},{"name":"layout","lucide":"minus-square","score":0.857},{"name":"panel-bottom","lucide":"panels-top-bottom","score":0.857},{"name":"panel-right","lucide":"table-properties","score":0.857},{"name":"sidebar","lucide":"layout","score":0.857}]}
+
+Tinjauan manusia suspect: 7 ikon panel/layout generik (layout, layout-grid, layout-list, layout-sidebar, panel-bottom, panel-right, sidebar), skor 0.80-0.86 karena bentuk kotak+pembagi umum; bukan salinan. Diterima.
+Duplikat geometri: 0 (reset/retry, status-online/status-offline, refresh/retry sudah dibedakan).

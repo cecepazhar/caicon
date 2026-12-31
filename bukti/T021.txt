@@ -1,0 +1,16 @@
+T021 - Batch 2-5 sampai 250 ikon
+Masters total: 1050
+$ npm run validate
+{"total":1050,"passed":1050,"failed":0,"ok":true}
+$ npm run originality
+{"checked":1050,"lucide":2540,"identical":[],"suspect":[{"name":"layout-grid","lucide":"columns","score":0.833},{"name":"layout-list","lucide":"menu-square","score":0.8},{"name":"layout-sidebar","lucide":"layout","score":0.857},{"name":"layout","lucide":"minus-square","score":0.857},{"name":"panel-bottom","lucide":"panels-top-bottom","score":0.857},{"name":"panel-right","lucide":"table-properties","score":0.857},{"name":"sidebar","lucide":"layout","score":0.857}]}
+$ node scripts/sheet.mjs --batch 2 (dst)
+batch 2: 50 ikon -> review/batch-2.png 86605 B
+batch 3: 50 ikon -> review/batch-3.png 96257 B
+batch 4: 50 ikon -> review/batch-4.png 90632 B
+batch 5: 50 ikon -> review/batch-5.png 86743 B
+$ node scripts/check-batch.mjs --batch N (2..5)
+{"names":50,"ok":50,"missing":0,"invalid":0}
+{"names":50,"ok":50,"missing":0,"invalid":0}
+{"names":50,"ok":50,"missing":0,"invalid":0}
+{"names":50,"ok":50,"missing":0,"invalid":0}

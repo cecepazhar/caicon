@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-eye="13,11">
+  <line data-role="detail" x1="5.5" y1="2.5" x2="5.5" y2="21.5"/>
+  <rect data-role="body" x="9" y="6.5" width="12" height="9" rx="1.5"/>
+  <line data-role="detail" x1="12" y1="9.5" x2="18" y2="9.5"/>
+  <line data-role="detail" x1="12" y1="12.5" x2="16" y2="12.5"/>
+</svg>
