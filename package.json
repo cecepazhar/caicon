@@ -1,0 +1,23 @@
+{
+  "name": "caicon",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "CAIcon: 2450+ original icons, 10 themes x 7 styles",
+  "license": "MIT",
+  "author": "Cecep Saeful Azhar Hidayat, ST",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "sheet": "node scripts/sheet.mjs",
+    "originality": "node scripts/originality.mjs",
+    "dashboard": "node dashboard/dashboard.mjs",
+    "dashboard:serve": "node dashboard/dashboard.mjs --serve",
+    "test": "node --test tests/"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "lucide-static": "1.97.0",
+    "svgo": "^3.3.2"
+  }
+}
