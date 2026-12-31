@@ -5,3 +5,6 @@ status/
 review/
 .DS_Store
 dashboard.log
+packages/*/node_modules/
+packages/*/example/node_modules/
+packages/*/example/dist/
