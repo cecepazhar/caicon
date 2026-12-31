@@ -1,0 +1,8000 @@
+{
+ "part": 4,
+ "categories": [
+  {
+   "category": "business-commerce",
+   "quota": 150,
+   "icons": [
+    {
+     "name": "cart",
+     "keywords": {
+      "id": [
+       "keranjang",
+       "troli"
+      ],
+      "en": [
+       "cart",
+       "trolley"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "receipt",
+     "keywords": {
+      "id": [
+       "struk",
+       "kuitansi"
+      ],
+      "en": [
+       "receipt",
+       "bill"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shopping-bag",
+     "keywords": {
+      "id": [
+       "belanja",
+       "keranjang",
+       "tas",
+       "kantong"
+      ],
+      "en": [
+       "shopping",
+       "bag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shopping-cart",
+     "keywords": {
+      "id": [
+       "belanja",
+       "keranjang",
+       "troli"
+      ],
+      "en": [
+       "shopping",
+       "cart"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shopping-basket",
+     "keywords": {
+      "id": [
+       "belanja",
+       "keranjang",
+       "bakul"
+      ],
+      "en": [
+       "shopping",
+       "basket"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "basket",
+     "keywords": {
+      "id": [
+       "keranjang",
+       "bakul"
+      ],
+      "en": [
+       "basket",
+       "hamper"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bag",
+     "keywords": {
+      "id": [
+       "tas",
+       "kantong"
+      ],
+      "en": [
+       "bag",
+       "sack"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "handbag",
+     "keywords": {
+      "id": [
+       "tas",
+       "tas tangan"
+      ],
+      "en": [
+       "handbag",
+       "purse"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "duffel-bag",
+     "keywords": {
+      "id": [
+       "tas",
+       "ransel",
+       "kantong"
+      ],
+      "en": [
+       "duffel",
+       "bag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "suitcase",
+     "keywords": {
+      "id": [
+       "koper",
+       "tas"
+      ],
+      "en": [
+       "suitcase",
+       "luggage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hang-tag",
+     "keywords": {
+      "id": [
+       "gantung",
+       "cantol",
+       "label",
+       "tanda"
+      ],
+      "en": [
+       "hang",
+       "tag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tags",
+     "keywords": {
+      "id": [
+       "label",
+       "tanda"
+      ],
+      "en": [
+       "tags",
+       "labels"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "price-tag",
+     "keywords": {
+      "id": [
+       "harga",
+       "tarif",
+       "label",
+       "tanda"
+      ],
+      "en": [
+       "price",
+       "tag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "discount",
+     "keywords": {
+      "id": [
+       "diskon",
+       "potongan"
+      ],
+      "en": [
+       "discount",
+       "sale"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "percent-sign",
+     "keywords": {
+      "id": [
+       "persen",
+       "diskon",
+       "rambu",
+       "tanda"
+      ],
+      "en": [
+       "percent",
+       "sign"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "coupon",
+     "keywords": {
+      "id": [
+       "kupon",
+       "potongan"
+      ],
+      "en": [
+       "coupon",
+       "voucher"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "voucher",
+     "keywords": {
+      "id": [
+       "voucher",
+       "kupon"
+      ],
+      "en": [
+       "voucher",
+       "coupon"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gift",
+     "keywords": {
+      "id": [
+       "hadiah",
+       "kado"
+      ],
+      "en": [
+       "gift",
+       "present"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gift-card",
+     "keywords": {
+      "id": [
+       "hadiah",
+       "kado",
+       "kartu",
+       "plastik"
+      ],
+      "en": [
+       "gift",
+       "card"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "store",
+     "keywords": {
+      "id": [
+       "toko",
+       "gerai"
+      ],
+      "en": [
+       "store",
+       "shop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shop",
+     "keywords": {
+      "id": [
+       "toko",
+       "warung"
+      ],
+      "en": [
+       "shop",
+       "store"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "storefront",
+     "keywords": {
+      "id": [
+       "toko",
+       "etalase"
+      ],
+      "en": [
+       "storefront",
+       "shopfront"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "marketplace",
+     "keywords": {
+      "id": [
+       "lokapasar",
+       "pasar"
+      ],
+      "en": [
+       "marketplace",
+       "market"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stall",
+     "keywords": {
+      "id": [
+       "lapak",
+       "kios"
+      ],
+      "en": [
+       "stall",
+       "booth"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kiosk",
+     "keywords": {
+      "id": [
+       "kios",
+       "gerai"
+      ],
+      "en": [
+       "kiosk",
+       "booth"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "warehouse",
+     "keywords": {
+      "id": [
+       "gudang",
+       "pergudangan"
+      ],
+      "en": [
+       "warehouse",
+       "storage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "inventory",
+     "keywords": {
+      "id": [
+       "inventaris",
+       "stok"
+      ],
+      "en": [
+       "inventory",
+       "stock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stock",
+     "keywords": {
+      "id": [
+       "stok",
+       "persediaan"
+      ],
+      "en": [
+       "stock",
+       "supply"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "box",
+     "keywords": {
+      "id": [
+       "kotak",
+       "kardus"
+      ],
+      "en": [
+       "box",
+       "carton"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "parcel-box",
+     "keywords": {
+      "id": [
+       "parsel",
+       "kiriman",
+       "kotak",
+       "kardus"
+      ],
+      "en": [
+       "parcel",
+       "box"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "parcel",
+     "keywords": {
+      "id": [
+       "parsel",
+       "kiriman"
+      ],
+      "en": [
+       "parcel",
+       "package"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "delivery",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "kirim"
+      ],
+      "en": [
+       "delivery",
+       "shipping"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "delivery-truck",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "kirim",
+       "truk",
+       "angkutan"
+      ],
+      "en": [
+       "delivery",
+       "truck"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "truck",
+     "keywords": {
+      "id": [
+       "truk",
+       "angkutan"
+      ],
+      "en": [
+       "truck",
+       "lorry"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "van",
+     "keywords": {
+      "id": [
+       "van",
+       "mobil"
+      ],
+      "en": [
+       "van",
+       "vehicle"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shipping",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "ongkir"
+      ],
+      "en": [
+       "shipping",
+       "delivery"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shipment",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "kiriman"
+      ],
+      "en": [
+       "shipment",
+       "consignment"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "order",
+     "keywords": {
+      "id": [
+       "pesanan",
+       "urutan"
+      ],
+      "en": [
+       "order",
+       "purchase"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "orders",
+     "keywords": {
+      "id": [
+       "pesanan",
+       "daftar"
+      ],
+      "en": [
+       "orders",
+       "purchases"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "invoice",
+     "keywords": {
+      "id": [
+       "faktur",
+       "tagihan"
+      ],
+      "en": [
+       "invoice",
+       "bill"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bill",
+     "keywords": {
+      "id": [
+       "tagihan",
+       "bon"
+      ],
+      "en": [
+       "bill",
+       "invoice"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "billing",
+     "keywords": {
+      "id": [
+       "penagihan",
+       "tagihan"
+      ],
+      "en": [
+       "billing",
+       "invoice"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "checkout-counter",
+     "keywords": {
+      "id": [
+       "pembayaran",
+       "kasir",
+       "loket",
+       "meja"
+      ],
+      "en": [
+       "checkout",
+       "counter"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "payment",
+     "keywords": {
+      "id": [
+       "pembayaran",
+       "bayar"
+      ],
+      "en": [
+       "payment",
+       "pay"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pay",
+     "keywords": {
+      "id": [
+       "bayar",
+       "pembayaran"
+      ],
+      "en": [
+       "pay",
+       "payment"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cash",
+     "keywords": {
+      "id": [
+       "tunai",
+       "kas"
+      ],
+      "en": [
+       "cash",
+       "money"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cashier",
+     "keywords": {
+      "id": [
+       "kasir",
+       "pembayaran"
+      ],
+      "en": [
+       "cashier",
+       "teller"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cash-register",
+     "keywords": {
+      "id": [
+       "tunai",
+       "kas",
+       "kasir",
+       "mesin"
+      ],
+      "en": [
+       "cash",
+       "register"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "point-of-sale",
+     "keywords": {
+      "id": [
+       "kasir",
+       "terminal kasir",
+       "pos"
+      ],
+      "en": [
+       "point of sale",
+       "pos",
+       "checkout"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pos-terminal",
+     "keywords": {
+      "id": [
+       "mesin kasir",
+       "terminal kasir"
+      ],
+      "en": [
+       "pos terminal",
+       "cash register"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "barcode",
+     "keywords": {
+      "id": [
+       "barcode",
+       "kode batang"
+      ],
+      "en": [
+       "barcode",
+       "upc"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "qr-code",
+     "keywords": {
+      "id": [
+       "kode qr",
+       "pindai qr"
+      ],
+      "en": [
+       "qr code",
+       "scan code"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "barcode-reader",
+     "keywords": {
+      "id": [
+       "barcode",
+       "kode batang",
+       "pembaca",
+       "pemindai"
+      ],
+      "en": [
+       "barcode",
+       "reader"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "scale",
+     "keywords": {
+      "id": [
+       "timbangan",
+       "skala"
+      ],
+      "en": [
+       "scale",
+       "weighing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "product",
+     "keywords": {
+      "id": [
+       "produk",
+       "barang"
+      ],
+      "en": [
+       "product",
+       "item"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "products",
+     "keywords": {
+      "id": [
+       "produk",
+       "barang"
+      ],
+      "en": [
+       "products",
+       "items"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "catalog",
+     "keywords": {
+      "id": [
+       "katalog",
+       "daftar"
+      ],
+      "en": [
+       "catalog",
+       "list"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "price",
+     "keywords": {
+      "id": [
+       "harga",
+       "tarif"
+      ],
+      "en": [
+       "price",
+       "cost"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pricing",
+     "keywords": {
+      "id": [
+       "penetapan harga",
+       "harga"
+      ],
+      "en": [
+       "pricing",
+       "price"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "currency",
+     "keywords": {
+      "id": [
+       "mata uang",
+       "valuta"
+      ],
+      "en": [
+       "currency",
+       "money"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "refund",
+     "keywords": {
+      "id": [
+       "pengembalian",
+       "refund"
+      ],
+      "en": [
+       "refund",
+       "reimbursement"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "return",
+     "keywords": {
+      "id": [
+       "kembali",
+       "retur"
+      ],
+      "en": [
+       "return",
+       "refund"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "warranty",
+     "keywords": {
+      "id": [
+       "garansi",
+       "jaminan"
+      ],
+      "en": [
+       "warranty",
+       "guarantee"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "guarantee",
+     "keywords": {
+      "id": [
+       "garansi",
+       "jaminan"
+      ],
+      "en": [
+       "guarantee",
+       "warranty"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "brand",
+     "keywords": {
+      "id": [
+       "merek",
+       "citra"
+      ],
+      "en": [
+       "brand",
+       "logo"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "brand-mark",
+     "keywords": {
+      "id": [
+       "merek",
+       "citra",
+       "tanda",
+       "ciri"
+      ],
+      "en": [
+       "brand",
+       "mark"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "patent",
+     "keywords": {
+      "id": [
+       "paten",
+       "hak"
+      ],
+      "en": [
+       "patent",
+       "rights"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "contract",
+     "keywords": {
+      "id": [
+       "kontrak",
+       "perjanjian"
+      ],
+      "en": [
+       "contract",
+       "agreement"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "agreement",
+     "keywords": {
+      "id": [
+       "kesepakatan",
+       "perjanjian"
+      ],
+      "en": [
+       "agreement",
+       "contract"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "deal",
+     "keywords": {
+      "id": [
+       "kesepakatan",
+       "transaksi"
+      ],
+      "en": [
+       "deal",
+       "bargain"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "negotiation",
+     "keywords": {
+      "id": [
+       "negosiasi",
+       "tawar"
+      ],
+      "en": [
+       "negotiation",
+       "bargain"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "handshake",
+     "keywords": {
+      "id": [
+       "jabat tangan",
+       "sepakat"
+      ],
+      "en": [
+       "handshake",
+       "agreement"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "partnership",
+     "keywords": {
+      "id": [
+       "kemitraan",
+       "mitra"
+      ],
+      "en": [
+       "partnership",
+       "alliance"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "supplier",
+     "keywords": {
+      "id": [
+       "pemasok",
+       "supplier"
+      ],
+      "en": [
+       "supplier",
+       "vendor"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "distributor",
+     "keywords": {
+      "id": [
+       "distributor",
+       "penyalur"
+      ],
+      "en": [
+       "distributor",
+       "dealer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "vendor",
+     "keywords": {
+      "id": [
+       "penjual",
+       "vendor"
+      ],
+      "en": [
+       "vendor",
+       "supplier"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wholesale",
+     "keywords": {
+      "id": [
+       "grosir",
+       "borongan"
+      ],
+      "en": [
+       "wholesale",
+       "bulk"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "retail",
+     "keywords": {
+      "id": [
+       "eceran",
+       "ritel"
+      ],
+      "en": [
+       "retail",
+       "shop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "customer",
+     "keywords": {
+      "id": [
+       "pelanggan",
+       "konsumen"
+      ],
+      "en": [
+       "customer",
+       "buyer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "buyer",
+     "keywords": {
+      "id": [
+       "pembeli",
+       "konsumen"
+      ],
+      "en": [
+       "buyer",
+       "customer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "seller",
+     "keywords": {
+      "id": [
+       "penjual",
+       "pedagang"
+      ],
+      "en": [
+       "seller",
+       "vendor"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "merchant",
+     "keywords": {
+      "id": [
+       "pedagang",
+       "penjual"
+      ],
+      "en": [
+       "merchant",
+       "trader"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "client",
+     "keywords": {
+      "id": [
+       "klien",
+       "pelanggan"
+      ],
+      "en": [
+       "client",
+       "customer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "loyalty",
+     "keywords": {
+      "id": [
+       "loyalitas",
+       "setia"
+      ],
+      "en": [
+       "loyalty",
+       "fidelity"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "loyalty-card",
+     "keywords": {
+      "id": [
+       "loyalitas",
+       "setia",
+       "kartu",
+       "plastik"
+      ],
+      "en": [
+       "loyalty",
+       "card"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "membership",
+     "keywords": {
+      "id": [
+       "keanggotaan",
+       "anggota"
+      ],
+      "en": [
+       "membership",
+       "member"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "reward",
+     "keywords": {
+      "id": [
+       "hadiah",
+       "imbalan"
+      ],
+      "en": [
+       "reward",
+       "bonus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "points",
+     "keywords": {
+      "id": [
+       "poin",
+       "angka"
+      ],
+      "en": [
+       "points",
+       "score"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stamp",
+     "keywords": {
+      "id": [
+       "materai",
+       "cap"
+      ],
+      "en": [
+       "stamp",
+       "seal"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gift-wrap",
+     "keywords": {
+      "id": [
+       "hadiah",
+       "kado",
+       "bungkus"
+      ],
+      "en": [
+       "gift",
+       "wrap"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "award-ribbon",
+     "keywords": {
+      "id": [
+       "penghargaan",
+       "piala",
+       "pita"
+      ],
+      "en": [
+       "award",
+       "ribbon"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "coupon-code",
+     "keywords": {
+      "id": [
+       "kupon",
+       "potongan",
+       "kode",
+       "sandi"
+      ],
+      "en": [
+       "coupon",
+       "code"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "promo",
+     "keywords": {
+      "id": [
+       "promosi",
+       "diskon"
+      ],
+      "en": [
+       "promo",
+       "sale"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flash-sale",
+     "keywords": {
+      "id": [
+       "kilat",
+       "cepat",
+       "obral",
+       "penjualan"
+      ],
+      "en": [
+       "flash",
+       "sale"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sale",
+     "keywords": {
+      "id": [
+       "obral",
+       "penjualan"
+      ],
+      "en": [
+       "sale",
+       "discount"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "clearance",
+     "keywords": {
+      "id": [
+       "obral",
+       "diskon"
+      ],
+      "en": [
+       "clearance",
+       "sale"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "auction",
+     "keywords": {
+      "id": [
+       "lelang",
+       "penawaran"
+      ],
+      "en": [
+       "auction",
+       "bidding"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bid",
+     "keywords": {
+      "id": [
+       "tawaran",
+       "penawaran"
+      ],
+      "en": [
+       "bid",
+       "offer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "offer",
+     "keywords": {
+      "id": [
+       "penawaran",
+       "tawaran"
+      ],
+      "en": [
+       "offer",
+       "proposal"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "price-quote",
+     "keywords": {
+      "id": [
+       "harga",
+       "tarif",
+       "penawaran",
+       "kutipan"
+      ],
+      "en": [
+       "price",
+       "quote"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "estimate",
+     "keywords": {
+      "id": [
+       "estimasi",
+       "perkiraan"
+      ],
+      "en": [
+       "estimate",
+       "quotation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "purchase-order",
+     "keywords": {
+      "id": [
+       "pembelian",
+       "beli",
+       "pesanan",
+       "urutan"
+      ],
+      "en": [
+       "purchase",
+       "order"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "purchase",
+     "keywords": {
+      "id": [
+       "pembelian",
+       "beli"
+      ],
+      "en": [
+       "purchase",
+       "buy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "procurement",
+     "keywords": {
+      "id": [
+       "pengadaan",
+       "pembelian"
+      ],
+      "en": [
+       "procurement",
+       "purchasing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sourcing",
+     "keywords": {
+      "id": [
+       "pengadaan",
+       "sumber"
+      ],
+      "en": [
+       "sourcing",
+       "supply"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "logistics",
+     "keywords": {
+      "id": [
+       "logistik",
+       "distribusi"
+      ],
+      "en": [
+       "logistics",
+       "freight"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "freight",
+     "keywords": {
+      "id": [
+       "kargo",
+       "angkutan"
+      ],
+      "en": [
+       "freight",
+       "cargo"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cargo",
+     "keywords": {
+      "id": [
+       "kargo",
+       "muatan"
+      ],
+      "en": [
+       "cargo",
+       "freight"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shipping-container",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "ongkir",
+       "kontainer",
+       "peti kemas"
+      ],
+      "en": [
+       "shipping",
+       "container"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pallet",
+     "keywords": {
+      "id": [
+       "palet",
+       "alas"
+      ],
+      "en": [
+       "pallet",
+       "platform"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "forklift",
+     "keywords": {
+      "id": [
+       "forklift",
+       "angkat"
+      ],
+      "en": [
+       "forklift",
+       "loader"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "loading-dock",
+     "keywords": {
+      "id": [
+       "muat",
+       "bongkar muat",
+       "dermaga",
+       "bongkar"
+      ],
+      "en": [
+       "loading",
+       "dock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "unloading",
+     "keywords": {
+      "id": [
+       "bongkar",
+       "turun"
+      ],
+      "en": [
+       "unloading",
+       "cargo"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dispatch",
+     "keywords": {
+      "id": [
+       "kirim",
+       "berangkat"
+      ],
+      "en": [
+       "dispatch",
+       "send"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "delivery-box",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "kirim",
+       "kotak",
+       "kardus"
+      ],
+      "en": [
+       "delivery",
+       "box"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tracking",
+     "keywords": {
+      "id": [
+       "pelacakan",
+       "lacak"
+      ],
+      "en": [
+       "tracking",
+       "trace"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tracking-number",
+     "keywords": {
+      "id": [
+       "pelacakan",
+       "lacak",
+       "nomor",
+       "angka"
+      ],
+      "en": [
+       "tracking",
+       "number"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "waybill",
+     "keywords": {
+      "id": [
+       "surat jalan",
+       "resi"
+      ],
+      "en": [
+       "waybill",
+       "manifest"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "consignment",
+     "keywords": {
+      "id": [
+       "titipan",
+       "kiriman"
+      ],
+      "en": [
+       "consignment",
+       "shipment"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "customs",
+     "keywords": {
+      "id": [
+       "bea cukai",
+       "pabean"
+      ],
+      "en": [
+       "customs",
+       "border"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "import-goods",
+     "keywords": {
+      "id": [
+       "impor",
+       "masukan",
+       "barang",
+       "komoditas"
+      ],
+      "en": [
+       "import",
+       "goods"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "export-goods",
+     "keywords": {
+      "id": [
+       "ekspor",
+       "kirim",
+       "barang",
+       "komoditas"
+      ],
+      "en": [
+       "export",
+       "goods"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "trade",
+     "keywords": {
+      "id": [
+       "dagang",
+       "niaga"
+      ],
+      "en": [
+       "trade",
+       "commerce"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tariff",
+     "keywords": {
+      "id": [
+       "tarif",
+       "bea"
+      ],
+      "en": [
+       "tariff",
+       "duty"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tax-invoice",
+     "keywords": {
+      "id": [
+       "pajak",
+       "retribusi",
+       "faktur",
+       "tagihan"
+      ],
+      "en": [
+       "tax",
+       "invoice"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "order-confirmation",
+     "keywords": {
+      "id": [
+       "pesanan",
+       "urutan",
+       "konfirmasi",
+       "pengesahan"
+      ],
+      "en": [
+       "order",
+       "confirmation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "order-status",
+     "keywords": {
+      "id": [
+       "pesanan",
+       "urutan",
+       "status",
+       "keadaan"
+      ],
+      "en": [
+       "order",
+       "status"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cart-plus",
+     "keywords": {
+      "id": [
+       "keranjang",
+       "troli",
+       "tambah",
+       "plus"
+      ],
+      "en": [
+       "cart",
+       "plus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cart-minus",
+     "keywords": {
+      "id": [
+       "keranjang",
+       "troli",
+       "kurang",
+       "minus"
+      ],
+      "en": [
+       "cart",
+       "minus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cart-check",
+     "keywords": {
+      "id": [
+       "keranjang",
+       "troli",
+       "periksa",
+       "cek"
+      ],
+      "en": [
+       "cart",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cart-x",
+     "keywords": {
+      "id": [
+       "keranjang",
+       "troli",
+       "hapus",
+       "batal"
+      ],
+      "en": [
+       "cart",
+       "x",
+       "remove",
+       "delete"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bag-check",
+     "keywords": {
+      "id": [
+       "tas",
+       "kantong",
+       "periksa",
+       "cek"
+      ],
+      "en": [
+       "bag",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bag-plus",
+     "keywords": {
+      "id": [
+       "tas",
+       "kantong",
+       "tambah",
+       "plus"
+      ],
+      "en": [
+       "bag",
+       "plus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "store-plus",
+     "keywords": {
+      "id": [
+       "toko",
+       "gerai",
+       "tambah",
+       "plus"
+      ],
+      "en": [
+       "store",
+       "plus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sale-tag",
+     "keywords": {
+      "id": [
+       "obral",
+       "penjualan",
+       "label",
+       "tanda"
+      ],
+      "en": [
+       "sale",
+       "tag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "price-down",
+     "keywords": {
+      "id": [
+       "harga",
+       "tarif",
+       "turun",
+       "bawah"
+      ],
+      "en": [
+       "price",
+       "down",
+       "decrease",
+       "reduce"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "price-up",
+     "keywords": {
+      "id": [
+       "harga",
+       "tarif",
+       "naik",
+       "atas"
+      ],
+      "en": [
+       "price",
+       "up",
+       "increase",
+       "raise"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "new-product",
+     "keywords": {
+      "id": [
+       "baru",
+       "terkini",
+       "produk",
+       "barang"
+      ],
+      "en": [
+       "new",
+       "product"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "best-seller",
+     "keywords": {
+      "id": [
+       "terbaik",
+       "unggul",
+       "penjual",
+       "pedagang"
+      ],
+      "en": [
+       "best",
+       "seller"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shipping-label",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "ongkir",
+       "label",
+       "etiket"
+      ],
+      "en": [
+       "shipping",
+       "label"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "delivery-note",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "kirim",
+       "catatan",
+       "nota"
+      ],
+      "en": [
+       "delivery",
+       "note"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "label",
+     "keywords": {
+      "id": [
+       "label",
+       "etiket"
+      ],
+      "en": [
+       "label",
+       "sticker"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "packing",
+     "keywords": {
+      "id": [
+       "pengemasan",
+       "kemas"
+      ],
+      "en": [
+       "packing",
+       "packaging"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "inventory-list",
+     "keywords": {
+      "id": [
+       "inventaris",
+       "stok",
+       "daftar",
+       "senarai"
+      ],
+      "en": [
+       "inventory",
+       "list"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stock-out",
+     "keywords": {
+      "id": [
+       "stok",
+       "persediaan",
+       "keluar",
+       "habis"
+      ],
+      "en": [
+       "stock",
+       "out"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shipping-box",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "ongkir",
+       "kotak",
+       "kardus"
+      ],
+      "en": [
+       "shipping",
+       "box"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "barcode-scan",
+     "keywords": {
+      "id": [
+       "barcode",
+       "kode batang",
+       "pindai",
+       "scan"
+      ],
+      "en": [
+       "barcode",
+       "scan"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "product-check",
+     "keywords": {
+      "id": [
+       "produk",
+       "barang",
+       "periksa",
+       "cek"
+      ],
+      "en": [
+       "product",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "order-cancelled",
+     "keywords": {
+      "id": [
+       "pesanan",
+       "urutan",
+       "batal",
+       "dibatalkan"
+      ],
+      "en": [
+       "order",
+       "cancelled"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "discount-code",
+     "keywords": {
+      "id": [
+       "diskon",
+       "potongan",
+       "kode",
+       "sandi"
+      ],
+      "en": [
+       "discount",
+       "code"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "finance",
+   "quota": 90,
+   "icons": [
+    {
+     "name": "wallet",
+     "keywords": {
+      "id": [
+       "dompet",
+       "tas"
+      ],
+      "en": [
+       "wallet",
+       "purse"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bank",
+     "keywords": {
+      "id": [
+       "bank",
+       "perbankan"
+      ],
+      "en": [
+       "bank",
+       "finance"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "coins",
+     "keywords": {
+      "id": [
+       "koin",
+       "uang"
+      ],
+      "en": [
+       "coins",
+       "money"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "credit-card",
+     "keywords": {
+      "id": [
+       "kredit",
+       "pinjaman",
+       "kartu",
+       "plastik"
+      ],
+      "en": [
+       "credit",
+       "card"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "debit-card",
+     "keywords": {
+      "id": [
+       "debit",
+       "potong",
+       "kartu",
+       "plastik"
+      ],
+      "en": [
+       "debit",
+       "card"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "card",
+     "keywords": {
+      "id": [
+       "kartu",
+       "plastik"
+      ],
+      "en": [
+       "card",
+       "credit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "atm",
+     "keywords": {
+      "id": [
+       "atm",
+       "anjungan tunai"
+      ],
+      "en": [
+       "atm",
+       "cashpoint"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "atm-card",
+     "keywords": {
+      "id": [
+       "atm",
+       "anjungan tunai",
+       "kartu",
+       "plastik"
+      ],
+      "en": [
+       "atm",
+       "card"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "money",
+     "keywords": {
+      "id": [
+       "uang",
+       "dana"
+      ],
+      "en": [
+       "money",
+       "cash"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "banknote",
+     "keywords": {
+      "id": [
+       "uang kertas",
+       "rupiah"
+      ],
+      "en": [
+       "banknote",
+       "cash"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cash-stack",
+     "keywords": {
+      "id": [
+       "tunai",
+       "kas",
+       "tumpukan",
+       "susun"
+      ],
+      "en": [
+       "cash",
+       "stack"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "money-bag",
+     "keywords": {
+      "id": [
+       "uang",
+       "dana",
+       "tas",
+       "kantong"
+      ],
+      "en": [
+       "money",
+       "bag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "strongbox",
+     "keywords": {
+      "id": [
+       "brankas",
+       "peti besi"
+      ],
+      "en": [
+       "strongbox",
+       "safe"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "vault-door",
+     "keywords": {
+      "id": [
+       "brankas",
+       "lemari",
+       "pintu",
+       "gerbang"
+      ],
+      "en": [
+       "vault",
+       "door"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "piggy-bank",
+     "keywords": {
+      "id": [
+       "celengan",
+       "babi",
+       "bank",
+       "perbankan"
+      ],
+      "en": [
+       "piggy",
+       "bank"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "savings",
+     "keywords": {
+      "id": [
+       "tabungan",
+       "celengan"
+      ],
+      "en": [
+       "savings",
+       "deposit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "loan",
+     "keywords": {
+      "id": [
+       "pinjaman",
+       "kredit"
+      ],
+      "en": [
+       "loan",
+       "credit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "credit",
+     "keywords": {
+      "id": [
+       "kredit",
+       "pinjaman"
+      ],
+      "en": [
+       "credit",
+       "loan"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "debt",
+     "keywords": {
+      "id": [
+       "utang",
+       "pinjaman"
+      ],
+      "en": [
+       "debt",
+       "liability"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "interest",
+     "keywords": {
+      "id": [
+       "bunga",
+       "minat"
+      ],
+      "en": [
+       "interest",
+       "rate"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mortgage",
+     "keywords": {
+      "id": [
+       "kpr",
+       "hipotek"
+      ],
+      "en": [
+       "mortgage",
+       "loan"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "insurance",
+     "keywords": {
+      "id": [
+       "asuransi",
+       "jaminan"
+      ],
+      "en": [
+       "insurance",
+       "cover"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "invest",
+     "keywords": {
+      "id": [
+       "investasi",
+       "tanam"
+      ],
+      "en": [
+       "invest",
+       "investing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "investment",
+     "keywords": {
+      "id": [
+       "investasi",
+       "penanaman"
+      ],
+      "en": [
+       "investment",
+       "invest"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stocks",
+     "keywords": {
+      "id": [
+       "saham",
+       "pasar"
+      ],
+      "en": [
+       "stocks",
+       "equities"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shares",
+     "keywords": {
+      "id": [
+       "saham",
+       "lembar"
+      ],
+      "en": [
+       "shares",
+       "stock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dividend",
+     "keywords": {
+      "id": [
+       "dividen",
+       "bagi hasil"
+      ],
+      "en": [
+       "dividend",
+       "payout"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bond",
+     "keywords": {
+      "id": [
+       "obligasi",
+       "surat berharga"
+      ],
+      "en": [
+       "bond",
+       "debenture"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fund",
+     "keywords": {
+      "id": [
+       "dana",
+       "reksa"
+      ],
+      "en": [
+       "fund",
+       "capital"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mutual-fund",
+     "keywords": {
+      "id": [
+       "reksa",
+       "bersama",
+       "dana"
+      ],
+      "en": [
+       "mutual",
+       "fund"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "portfolio",
+     "keywords": {
+      "id": [
+       "portofolio",
+       "kumpulan"
+      ],
+      "en": [
+       "portfolio",
+       "holdings"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "asset",
+     "keywords": {
+      "id": [
+       "aset",
+       "kekayaan"
+      ],
+      "en": [
+       "asset",
+       "property"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "liability",
+     "keywords": {
+      "id": [
+       "kewajiban",
+       "utang"
+      ],
+      "en": [
+       "liability",
+       "debt"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "budget",
+     "keywords": {
+      "id": [
+       "anggaran",
+       "bujet"
+      ],
+      "en": [
+       "budget",
+       "planning"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "expense",
+     "keywords": {
+      "id": [
+       "pengeluaran",
+       "biaya"
+      ],
+      "en": [
+       "expense",
+       "spending"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "income",
+     "keywords": {
+      "id": [
+       "pendapatan",
+       "pemasukan"
+      ],
+      "en": [
+       "income",
+       "earnings"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "revenue",
+     "keywords": {
+      "id": [
+       "pendapatan",
+       "omzet"
+      ],
+      "en": [
+       "revenue",
+       "turnover"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "profit",
+     "keywords": {
+      "id": [
+       "untung",
+       "laba"
+      ],
+      "en": [
+       "profit",
+       "gain"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "loss",
+     "keywords": {
+      "id": [
+       "rugi",
+       "kerugian"
+      ],
+      "en": [
+       "loss",
+       "deficit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "balance",
+     "keywords": {
+      "id": [
+       "saldo",
+       "keseimbangan"
+      ],
+      "en": [
+       "balance",
+       "equity"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "statement",
+     "keywords": {
+      "id": [
+       "mutasi",
+       "laporan"
+      ],
+      "en": [
+       "statement",
+       "account"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "transaction",
+     "keywords": {
+      "id": [
+       "transaksi",
+       "mutasi"
+      ],
+      "en": [
+       "transaction",
+       "payment"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "transfer",
+     "keywords": {
+      "id": [
+       "transfer",
+       "kirim"
+      ],
+      "en": [
+       "transfer",
+       "remittance"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "deposit",
+     "keywords": {
+      "id": [
+       "setoran",
+       "simpanan"
+      ],
+      "en": [
+       "deposit",
+       "payment"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "withdraw",
+     "keywords": {
+      "id": [
+       "tarik",
+       "ambil"
+      ],
+      "en": [
+       "withdraw",
+       "cash out"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "withdraw-cash",
+     "keywords": {
+      "id": [
+       "tarik tunai",
+       "ambil uang"
+      ],
+      "en": [
+       "withdraw cash",
+       "cash withdrawal"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "top-up",
+     "keywords": {
+      "id": [
+       "isi ulang",
+       "tambah saldo"
+      ],
+      "en": [
+       "top up",
+       "reload",
+       "increase",
+       "raise"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "e-wallet",
+     "keywords": {
+      "id": [
+       "dompet digital",
+       "e dompet"
+      ],
+      "en": [
+       "e wallet",
+       "digital wallet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "digital-wallet",
+     "keywords": {
+      "id": [
+       "digital",
+       "elektronik",
+       "dompet",
+       "tas"
+      ],
+      "en": [
+       "digital",
+       "wallet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "teller",
+     "keywords": {
+      "id": [
+       "teller",
+       "kasir"
+      ],
+      "en": [
+       "teller",
+       "cashier"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cheque",
+     "keywords": {
+      "id": [
+       "cek",
+       "bilyet"
+      ],
+      "en": [
+       "cheque",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cheque-book",
+     "keywords": {
+      "id": [
+       "cek",
+       "bilyet",
+       "buku",
+       "catat"
+      ],
+      "en": [
+       "cheque",
+       "book"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bank-statement",
+     "keywords": {
+      "id": [
+       "bank",
+       "perbankan",
+       "mutasi",
+       "laporan"
+      ],
+      "en": [
+       "bank",
+       "statement"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cash-flow",
+     "keywords": {
+      "id": [
+       "tunai",
+       "kas",
+       "arus",
+       "aliran"
+      ],
+      "en": [
+       "cash",
+       "flow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tax",
+     "keywords": {
+      "id": [
+       "pajak",
+       "retribusi"
+      ],
+      "en": [
+       "tax",
+       "taxation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tax-return",
+     "keywords": {
+      "id": [
+       "spt pajak",
+       "lapor pajak"
+      ],
+      "en": [
+       "tax return",
+       "tax filing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fee",
+     "keywords": {
+      "id": [
+       "biaya",
+       "tarif"
+      ],
+      "en": [
+       "fee",
+       "charge"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "charge",
+     "keywords": {
+      "id": [
+       "biaya",
+       "isi"
+      ],
+      "en": [
+       "charge",
+       "fee"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "commission",
+     "keywords": {
+      "id": [
+       "komisi",
+       "imbalan"
+      ],
+      "en": [
+       "commission",
+       "cut"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "salary",
+     "keywords": {
+      "id": [
+       "gaji",
+       "upah"
+      ],
+      "en": [
+       "salary",
+       "wage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "payroll",
+     "keywords": {
+      "id": [
+       "gaji",
+       "daftar gaji"
+      ],
+      "en": [
+       "payroll",
+       "wages"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pension",
+     "keywords": {
+      "id": [
+       "pensiun",
+       "dana"
+      ],
+      "en": [
+       "pension",
+       "retirement"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "donation",
+     "keywords": {
+      "id": [
+       "donasi",
+       "sumbangan"
+      ],
+      "en": [
+       "donation",
+       "charity"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "charity",
+     "keywords": {
+      "id": [
+       "amal",
+       "sedekah"
+      ],
+      "en": [
+       "charity",
+       "donation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fundraising",
+     "keywords": {
+      "id": [
+       "penggalangan",
+       "dana"
+      ],
+      "en": [
+       "fundraising",
+       "donation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "grant",
+     "keywords": {
+      "id": [
+       "hibah",
+       "bantuan"
+      ],
+      "en": [
+       "grant",
+       "funding"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "accounting",
+     "keywords": {
+      "id": [
+       "akuntansi",
+       "pembukuan"
+      ],
+      "en": [
+       "accounting",
+       "bookkeeping"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bookkeeping",
+     "keywords": {
+      "id": [
+       "pembukuan",
+       "catatan"
+      ],
+      "en": [
+       "bookkeeping",
+       "accounting"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ledger",
+     "keywords": {
+      "id": [
+       "buku besar",
+       "catatan"
+      ],
+      "en": [
+       "ledger",
+       "journal"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "audit",
+     "keywords": {
+      "id": [
+       "audit",
+       "pemeriksaan"
+      ],
+      "en": [
+       "audit",
+       "inspection"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "balance-sheet",
+     "keywords": {
+      "id": [
+       "saldo",
+       "keseimbangan",
+       "neraca",
+       "lembar"
+      ],
+      "en": [
+       "balance",
+       "sheet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "exchange",
+     "keywords": {
+      "id": [
+       "tukar",
+       "valas"
+      ],
+      "en": [
+       "exchange",
+       "trade"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bank-transfer",
+     "keywords": {
+      "id": [
+       "bank",
+       "perbankan",
+       "transfer",
+       "kirim"
+      ],
+      "en": [
+       "bank",
+       "transfer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wire-transfer",
+     "keywords": {
+      "id": [
+       "kawat",
+       "transfer",
+       "kirim"
+      ],
+      "en": [
+       "wire",
+       "transfer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mobile-banking",
+     "keywords": {
+      "id": [
+       "ponsel",
+       "seluler",
+       "perbankan",
+       "bank"
+      ],
+      "en": [
+       "mobile",
+       "banking"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "online-banking",
+     "keywords": {
+      "id": [
+       "daring",
+       "online",
+       "perbankan",
+       "bank"
+      ],
+      "en": [
+       "online",
+       "banking"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bank-building",
+     "keywords": {
+      "id": [
+       "bank",
+       "perbankan",
+       "gedung",
+       "bangunan"
+      ],
+      "en": [
+       "bank",
+       "building"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "card-chip",
+     "keywords": {
+      "id": [
+       "kartu",
+       "plastik",
+       "cip",
+       "chip"
+      ],
+      "en": [
+       "card",
+       "chip"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "card-tap",
+     "keywords": {
+      "id": [
+       "kartu",
+       "plastik",
+       "ketuk",
+       "tempel"
+      ],
+      "en": [
+       "card",
+       "tap"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "contactless",
+     "keywords": {
+      "id": [
+       "nirkontak",
+       "sentuh"
+      ],
+      "en": [
+       "contactless",
+       "tap"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "card-pin",
+     "keywords": {
+      "id": [
+       "kartu",
+       "plastik",
+       "pin",
+       "sandi"
+      ],
+      "en": [
+       "card",
+       "pin"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "credit-limit",
+     "keywords": {
+      "id": [
+       "kredit",
+       "pinjaman",
+       "batas",
+       "limit"
+      ],
+      "en": [
+       "credit",
+       "limit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "interest-rate",
+     "keywords": {
+      "id": [
+       "bunga",
+       "minat",
+       "tarif",
+       "laju"
+      ],
+      "en": [
+       "interest",
+       "rate"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "expense-report",
+     "keywords": {
+      "id": [
+       "pengeluaran",
+       "biaya",
+       "laporan",
+       "lapor"
+      ],
+      "en": [
+       "expense",
+       "report"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "money-transfer",
+     "keywords": {
+      "id": [
+       "uang",
+       "dana",
+       "transfer",
+       "kirim"
+      ],
+      "en": [
+       "money",
+       "transfer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "money-in",
+     "keywords": {
+      "id": [
+       "uang masuk",
+       "pemasukan"
+      ],
+      "en": [
+       "money in",
+       "cash inflow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "money-out",
+     "keywords": {
+      "id": [
+       "uang keluar",
+       "pengeluaran"
+      ],
+      "en": [
+       "money out",
+       "cash outflow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "coin-stack",
+     "keywords": {
+      "id": [
+       "koin",
+       "uang logam",
+       "tumpukan",
+       "susun"
+      ],
+      "en": [
+       "coin",
+       "stack"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bank-card",
+     "keywords": {
+      "id": [
+       "bank",
+       "perbankan",
+       "kartu",
+       "plastik"
+      ],
+      "en": [
+       "bank",
+       "card"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "subsidy",
+     "keywords": {
+      "id": [
+       "subsidi",
+       "bantuan"
+      ],
+      "en": [
+       "subsidy",
+       "aid"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "time-calendar",
+   "quota": 60,
+   "icons": [
+    {
+     "name": "calendar",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal"
+      ],
+      "en": [
+       "calendar",
+       "schedule"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "clock",
+     "keywords": {
+      "id": [
+       "jam",
+       "waktu"
+      ],
+      "en": [
+       "clock",
+       "time"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "alarm",
+     "keywords": {
+      "id": [
+       "alarm",
+       "weker"
+      ],
+      "en": [
+       "alarm",
+       "alert"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "alarm-clock",
+     "keywords": {
+      "id": [
+       "alarm",
+       "weker",
+       "jam",
+       "waktu"
+      ],
+      "en": [
+       "alarm",
+       "clock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "alarm-plus",
+     "keywords": {
+      "id": [
+       "alarm",
+       "weker",
+       "tambah",
+       "plus"
+      ],
+      "en": [
+       "alarm",
+       "plus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "alarm-minus",
+     "keywords": {
+      "id": [
+       "alarm",
+       "weker",
+       "kurang",
+       "minus"
+      ],
+      "en": [
+       "alarm",
+       "minus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "alarm-check",
+     "keywords": {
+      "id": [
+       "alarm",
+       "weker",
+       "periksa",
+       "cek"
+      ],
+      "en": [
+       "alarm",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "alarm-off",
+     "keywords": {
+      "id": [
+       "alarm",
+       "weker",
+       "mati",
+       "nonaktif"
+      ],
+      "en": [
+       "alarm",
+       "off"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "timer",
+     "keywords": {
+      "id": [
+       "pewaktu",
+       "timer"
+      ],
+      "en": [
+       "timer",
+       "countdown"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "timer-reset",
+     "keywords": {
+      "id": [
+       "pewaktu",
+       "timer",
+       "atur ulang",
+       "reset"
+      ],
+      "en": [
+       "timer",
+       "reset"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "timer-pause",
+     "keywords": {
+      "id": [
+       "pewaktu",
+       "timer",
+       "jeda",
+       "henti"
+      ],
+      "en": [
+       "timer",
+       "pause"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "lap-timer",
+     "keywords": {
+      "id": [
+       "putaran",
+       "lintasan",
+       "pewaktu",
+       "timer"
+      ],
+      "en": [
+       "lap",
+       "timer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hourglass",
+     "keywords": {
+      "id": [
+       "pasir",
+       "jam"
+      ],
+      "en": [
+       "hourglass",
+       "sandglass"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "watch",
+     "keywords": {
+      "id": [
+       "arloji",
+       "jam"
+      ],
+      "en": [
+       "watch",
+       "timepiece"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "alarm-watch",
+     "keywords": {
+      "id": [
+       "alarm",
+       "weker",
+       "arloji",
+       "jam"
+      ],
+      "en": [
+       "alarm",
+       "watch"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "timezone",
+     "keywords": {
+      "id": [
+       "zona waktu",
+       "waktu"
+      ],
+      "en": [
+       "timezone",
+       "zone"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "world-clock",
+     "keywords": {
+      "id": [
+       "dunia",
+       "global",
+       "jam",
+       "waktu"
+      ],
+      "en": [
+       "world",
+       "clock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "date",
+     "keywords": {
+      "id": [
+       "tanggal",
+       "kencan"
+      ],
+      "en": [
+       "date",
+       "day"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "date-range",
+     "keywords": {
+      "id": [
+       "tanggal",
+       "kencan",
+       "rentang",
+       "jangkauan"
+      ],
+      "en": [
+       "date",
+       "range"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "day",
+     "keywords": {
+      "id": [
+       "hari",
+       "siang"
+      ],
+      "en": [
+       "day",
+       "date"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "week",
+     "keywords": {
+      "id": [
+       "minggu",
+       "pekan"
+      ],
+      "en": [
+       "week",
+       "seven"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "month",
+     "keywords": {
+      "id": [
+       "bulan",
+       "tanggal"
+      ],
+      "en": [
+       "month",
+       "calendar"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "year",
+     "keywords": {
+      "id": [
+       "tahun",
+       "periode"
+      ],
+      "en": [
+       "year",
+       "annual"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "decade",
+     "keywords": {
+      "id": [
+       "dekade",
+       "dasawarsa"
+      ],
+      "en": [
+       "decade",
+       "ten"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "schedule",
+     "keywords": {
+      "id": [
+       "jadwal",
+       "rencana"
+      ],
+      "en": [
+       "schedule",
+       "planner"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "meeting",
+     "keywords": {
+      "id": [
+       "rapat",
+       "pertemuan"
+      ],
+      "en": [
+       "meeting",
+       "appointment"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "appointment",
+     "keywords": {
+      "id": [
+       "janji temu",
+       "kunjungan"
+      ],
+      "en": [
+       "appointment",
+       "booking"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "deadline",
+     "keywords": {
+      "id": [
+       "tenggat",
+       "batas"
+      ],
+      "en": [
+       "deadline",
+       "due"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "event",
+     "keywords": {
+      "id": [
+       "acara",
+       "peristiwa"
+      ],
+      "en": [
+       "event",
+       "occasion"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "reminder",
+     "keywords": {
+      "id": [
+       "pengingat",
+       "ingat"
+      ],
+      "en": [
+       "reminder",
+       "alert"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "recurring",
+     "keywords": {
+      "id": [
+       "berulang",
+       "rutin"
+      ],
+      "en": [
+       "recurring",
+       "repeat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "countdown",
+     "keywords": {
+      "id": [
+       "hitung mundur",
+       "waktu"
+      ],
+      "en": [
+       "countdown",
+       "timer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "duration",
+     "keywords": {
+      "id": [
+       "durasi",
+       "lama"
+      ],
+      "en": [
+       "duration",
+       "length"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "time-left",
+     "keywords": {
+      "id": [
+       "waktu",
+       "jam",
+       "kiri",
+       "belok"
+      ],
+      "en": [
+       "time",
+       "left"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "start-time",
+     "keywords": {
+      "id": [
+       "mulai",
+       "awal",
+       "waktu",
+       "jam"
+      ],
+      "en": [
+       "start",
+       "time"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "end-time",
+     "keywords": {
+      "id": [
+       "selesai",
+       "akhir",
+       "waktu",
+       "jam"
+      ],
+      "en": [
+       "end",
+       "time"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "history",
+     "keywords": {
+      "id": [
+       "riwayat",
+       "histori"
+      ],
+      "en": [
+       "history",
+       "log"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "recent",
+     "keywords": {
+      "id": [
+       "terkini",
+       "terbaru"
+      ],
+      "en": [
+       "recent",
+       "latest"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "midnight",
+     "keywords": {
+      "id": [
+       "tengah malam",
+       "malam"
+      ],
+      "en": [
+       "midnight",
+       "night"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "noon",
+     "keywords": {
+      "id": [
+       "siang",
+       "tengah hari"
+      ],
+      "en": [
+       "noon",
+       "midday"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "morning",
+     "keywords": {
+      "id": [
+       "pagi",
+       "subuh"
+      ],
+      "en": [
+       "morning",
+       "dawn"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "afternoon",
+     "keywords": {
+      "id": [
+       "sore",
+       "siang"
+      ],
+      "en": [
+       "afternoon",
+       "daytime"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "evening",
+     "keywords": {
+      "id": [
+       "malam",
+       "petang"
+      ],
+      "en": [
+       "evening",
+       "dusk"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "business-hours",
+     "keywords": {
+      "id": [
+       "bisnis",
+       "usaha",
+       "jam",
+       "waktu"
+      ],
+      "en": [
+       "business",
+       "hours"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "holiday",
+     "keywords": {
+      "id": [
+       "liburan",
+       "libur"
+      ],
+      "en": [
+       "holiday",
+       "vacation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "weekend",
+     "keywords": {
+      "id": [
+       "akhir pekan",
+       "libur"
+      ],
+      "en": [
+       "weekend",
+       "saturday"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "birthday",
+     "keywords": {
+      "id": [
+       "ulang tahun",
+       "kelahiran"
+      ],
+      "en": [
+       "birthday",
+       "celebration"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "timeline",
+     "keywords": {
+      "id": [
+       "garis waktu",
+       "kronologi"
+      ],
+      "en": [
+       "timeline",
+       "chronology"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-days",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "hari",
+       "waktu"
+      ],
+      "en": [
+       "calendar",
+       "days"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-check",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "periksa",
+       "cek"
+      ],
+      "en": [
+       "calendar",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-plus",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "tambah",
+       "plus"
+      ],
+      "en": [
+       "calendar",
+       "plus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-minus",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "kurang",
+       "minus"
+      ],
+      "en": [
+       "calendar",
+       "minus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-x",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "hapus",
+       "batal"
+      ],
+      "en": [
+       "calendar",
+       "x",
+       "remove",
+       "delete"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-event",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "acara",
+       "peristiwa"
+      ],
+      "en": [
+       "calendar",
+       "event"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-clock",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "jam",
+       "waktu"
+      ],
+      "en": [
+       "calendar",
+       "clock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-range",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "rentang",
+       "jangkauan"
+      ],
+      "en": [
+       "calendar",
+       "range"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-week",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "minggu",
+       "pekan"
+      ],
+      "en": [
+       "calendar",
+       "week"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-month",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "bulan"
+      ],
+      "en": [
+       "calendar",
+       "month"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-today",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "hari ini",
+       "kini"
+      ],
+      "en": [
+       "calendar",
+       "today"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calendar-next",
+     "keywords": {
+      "id": [
+       "kalender",
+       "tanggal",
+       "berikutnya",
+       "lanjut"
+      ],
+      "en": [
+       "calendar",
+       "next"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "maps-transport",
+   "quota": 140,
+   "icons": [
+    {
+     "name": "map",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah"
+      ],
+      "en": [
+       "map",
+       "atlas"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi"
+      ],
+      "en": [
+       "map",
+       "pin"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin-plus",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi",
+       "tambah",
+       "plus"
+      ],
+      "en": [
+       "map",
+       "pin",
+       "plus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin-minus",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi",
+       "kurang",
+       "minus"
+      ],
+      "en": [
+       "map",
+       "pin",
+       "minus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin-check",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi",
+       "periksa",
+       "cek"
+      ],
+      "en": [
+       "map",
+       "pin",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin-x",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi",
+       "hapus",
+       "batal"
+      ],
+      "en": [
+       "map",
+       "pin",
+       "x",
+       "remove",
+       "delete"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin-star",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi",
+       "bintang",
+       "favorit"
+      ],
+      "en": [
+       "map",
+       "pin",
+       "star"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin-alert",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi",
+       "waspada",
+       "peringatan"
+      ],
+      "en": [
+       "map",
+       "pin",
+       "alert"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin-off",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi",
+       "mati",
+       "nonaktif"
+      ],
+      "en": [
+       "map",
+       "pin",
+       "off"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pins",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "penanda"
+      ],
+      "en": [
+       "map",
+       "pins"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-fold",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "lipat"
+      ],
+      "en": [
+       "map",
+       "fold"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-search",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "cari",
+       "telusur"
+      ],
+      "en": [
+       "map",
+       "search"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-off",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "mati",
+       "nonaktif"
+      ],
+      "en": [
+       "map",
+       "off"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-route",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "rute",
+       "jalur"
+      ],
+      "en": [
+       "map",
+       "route"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "compass-rose",
+     "keywords": {
+      "id": [
+       "kompas",
+       "arah",
+       "mawar"
+      ],
+      "en": [
+       "compass",
+       "rose"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bearing",
+     "keywords": {
+      "id": [
+       "arah",
+       "haluan"
+      ],
+      "en": [
+       "bearing",
+       "heading"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "navigation-arrow",
+     "keywords": {
+      "id": [
+       "navigasi",
+       "arah",
+       "panah"
+      ],
+      "en": [
+       "navigation",
+       "arrow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "navigation-off",
+     "keywords": {
+      "id": [
+       "navigasi",
+       "arah",
+       "mati",
+       "nonaktif"
+      ],
+      "en": [
+       "navigation",
+       "off"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gps",
+     "keywords": {
+      "id": [
+       "gps",
+       "lokasi"
+      ],
+      "en": [
+       "gps",
+       "tracking"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "location",
+     "keywords": {
+      "id": [
+       "lokasi",
+       "tempat"
+      ],
+      "en": [
+       "location",
+       "place"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "locate",
+     "keywords": {
+      "id": [
+       "lacak",
+       "cari"
+      ],
+      "en": [
+       "locate",
+       "find"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "locate-fixed",
+     "keywords": {
+      "id": [
+       "lacak",
+       "cari",
+       "tetap",
+       "terpasang"
+      ],
+      "en": [
+       "locate",
+       "fixed"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "crosshair",
+     "keywords": {
+      "id": [
+       "bidik",
+       "sasaran"
+      ],
+      "en": [
+       "crosshair",
+       "target"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "direction",
+     "keywords": {
+      "id": [
+       "arah",
+       "jurusan"
+      ],
+      "en": [
+       "direction",
+       "heading"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "directions",
+     "keywords": {
+      "id": [
+       "arah",
+       "petunjuk"
+      ],
+      "en": [
+       "directions",
+       "guidance"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "route",
+     "keywords": {
+      "id": [
+       "rute",
+       "jalur"
+      ],
+      "en": [
+       "route",
+       "path"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "route-off",
+     "keywords": {
+      "id": [
+       "rute",
+       "jalur",
+       "mati",
+       "nonaktif"
+      ],
+      "en": [
+       "route",
+       "off"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "waypoint",
+     "keywords": {
+      "id": [
+       "titik jalan",
+       "singgah"
+      ],
+      "en": [
+       "waypoint",
+       "stop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "waypoints",
+     "keywords": {
+      "id": [
+       "titik jalan",
+       "rute"
+      ],
+      "en": [
+       "waypoints",
+       "stops"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "itinerary",
+     "keywords": {
+      "id": [
+       "rencana perjalanan",
+       "jadwal"
+      ],
+      "en": [
+       "itinerary",
+       "schedule"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "trip",
+     "keywords": {
+      "id": [
+       "perjalanan",
+       "wisata"
+      ],
+      "en": [
+       "trip",
+       "journey"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "travel",
+     "keywords": {
+      "id": [
+       "perjalanan",
+       "jalan"
+      ],
+      "en": [
+       "travel",
+       "journey"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "distance",
+     "keywords": {
+      "id": [
+       "jarak",
+       "jauh"
+      ],
+      "en": [
+       "distance",
+       "range"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "car",
+     "keywords": {
+      "id": [
+       "mobil",
+       "kendaraan"
+      ],
+      "en": [
+       "car",
+       "auto"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "car-front",
+     "keywords": {
+      "id": [
+       "mobil",
+       "kendaraan",
+       "depan",
+       "muka"
+      ],
+      "en": [
+       "car",
+       "front"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "car-plus",
+     "keywords": {
+      "id": [
+       "mobil",
+       "kendaraan",
+       "tambah",
+       "plus"
+      ],
+      "en": [
+       "car",
+       "plus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "car-check",
+     "keywords": {
+      "id": [
+       "mobil",
+       "kendaraan",
+       "periksa",
+       "cek"
+      ],
+      "en": [
+       "car",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "car-wrench",
+     "keywords": {
+      "id": [
+       "mobil",
+       "kendaraan",
+       "kunci",
+       "servis"
+      ],
+      "en": [
+       "car",
+       "wrench"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "car-key",
+     "keywords": {
+      "id": [
+       "mobil",
+       "kendaraan",
+       "kunci",
+       "akses"
+      ],
+      "en": [
+       "car",
+       "key"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "taxi",
+     "keywords": {
+      "id": [
+       "taksi",
+       "angkutan"
+      ],
+      "en": [
+       "taxi",
+       "cab"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bus",
+     "keywords": {
+      "id": [
+       "bus",
+       "angkutan"
+      ],
+      "en": [
+       "bus",
+       "coach"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bus-front",
+     "keywords": {
+      "id": [
+       "bus",
+       "angkutan",
+       "depan",
+       "muka"
+      ],
+      "en": [
+       "bus",
+       "front"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bus-stop",
+     "keywords": {
+      "id": [
+       "bus",
+       "angkutan",
+       "henti",
+       "berhenti"
+      ],
+      "en": [
+       "bus",
+       "stop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tram",
+     "keywords": {
+      "id": [
+       "trem",
+       "kereta"
+      ],
+      "en": [
+       "tram",
+       "streetcar"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "train",
+     "keywords": {
+      "id": [
+       "kereta",
+       "rel"
+      ],
+      "en": [
+       "train",
+       "railway"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "train-front",
+     "keywords": {
+      "id": [
+       "kereta",
+       "rel",
+       "depan",
+       "muka"
+      ],
+      "en": [
+       "train",
+       "front"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "train-track",
+     "keywords": {
+      "id": [
+       "kereta",
+       "rel",
+       "jalur"
+      ],
+      "en": [
+       "train",
+       "track"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "subway",
+     "keywords": {
+      "id": [
+       "subway",
+       "kereta"
+      ],
+      "en": [
+       "subway",
+       "metro"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "metro",
+     "keywords": {
+      "id": [
+       "metro",
+       "kereta"
+      ],
+      "en": [
+       "metro",
+       "subway"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bike",
+     "keywords": {
+      "id": [
+       "sepeda",
+       "kayuh"
+      ],
+      "en": [
+       "bike",
+       "bicycle"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bicycle",
+     "keywords": {
+      "id": [
+       "sepeda",
+       "ontel"
+      ],
+      "en": [
+       "bicycle",
+       "bike"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "motorcycle",
+     "keywords": {
+      "id": [
+       "motor",
+       "sepeda motor"
+      ],
+      "en": [
+       "motorcycle",
+       "motorbike"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "scooter",
+     "keywords": {
+      "id": [
+       "skuter",
+       "motor"
+      ],
+      "en": [
+       "scooter",
+       "moped"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "plane",
+     "keywords": {
+      "id": [
+       "pesawat",
+       "terbang"
+      ],
+      "en": [
+       "plane",
+       "aircraft"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "airplane",
+     "keywords": {
+      "id": [
+       "pesawat",
+       "terbang"
+      ],
+      "en": [
+       "airplane",
+       "plane"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flight",
+     "keywords": {
+      "id": [
+       "penerbangan",
+       "terbang"
+      ],
+      "en": [
+       "flight",
+       "airfare"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flight-takeoff",
+     "keywords": {
+      "id": [
+       "penerbangan",
+       "terbang",
+       "lepas landas"
+      ],
+      "en": [
+       "flight",
+       "takeoff"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flight-landing",
+     "keywords": {
+      "id": [
+       "penerbangan",
+       "terbang",
+       "mendarat",
+       "pendaratan"
+      ],
+      "en": [
+       "flight",
+       "landing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "airport",
+     "keywords": {
+      "id": [
+       "bandara",
+       "terminal"
+      ],
+      "en": [
+       "airport",
+       "airfield"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "helicopter",
+     "keywords": {
+      "id": [
+       "helikopter",
+       "terbang"
+      ],
+      "en": [
+       "helicopter",
+       "chopper"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rocket",
+     "keywords": {
+      "id": [
+       "roket",
+       "luncur"
+      ],
+      "en": [
+       "rocket",
+       "missile"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ship",
+     "keywords": {
+      "id": [
+       "kapal",
+       "laut"
+      ],
+      "en": [
+       "ship",
+       "vessel"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "boat",
+     "keywords": {
+      "id": [
+       "perahu",
+       "kapal"
+      ],
+      "en": [
+       "boat",
+       "ship"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ferry",
+     "keywords": {
+      "id": [
+       "feri",
+       "penyeberangan"
+      ],
+      "en": [
+       "ferry",
+       "boat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sailboat",
+     "keywords": {
+      "id": [
+       "perahu layar",
+       "layar"
+      ],
+      "en": [
+       "sailboat",
+       "yacht"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "anchor",
+     "keywords": {
+      "id": [
+       "jangkar",
+       "sauh"
+      ],
+      "en": [
+       "anchor",
+       "mooring"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "submarine",
+     "keywords": {
+      "id": [
+       "kapal selam",
+       "selam"
+      ],
+      "en": [
+       "submarine",
+       "vessel"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "delivery-drone",
+     "keywords": {
+      "id": [
+       "pengiriman",
+       "kirim",
+       "drone",
+       "tanpa pilot"
+      ],
+      "en": [
+       "delivery",
+       "drone"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cable-car",
+     "keywords": {
+      "id": [
+       "kabel",
+       "kawat",
+       "mobil",
+       "kendaraan"
+      ],
+      "en": [
+       "cable",
+       "car"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "road",
+     "keywords": {
+      "id": [
+       "jalan",
+       "raya"
+      ],
+      "en": [
+       "road",
+       "street"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "highway",
+     "keywords": {
+      "id": [
+       "jalan raya",
+       "tol"
+      ],
+      "en": [
+       "highway",
+       "expressway"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "street",
+     "keywords": {
+      "id": [
+       "jalan",
+       "gang"
+      ],
+      "en": [
+       "street",
+       "road"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "intersection",
+     "keywords": {
+      "id": [
+       "persimpangan",
+       "perempatan"
+      ],
+      "en": [
+       "intersection",
+       "junction"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "roundabout",
+     "keywords": {
+      "id": [
+       "bundaran",
+       "putar"
+      ],
+      "en": [
+       "roundabout",
+       "rotary"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "traffic-light",
+     "keywords": {
+      "id": [
+       "lalu lintas",
+       "macet",
+       "ringan",
+       "cahaya"
+      ],
+      "en": [
+       "traffic",
+       "light"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "traffic-cone",
+     "keywords": {
+      "id": [
+       "lalu lintas",
+       "macet",
+       "kerucut",
+       "pembatas"
+      ],
+      "en": [
+       "traffic",
+       "cone"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "signpost",
+     "keywords": {
+      "id": [
+       "rambu",
+       "petunjuk"
+      ],
+      "en": [
+       "signpost",
+       "fingerpost"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "road-sign",
+     "keywords": {
+      "id": [
+       "jalan",
+       "raya",
+       "rambu",
+       "tanda"
+      ],
+      "en": [
+       "road",
+       "sign"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bridge",
+     "keywords": {
+      "id": [
+       "jembatan",
+       "penghubung"
+      ],
+      "en": [
+       "bridge",
+       "span"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tunnel",
+     "keywords": {
+      "id": [
+       "terowongan",
+       "tembus"
+      ],
+      "en": [
+       "tunnel",
+       "underpass"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "toll-road",
+     "keywords": {
+      "id": [
+       "tol",
+       "pungutan",
+       "jalan",
+       "raya"
+      ],
+      "en": [
+       "toll",
+       "road"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "toll-gate",
+     "keywords": {
+      "id": [
+       "tol",
+       "pungutan",
+       "gerbang",
+       "pintu"
+      ],
+      "en": [
+       "toll",
+       "gate"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "parking",
+     "keywords": {
+      "id": [
+       "parkir",
+       "tempat"
+      ],
+      "en": [
+       "parking",
+       "garage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "parking-meter",
+     "keywords": {
+      "id": [
+       "parkir",
+       "tempat",
+       "meteran",
+       "alat ukur"
+      ],
+      "en": [
+       "parking",
+       "meter"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "parking-garage",
+     "keywords": {
+      "id": [
+       "parkir",
+       "tempat",
+       "garasi",
+       "bengkel"
+      ],
+      "en": [
+       "parking",
+       "garage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gas-station",
+     "keywords": {
+      "id": [
+       "bahan bakar",
+       "bensin",
+       "stasiun",
+       "terminal"
+      ],
+      "en": [
+       "gas",
+       "station"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fuel",
+     "keywords": {
+      "id": [
+       "bahan bakar",
+       "bensin"
+      ],
+      "en": [
+       "fuel",
+       "petrol"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "charging-station",
+     "keywords": {
+      "id": [
+       "pengisian",
+       "daya",
+       "stasiun",
+       "terminal"
+      ],
+      "en": [
+       "charging",
+       "station"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ev-charger",
+     "keywords": {
+      "id": [
+       "pengisi listrik",
+       "stasiun cas"
+      ],
+      "en": [
+       "ev charger",
+       "charging point"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bus-station",
+     "keywords": {
+      "id": [
+       "bus",
+       "angkutan",
+       "stasiun",
+       "terminal"
+      ],
+      "en": [
+       "bus",
+       "station"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "train-station",
+     "keywords": {
+      "id": [
+       "kereta",
+       "rel",
+       "stasiun",
+       "terminal"
+      ],
+      "en": [
+       "train",
+       "station"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "station",
+     "keywords": {
+      "id": [
+       "stasiun",
+       "terminal"
+      ],
+      "en": [
+       "station",
+       "stop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "platform",
+     "keywords": {
+      "id": [
+       "peron",
+       "platform"
+      ],
+      "en": [
+       "platform",
+       "dock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ticket",
+     "keywords": {
+      "id": [
+       "tiket",
+       "karcis"
+      ],
+      "en": [
+       "ticket",
+       "pass"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "boarding-pass",
+     "keywords": {
+      "id": [
+       "naik",
+       "pesawat",
+       "lintas",
+       "tiket"
+      ],
+      "en": [
+       "boarding",
+       "pass"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "passport",
+     "keywords": {
+      "id": [
+       "paspor",
+       "identitas"
+      ],
+      "en": [
+       "passport",
+       "travel"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pedestrian",
+     "keywords": {
+      "id": [
+       "pejalan kaki",
+       "trotoar"
+      ],
+      "en": [
+       "pedestrian",
+       "walker"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "walk",
+     "keywords": {
+      "id": [
+       "jalan",
+       "kaki"
+      ],
+      "en": [
+       "walk",
+       "stroll"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "escalator-up",
+     "keywords": {
+      "id": [
+       "eskalator",
+       "tangga",
+       "naik",
+       "atas"
+      ],
+      "en": [
+       "escalator",
+       "up",
+       "increase",
+       "raise"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "elevator-door",
+     "keywords": {
+      "id": [
+       "lift",
+       "tangga",
+       "pintu",
+       "gerbang"
+      ],
+      "en": [
+       "elevator",
+       "door"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bike-lane",
+     "keywords": {
+      "id": [
+       "sepeda",
+       "kayuh",
+       "jalur",
+       "lajur"
+      ],
+      "en": [
+       "bike",
+       "lane"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bike-helmet",
+     "keywords": {
+      "id": [
+       "sepeda",
+       "kayuh",
+       "helm",
+       "pengaman"
+      ],
+      "en": [
+       "bike",
+       "helmet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "steering-wheel",
+     "keywords": {
+      "id": [
+       "setir",
+       "kemudi",
+       "roda"
+      ],
+      "en": [
+       "steering",
+       "wheel"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "speedometer",
+     "keywords": {
+      "id": [
+       "spidometer",
+       "kecepatan"
+      ],
+      "en": [
+       "speedometer",
+       "gauge"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "road-map",
+     "keywords": {
+      "id": [
+       "jalan",
+       "raya",
+       "peta",
+       "denah"
+      ],
+      "en": [
+       "road",
+       "map"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "world-map",
+     "keywords": {
+      "id": [
+       "peta dunia",
+       "atlas dunia"
+      ],
+      "en": [
+       "world map",
+       "global map"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "marker",
+     "keywords": {
+      "id": [
+       "penanda",
+       "marka"
+      ],
+      "en": [
+       "marker",
+       "pin"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-flag",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "bendera",
+       "tanda"
+      ],
+      "en": [
+       "map",
+       "flag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "finish-flag",
+     "keywords": {
+      "id": [
+       "selesai",
+       "akhir",
+       "bendera",
+       "tanda"
+      ],
+      "en": [
+       "finish",
+       "flag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "turn-left",
+     "keywords": {
+      "id": [
+       "belok",
+       "balik",
+       "kiri"
+      ],
+      "en": [
+       "turn",
+       "left"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "turn-right",
+     "keywords": {
+      "id": [
+       "belok",
+       "balik",
+       "kanan"
+      ],
+      "en": [
+       "turn",
+       "right"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "u-turn",
+     "keywords": {
+      "id": [
+       "putar balik",
+       "balik arah"
+      ],
+      "en": [
+       "u turn",
+       "turn around"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "one-way",
+     "keywords": {
+      "id": [
+       "satu arah",
+       "searah"
+      ],
+      "en": [
+       "one way",
+       "single direction"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "crosswalk",
+     "keywords": {
+      "id": [
+       "penyeberangan",
+       "zebra cross"
+      ],
+      "en": [
+       "crosswalk",
+       "pedestrian"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "traffic-jam",
+     "keywords": {
+      "id": [
+       "lalu lintas",
+       "macet",
+       "kemacetan"
+      ],
+      "en": [
+       "traffic",
+       "jam"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "road-closed",
+     "keywords": {
+      "id": [
+       "jalan",
+       "raya",
+       "tutup",
+       "ditutup"
+      ],
+      "en": [
+       "road",
+       "closed"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "detour",
+     "keywords": {
+      "id": [
+       "memutar",
+       "pengalihan"
+      ],
+      "en": [
+       "detour",
+       "diversion"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tire",
+     "keywords": {
+      "id": [
+       "ban",
+       "roda"
+      ],
+      "en": [
+       "tire",
+       "tyre"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wheel",
+     "keywords": {
+      "id": [
+       "roda",
+       "setir"
+      ],
+      "en": [
+       "wheel",
+       "rim"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "car-wash",
+     "keywords": {
+      "id": [
+       "mobil",
+       "kendaraan",
+       "cuci",
+       "bersih"
+      ],
+      "en": [
+       "car",
+       "wash"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "car-rental",
+     "keywords": {
+      "id": [
+       "mobil",
+       "kendaraan",
+       "sewa",
+       "persewaan"
+      ],
+      "en": [
+       "car",
+       "rental"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hot-air-balloon",
+     "keywords": {
+      "id": [
+       "panas",
+       "udara",
+       "hawa",
+       "balon"
+      ],
+      "en": [
+       "hot",
+       "air",
+       "balloon"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "jet",
+     "keywords": {
+      "id": [
+       "jet",
+       "pesawat"
+      ],
+      "en": [
+       "jet",
+       "aircraft"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "glider",
+     "keywords": {
+      "id": [
+       "layang",
+       "pesawat"
+      ],
+      "en": [
+       "glider",
+       "sailplane"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cruise",
+     "keywords": {
+      "id": [
+       "pesiar",
+       "pelayaran"
+      ],
+      "en": [
+       "cruise",
+       "voyage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cargo-ship",
+     "keywords": {
+      "id": [
+       "kargo",
+       "muatan",
+       "kapal",
+       "laut"
+      ],
+      "en": [
+       "cargo",
+       "ship"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "seaport",
+     "keywords": {
+      "id": [
+       "pelabuhan",
+       "dermaga"
+      ],
+      "en": [
+       "seaport",
+       "harbor"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "runway",
+     "keywords": {
+      "id": [
+       "landasan",
+       "pacu"
+      ],
+      "en": [
+       "runway",
+       "airstrip"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "control-tower",
+     "keywords": {
+      "id": [
+       "kendali",
+       "kontrol",
+       "menara"
+      ],
+      "en": [
+       "control",
+       "tower"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "luggage",
+     "keywords": {
+      "id": [
+       "bagasi",
+       "koper"
+      ],
+      "en": [
+       "luggage",
+       "baggage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "luggage-cart",
+     "keywords": {
+      "id": [
+       "bagasi",
+       "koper",
+       "keranjang",
+       "troli"
+      ],
+      "en": [
+       "luggage",
+       "cart"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "destination",
+     "keywords": {
+      "id": [
+       "tujuan",
+       "destinasi"
+      ],
+      "en": [
+       "destination",
+       "target"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "origin",
+     "keywords": {
+      "id": [
+       "asal",
+       "titik awal"
+      ],
+      "en": [
+       "origin",
+       "source"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "checkpoint",
+     "keywords": {
+      "id": [
+       "pos pemeriksaan",
+       "titik kontrol"
+      ],
+      "en": [
+       "checkpoint",
+       "gate"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "border",
+     "keywords": {
+      "id": [
+       "perbatasan",
+       "batas"
+      ],
+      "en": [
+       "border",
+       "frontier"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gps-off",
+     "keywords": {
+      "id": [
+       "gps",
+       "lokasi",
+       "mati",
+       "nonaktif"
+      ],
+      "en": [
+       "gps",
+       "off"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "location-plus",
+     "keywords": {
+      "id": [
+       "lokasi",
+       "tempat",
+       "tambah",
+       "plus"
+      ],
+      "en": [
+       "location",
+       "plus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "location-check",
+     "keywords": {
+      "id": [
+       "lokasi",
+       "tempat",
+       "periksa",
+       "cek"
+      ],
+      "en": [
+       "location",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "location-x",
+     "keywords": {
+      "id": [
+       "lokasi",
+       "tempat",
+       "hapus",
+       "batal"
+      ],
+      "en": [
+       "location",
+       "x",
+       "remove",
+       "delete"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "map-pin-home",
+     "keywords": {
+      "id": [
+       "peta",
+       "denah",
+       "pin",
+       "sandi",
+       "rumah",
+       "beranda"
+      ],
+      "en": [
+       "map",
+       "pin",
+       "home"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "weather-nature",
+   "quota": 100,
+   "icons": [
+    {
+     "name": "sun",
+     "keywords": {
+      "id": [
+       "matahari",
+       "cerah"
+      ],
+      "en": [
+       "sun",
+       "sunny"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "moon",
+     "keywords": {
+      "id": [
+       "bulan",
+       "malam"
+      ],
+      "en": [
+       "moon",
+       "lunar"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung"
+      ],
+      "en": [
+       "cloud",
+       "overcast"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-rain",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "hujan",
+       "basah"
+      ],
+      "en": [
+       "cloud",
+       "rain"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-snow",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "salju",
+       "dingin"
+      ],
+      "en": [
+       "cloud",
+       "snow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-lightning",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "petir",
+       "kilat"
+      ],
+      "en": [
+       "cloud",
+       "lightning"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-fog",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "kabut",
+       "berkabut"
+      ],
+      "en": [
+       "cloud",
+       "fog"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-drizzle",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "gerimis",
+       "rintik"
+      ],
+      "en": [
+       "cloud",
+       "drizzle"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-hail",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "hujan es",
+       "es"
+      ],
+      "en": [
+       "cloud",
+       "hail"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-sun",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "matahari",
+       "cerah"
+      ],
+      "en": [
+       "cloud",
+       "sun"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-moon",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "bulan",
+       "malam"
+      ],
+      "en": [
+       "cloud",
+       "moon"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-wind",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "angin",
+       "hembus"
+      ],
+      "en": [
+       "cloud",
+       "wind"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cloud-off",
+     "keywords": {
+      "id": [
+       "awan",
+       "mendung",
+       "mati",
+       "nonaktif"
+      ],
+      "en": [
+       "cloud",
+       "off"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wind",
+     "keywords": {
+      "id": [
+       "angin",
+       "hembus"
+      ],
+      "en": [
+       "wind",
+       "breeze"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tornado",
+     "keywords": {
+      "id": [
+       "tornado",
+       "angin"
+      ],
+      "en": [
+       "tornado",
+       "twister"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hurricane",
+     "keywords": {
+      "id": [
+       "badai",
+       "topan"
+      ],
+      "en": [
+       "hurricane",
+       "cyclone"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "storm",
+     "keywords": {
+      "id": [
+       "badai",
+       "ribut"
+      ],
+      "en": [
+       "storm",
+       "tempest"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "thunder",
+     "keywords": {
+      "id": [
+       "guntur",
+       "halilintar"
+      ],
+      "en": [
+       "thunder",
+       "rumble"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "lightning",
+     "keywords": {
+      "id": [
+       "petir",
+       "kilat"
+      ],
+      "en": [
+       "lightning",
+       "bolt"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rain",
+     "keywords": {
+      "id": [
+       "hujan",
+       "basah"
+      ],
+      "en": [
+       "rain",
+       "rainy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "drizzle",
+     "keywords": {
+      "id": [
+       "gerimis",
+       "rintik"
+      ],
+      "en": [
+       "drizzle",
+       "mist"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "snow",
+     "keywords": {
+      "id": [
+       "salju",
+       "dingin"
+      ],
+      "en": [
+       "snow",
+       "snowy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "snowfall",
+     "keywords": {
+      "id": [
+       "hujan salju",
+       "salju"
+      ],
+      "en": [
+       "snowfall",
+       "snow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "snowflake",
+     "keywords": {
+      "id": [
+       "keping salju",
+       "salju"
+      ],
+      "en": [
+       "snowflake",
+       "flake"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hail",
+     "keywords": {
+      "id": [
+       "hujan es",
+       "es"
+      ],
+      "en": [
+       "hail",
+       "hailstorm"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fog",
+     "keywords": {
+      "id": [
+       "kabut",
+       "berkabut"
+      ],
+      "en": [
+       "fog",
+       "mist"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mist",
+     "keywords": {
+      "id": [
+       "kabut",
+       "tipis"
+      ],
+      "en": [
+       "mist",
+       "fog"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rainbow",
+     "keywords": {
+      "id": [
+       "pelangi",
+       "warna"
+      ],
+      "en": [
+       "rainbow",
+       "arc"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "umbrella",
+     "keywords": {
+      "id": [
+       "payung",
+       "hujan"
+      ],
+      "en": [
+       "umbrella",
+       "parasol"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "temperature",
+     "keywords": {
+      "id": [
+       "suhu",
+       "temperatur"
+      ],
+      "en": [
+       "temperature",
+       "heat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "thermometer-sun",
+     "keywords": {
+      "id": [
+       "termometer",
+       "suhu",
+       "matahari",
+       "cerah"
+      ],
+      "en": [
+       "thermometer",
+       "sun"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "humidity",
+     "keywords": {
+      "id": [
+       "kelembapan",
+       "lembap"
+      ],
+      "en": [
+       "humidity",
+       "damp"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "water-drop",
+     "keywords": {
+      "id": [
+       "air",
+       "biru",
+       "tetes",
+       "tetesan"
+      ],
+      "en": [
+       "water",
+       "drop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "droplet",
+     "keywords": {
+      "id": [
+       "tetesan",
+       "titik air"
+      ],
+      "en": [
+       "droplet",
+       "drop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wave",
+     "keywords": {
+      "id": [
+       "gelombang",
+       "ombak"
+      ],
+      "en": [
+       "wave",
+       "surge"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "waves",
+     "keywords": {
+      "id": [
+       "ombak",
+       "gelombang"
+      ],
+      "en": [
+       "waves",
+       "surf"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tide",
+     "keywords": {
+      "id": [
+       "pasang",
+       "gelombang"
+      ],
+      "en": [
+       "tide",
+       "tidal"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flood",
+     "keywords": {
+      "id": [
+       "banjir",
+       "air"
+      ],
+      "en": [
+       "flood",
+       "inundation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sunrise",
+     "keywords": {
+      "id": [
+       "matahari terbit",
+       "fajar"
+      ],
+      "en": [
+       "sunrise",
+       "dawn"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sunset",
+     "keywords": {
+      "id": [
+       "matahari terbenam",
+       "senja"
+      ],
+      "en": [
+       "sunset",
+       "dusk"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "moonset",
+     "keywords": {
+      "id": [
+       "bulan terbenam",
+       "bulan"
+      ],
+      "en": [
+       "moonset",
+       "night"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "eclipse",
+     "keywords": {
+      "id": [
+       "gerhana",
+       "matahari"
+      ],
+      "en": [
+       "eclipse",
+       "occultation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "night-star",
+     "keywords": {
+      "id": [
+       "malam",
+       "gelap",
+       "bintang",
+       "favorit"
+      ],
+      "en": [
+       "night",
+       "star"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stars",
+     "keywords": {
+      "id": [
+       "bintang",
+       "langit"
+      ],
+      "en": [
+       "stars",
+       "starry"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shooting-star",
+     "keywords": {
+      "id": [
+       "bintang jatuh",
+       "meteor"
+      ],
+      "en": [
+       "shooting star",
+       "falling star"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "meteor",
+     "keywords": {
+      "id": [
+       "meteor",
+       "bintang"
+      ],
+      "en": [
+       "meteor",
+       "shooting"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "comet",
+     "keywords": {
+      "id": [
+       "komet",
+       "bintang"
+      ],
+      "en": [
+       "comet",
+       "fireball"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "planet",
+     "keywords": {
+      "id": [
+       "planet",
+       "angkasa"
+      ],
+      "en": [
+       "planet",
+       "world"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "earth",
+     "keywords": {
+      "id": [
+       "bumi",
+       "tanah"
+      ],
+      "en": [
+       "earth",
+       "globe"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tree",
+     "keywords": {
+      "id": [
+       "pohon",
+       "rimbun"
+      ],
+      "en": [
+       "tree",
+       "plant"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "trees",
+     "keywords": {
+      "id": [
+       "pepohonan",
+       "pohon"
+      ],
+      "en": [
+       "trees",
+       "woodland"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pine-tree",
+     "keywords": {
+      "id": [
+       "pinus",
+       "cemara",
+       "pohon",
+       "rimbun"
+      ],
+      "en": [
+       "pine",
+       "tree"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "palm-tree",
+     "keywords": {
+      "id": [
+       "palem",
+       "tropis",
+       "pohon",
+       "rimbun"
+      ],
+      "en": [
+       "palm",
+       "tree"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "leaf",
+     "keywords": {
+      "id": [
+       "daun",
+       "hijau"
+      ],
+      "en": [
+       "leaf",
+       "foliage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "leaves",
+     "keywords": {
+      "id": [
+       "dedaunan",
+       "daun"
+      ],
+      "en": [
+       "leaves",
+       "foliage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "clover",
+     "keywords": {
+      "id": [
+       "semanggi",
+       "daun"
+      ],
+      "en": [
+       "clover",
+       "trefoil"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flower",
+     "keywords": {
+      "id": [
+       "bunga",
+       "mekar"
+      ],
+      "en": [
+       "flower",
+       "blossom"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sprout",
+     "keywords": {
+      "id": [
+       "tunas",
+       "kecambah"
+      ],
+      "en": [
+       "sprout",
+       "shoot"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "plant",
+     "keywords": {
+      "id": [
+       "tanaman",
+       "tumbuh"
+      ],
+      "en": [
+       "plant",
+       "vegetation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cactus",
+     "keywords": {
+      "id": [
+       "kaktus",
+       "gurun"
+      ],
+      "en": [
+       "cactus",
+       "succulent"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "grass",
+     "keywords": {
+      "id": [
+       "rumput",
+       "hijau"
+      ],
+      "en": [
+       "grass",
+       "lawn"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "toadstool",
+     "keywords": {
+      "id": [
+       "jamur",
+       "cendawan"
+      ],
+      "en": [
+       "toadstool",
+       "mushroom"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mountain",
+     "keywords": {
+      "id": [
+       "gunung",
+       "puncak"
+      ],
+      "en": [
+       "mountain",
+       "peak"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mountains",
+     "keywords": {
+      "id": [
+       "pegunungan",
+       "gunung"
+      ],
+      "en": [
+       "mountains",
+       "range"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hill",
+     "keywords": {
+      "id": [
+       "bukit",
+       "perbukitan"
+      ],
+      "en": [
+       "hill",
+       "mound"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "volcano",
+     "keywords": {
+      "id": [
+       "gunung berapi",
+       "letusan"
+      ],
+      "en": [
+       "volcano",
+       "crater"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "valley",
+     "keywords": {
+      "id": [
+       "lembah",
+       "jurang"
+      ],
+      "en": [
+       "valley",
+       "glen"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "river",
+     "keywords": {
+      "id": [
+       "sungai",
+       "aliran"
+      ],
+      "en": [
+       "river",
+       "stream"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "lake",
+     "keywords": {
+      "id": [
+       "danau",
+       "air"
+      ],
+      "en": [
+       "lake",
+       "pond"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sea",
+     "keywords": {
+      "id": [
+       "laut",
+       "samudra"
+      ],
+      "en": [
+       "sea",
+       "ocean"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "island",
+     "keywords": {
+      "id": [
+       "pulau",
+       "daratan"
+      ],
+      "en": [
+       "island",
+       "isle"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "beach",
+     "keywords": {
+      "id": [
+       "pantai",
+       "pesisir"
+      ],
+      "en": [
+       "beach",
+       "shore"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "desert",
+     "keywords": {
+      "id": [
+       "gurun",
+       "padang"
+      ],
+      "en": [
+       "desert",
+       "dunes"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "forest",
+     "keywords": {
+      "id": [
+       "hutan",
+       "rimba"
+      ],
+      "en": [
+       "forest",
+       "woods"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "field",
+     "keywords": {
+      "id": [
+       "lapangan",
+       "ladang"
+      ],
+      "en": [
+       "field",
+       "meadow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fire",
+     "keywords": {
+      "id": [
+       "api",
+       "kebakaran"
+      ],
+      "en": [
+       "fire",
+       "blaze"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flame",
+     "keywords": {
+      "id": [
+       "nyala",
+       "api"
+      ],
+      "en": [
+       "flame",
+       "fire"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pond",
+     "keywords": {
+      "id": [
+       "kolam",
+       "telaga"
+      ],
+      "en": [
+       "pond",
+       "pool"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ice",
+     "keywords": {
+      "id": [
+       "es",
+       "beku"
+      ],
+      "en": [
+       "ice",
+       "frozen"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "frost",
+     "keywords": {
+      "id": [
+       "embun beku",
+       "dingin"
+      ],
+      "en": [
+       "frost",
+       "rime"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sun-low",
+     "keywords": {
+      "id": [
+       "matahari",
+       "cerah",
+       "rendah",
+       "bawah"
+      ],
+      "en": [
+       "sun",
+       "low"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sun-high",
+     "keywords": {
+      "id": [
+       "matahari",
+       "cerah",
+       "tinggi",
+       "atas"
+      ],
+      "en": [
+       "sun",
+       "high"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "moon-crescent",
+     "keywords": {
+      "id": [
+       "bulan",
+       "malam",
+       "sabit"
+      ],
+      "en": [
+       "moon",
+       "crescent"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "moon-star",
+     "keywords": {
+      "id": [
+       "bulan",
+       "malam",
+       "bintang",
+       "favorit"
+      ],
+      "en": [
+       "moon",
+       "star"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "night-sky",
+     "keywords": {
+      "id": [
+       "langit malam",
+       "malam berbintang"
+      ],
+      "en": [
+       "night sky",
+       "starry night"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wind-gust",
+     "keywords": {
+      "id": [
+       "angin",
+       "hembus",
+       "hembusan"
+      ],
+      "en": [
+       "wind",
+       "gust"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "monsoon",
+     "keywords": {
+      "id": [
+       "musim",
+       "hujan"
+      ],
+      "en": [
+       "monsoon",
+       "rainy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "typhoon",
+     "keywords": {
+      "id": [
+       "topan",
+       "badai"
+      ],
+      "en": [
+       "typhoon",
+       "cyclone"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "heatwave",
+     "keywords": {
+      "id": [
+       "gelombang panas",
+       "panas"
+      ],
+      "en": [
+       "heatwave",
+       "hot"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "drought",
+     "keywords": {
+      "id": [
+       "kekeringan",
+       "kemarau"
+      ],
+      "en": [
+       "drought",
+       "dryness"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "smog",
+     "keywords": {
+      "id": [
+       "asap",
+       "polusi"
+      ],
+      "en": [
+       "smog",
+       "haze"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dust",
+     "keywords": {
+      "id": [
+       "debu",
+       "berdebu"
+      ],
+      "en": [
+       "dust",
+       "sand"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sandstorm",
+     "keywords": {
+      "id": [
+       "badai pasir",
+       "debu"
+      ],
+      "en": [
+       "sandstorm",
+       "dust"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "icicle",
+     "keywords": {
+      "id": [
+       "es menggantung",
+       "es"
+      ],
+      "en": [
+       "icicle",
+       "ice"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "glacier",
+     "keywords": {
+      "id": [
+       "gletser",
+       "es"
+      ],
+      "en": [
+       "glacier",
+       "icefield"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "iceberg",
+     "keywords": {
+      "id": [
+       "gunung es",
+       "es"
+      ],
+      "en": [
+       "iceberg",
+       "floe"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "waterfall",
+     "keywords": {
+      "id": [
+       "air terjun",
+       "jatuh"
+      ],
+      "en": [
+       "waterfall",
+       "cascade"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "oasis",
+     "keywords": {
+      "id": [
+       "oasis",
+       "mata air"
+      ],
+      "en": [
+       "oasis",
+       "spring"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "canyon",
+     "keywords": {
+      "id": [
+       "ngarai",
+       "jurang"
+      ],
+      "en": [
+       "canyon",
+       "gorge"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "swamp",
+     "keywords": {
+      "id": [
+       "rawa",
+       "berlumpur"
+      ],
+      "en": [
+       "swamp",
+       "marsh"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  }
+ ]
+}

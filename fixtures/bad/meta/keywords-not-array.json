@@ -1,0 +1,13 @@
+{
+  "name": "keywords-not-array",
+  "category": "navigation",
+  "keywords": {
+    "id": "rumah",
+    "en": [
+      "house",
+      "main"
+    ]
+  },
+  "aliases": [],
+  "batch": 1
+}

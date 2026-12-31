@@ -1,0 +1,16 @@
+{
+  "name": "bad-aliases",
+  "category": "navigation",
+  "keywords": {
+    "id": [
+      "rumah",
+      "beranda"
+    ],
+    "en": [
+      "house",
+      "main"
+    ]
+  },
+  "aliases": "rumah",
+  "batch": 1
+}

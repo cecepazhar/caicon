@@ -1,0 +1,31 @@
+# T010 master batch 1 grup 2 - cek kontrak (Master SVG)
+$ node check-master.mjs  (C:/Product/caicon/icons/master)
+
+LULUS  plus.svg  elemen=1 body=1
+LULUS  minus.svg  elemen=1 body=1
+LULUS  edit.svg  elemen=2 body=1
+LULUS  trash.svg  elemen=3 body=1
+LULUS  save.svg  elemen=3 body=1
+LULUS  copy.svg  elemen=2 body=2
+LULUS  download.svg  elemen=2 body=1
+LULUS  upload.svg  elemen=2 body=1
+LULUS  share.svg  elemen=5 body=3
+LULUS  refresh.svg  elemen=2 body=1
+
+Ringkasan: 10/10 LULUS, 0 GAGAL
+Cek manual: orisinalitas (digambar sendiri dari makna nama), jarak antar garis >= 2px, keyline 20/18/20x16, mata boneka di area kosong.
+
+--- validasi resmi (scripts/validate.mjs) ---
+$ node scripts/validate.mjs
+{"total":50,"passed":0,"failed":50,"ok":false}
+Untuk 10 master ini, satu-satunya alasan gagal: 'meta tidak ditemukan: icons/meta/<nama>.json' (di luar lingkup tugas ini). Tidak ada keluhan aturan Master SVG.
+  plus: gagal hanya karena meta belum ada
+  minus: gagal hanya karena meta belum ada
+  edit: gagal hanya karena meta belum ada
+  trash: gagal hanya karena meta belum ada
+  save: gagal hanya karena meta belum ada
+  copy: gagal hanya karena meta belum ada
+  download: gagal hanya karena meta belum ada
+  upload: gagal hanya karena meta belum ada
+  share: gagal hanya karena meta belum ada
+  refresh: gagal hanya karena meta belum ada

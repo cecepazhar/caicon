@@ -4,3 +4,4 @@ build/
 status/
 review/
 .DS_Store
+dashboard.log

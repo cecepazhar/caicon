@@ -1,0 +1,17 @@
+# T009 bagian 2 - daftar nama ikon (account-people, communication, files-folders, editor-text)
+# tanggal: 2026-12-31 10:17:15 SEAST  repo: C:/Product/caicon  node: v26.13.0
+# file: catalog/parts/part-2.json  (part=2, UTF-8, hanya file ini yang ditulis di repo)
+
+$ node "C:/Users/Cecep Azhar/AppData/Local/hermes/profiles/dev/cache/scratch/verify_t009_part2.mjs"
+{"file":"catalog/parts/part-2.json","part":2,"categories":{"account-people":100,"communication":100,"files-folders":140,"editor-text":130},"total":470,"unique":470,"keywords":"id/en >=2 lowercase unique per icon","pilotOk":true,"errors":0,"otherPartsChecked":["part-3.json","part-5.json"],"crossPartDuplicates":[]}
+exit=0
+
+# Cek yang dijalankan skrip: JSON valid; kuota per kategori persis (100/100/140/130); total 470;
+# 470 nama unik; regex ^[a-z0-9]+(-[a-z0-9]+)*$; keywords.id dan keywords.en masing-masing >= 2,
+# huruf kecil, unik per ikon; aliases array; 12 pilot ada di kategori benar dan tidak muncul di
+# kategori lain; tidak ada duplikat nama dengan part lain yang sudah ada saat verifikasi
+# (part-3.json, part-5.json; part-1/part-4 belum ada di catalog/parts).
+# Catatan penyesuaian bentrok lintas bagian: broadcast -> video-call, caption -> figure-caption,
+# external-drive -> cloud-drive.
+
+Status: LULUS. 470 nama (account-people 100, communication 100, files-folders 140, editor-text 130), 0 error.

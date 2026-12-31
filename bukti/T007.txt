@@ -1,0 +1,7 @@
+T007 - Dashboard terhubung ke validate dan build
+$ node dashboard/dashboard.mjs
+{"master":50,"valid":50,"varian":350,"taskBerbukti":0,"task":45,"tanpaBukti":0,"lane":14}
+$ node scripts/validate.mjs
+{"total":50,"passed":50,"failed":0,"ok":true}
+$ curl -s http://127.0.0.1:4747/data.json | node summarize-dashboard.mjs
+{"masters":50,"valid":50,"failed":0,"variants":350,"tasksDone":0,"tasksTanpaBukti":0,"lanes":14,"batches":[{"n":1,"approved":false},{"n":99,"approved":false}]}

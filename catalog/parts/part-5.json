@@ -1,0 +1,6347 @@
+{
+ "part": 5,
+ "categories": [
+  {
+   "category": "health",
+   "quota": 60,
+   "icons": [
+    {
+     "name": "heart-pulse",
+     "keywords": {
+      "id": [
+       "detak-jantung",
+       "nadi"
+      ],
+      "en": [
+       "heart",
+       "pulse"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "heart-check",
+     "keywords": {
+      "id": [
+       "cek-jantung",
+       "kesehatan-jantung"
+      ],
+      "en": [
+       "heart",
+       "check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stethoscope",
+     "keywords": {
+      "id": [
+       "stetoskop",
+       "dokter"
+      ],
+      "en": [
+       "stethoscope",
+       "doctor"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pill",
+     "keywords": {
+      "id": [
+       "pil",
+       "obat"
+      ],
+      "en": [
+       "pill",
+       "medicine"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pills",
+     "keywords": {
+      "id": [
+       "obat-obatan",
+       "tablet"
+      ],
+      "en": [
+       "pills",
+       "tablets"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "capsule",
+     "keywords": {
+      "id": [
+       "kapsul",
+       "obat"
+      ],
+      "en": [
+       "gel-capsule",
+       "medicine"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "syringe",
+     "keywords": {
+      "id": [
+       "suntikan",
+       "jarum-suntik"
+      ],
+      "en": [
+       "syringe",
+       "injection"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "vaccine",
+     "keywords": {
+      "id": [
+       "vaksin",
+       "imunisasi"
+      ],
+      "en": [
+       "vaccine",
+       "immunization"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hospital",
+     "keywords": {
+      "id": [
+       "rumah-sakit",
+       "klinik"
+      ],
+      "en": [
+       "hospital",
+       "building"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "clinic",
+     "keywords": {
+      "id": [
+       "klinik",
+       "puskesmas"
+      ],
+      "en": [
+       "clinic",
+       "health-center"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "thermometer",
+     "keywords": {
+      "id": [
+       "termometer",
+       "suhu-tubuh"
+      ],
+      "en": [
+       "thermometer",
+       "fever"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bandage",
+     "keywords": {
+      "id": [
+       "perban",
+       "plester"
+      ],
+      "en": [
+       "bandage",
+       "plaster"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "first-aid",
+     "keywords": {
+      "id": [
+       "pertolongan-pertama",
+       "p3k"
+      ],
+      "en": [
+       "first-aid",
+       "kit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "medical-kit",
+     "keywords": {
+      "id": [
+       "kotak-obat",
+       "perlengkapan-medis"
+      ],
+      "en": [
+       "medical-kit",
+       "supplies"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "medical-bag",
+     "keywords": {
+      "id": [
+       "tas-obat",
+       "tas-dokter"
+      ],
+      "en": [
+       "medical-bag",
+       "doctor-bag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dna",
+     "keywords": {
+      "id": [
+       "dna",
+       "genetika"
+      ],
+      "en": [
+       "dna",
+       "genetics"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "brain",
+     "keywords": {
+      "id": [
+       "otak",
+       "saraf"
+      ],
+      "en": [
+       "brain",
+       "neurology"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "lungs",
+     "keywords": {
+      "id": [
+       "paru-paru",
+       "pernapasan"
+      ],
+      "en": [
+       "lungs",
+       "respiratory"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tooth",
+     "keywords": {
+      "id": [
+       "gigi",
+       "kesehatan-gigi"
+      ],
+      "en": [
+       "tooth",
+       "dental"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "toothbrush",
+     "keywords": {
+      "id": [
+       "sikat-gigi",
+       "kebersihan-mulut"
+      ],
+      "en": [
+       "toothbrush",
+       "oral-care"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bone",
+     "keywords": {
+      "id": [
+       "tulang",
+       "ortopedi"
+      ],
+      "en": [
+       "bone",
+       "orthopedic"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wheelchair",
+     "keywords": {
+      "id": [
+       "kursi-roda",
+       "disabilitas"
+      ],
+      "en": [
+       "wheelchair",
+       "accessibility"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "crutch",
+     "keywords": {
+      "id": [
+       "kruk",
+       "patah-tulang"
+      ],
+      "en": [
+       "crutch",
+       "fracture"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mask",
+     "keywords": {
+      "id": [
+       "masker",
+       "penutup-mulut"
+      ],
+      "en": [
+       "mask",
+       "face-covering"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hand-sanitizer",
+     "keywords": {
+      "id": [
+       "pembersih-tangan",
+       "antiseptik"
+      ],
+      "en": [
+       "hand-sanitizer",
+       "antiseptic"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "soap",
+     "keywords": {
+      "id": [
+       "sabun",
+       "cuci-tangan"
+      ],
+      "en": [
+       "soap",
+       "washing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "virus",
+     "keywords": {
+      "id": [
+       "virus",
+       "kuman"
+      ],
+      "en": [
+       "virus",
+       "germ"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bacteria",
+     "keywords": {
+      "id": [
+       "bakteri",
+       "mikroba"
+      ],
+      "en": [
+       "bacteria",
+       "microbe"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ambulance",
+     "keywords": {
+      "id": [
+       "ambulans",
+       "darurat"
+      ],
+      "en": [
+       "ambulance",
+       "emergency"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "blood-drop",
+     "keywords": {
+      "id": [
+       "tetes-darah",
+       "donor-darah"
+      ],
+      "en": [
+       "blood",
+       "drop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "blood-bag",
+     "keywords": {
+      "id": [
+       "kantong-darah",
+       "transfusi"
+      ],
+      "en": [
+       "blood-bag",
+       "transfusion"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "blood-pressure",
+     "keywords": {
+      "id": [
+       "tekanan-darah",
+       "tensi"
+      ],
+      "en": [
+       "blood-pressure",
+       "hypertension"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "glucose-meter",
+     "keywords": {
+      "id": [
+       "gula-darah",
+       "cek-glukosa"
+      ],
+      "en": [
+       "glucose-meter",
+       "test-strip"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "weight-scale",
+     "keywords": {
+      "id": [
+       "timbangan",
+       "berat-badan"
+      ],
+      "en": [
+       "weight-scale",
+       "bathroom-scale"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "height-measure",
+     "keywords": {
+      "id": [
+       "tinggi-badan",
+       "pengukur-tinggi"
+      ],
+      "en": [
+       "height",
+       "measuring"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "eye-test",
+     "keywords": {
+      "id": [
+       "tes-mata",
+       "pemeriksaan-mata"
+      ],
+      "en": [
+       "eye-test",
+       "vision-check"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "glasses",
+     "keywords": {
+      "id": [
+       "kacamata",
+       "rabun"
+      ],
+      "en": [
+       "glasses",
+       "spectacles"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ear",
+     "keywords": {
+      "id": [
+       "telinga",
+       "pendengaran"
+      ],
+      "en": [
+       "ear",
+       "hearing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "medicine-bottle",
+     "keywords": {
+      "id": [
+       "botol-obat",
+       "sirup-obat"
+      ],
+      "en": [
+       "medicine-bottle",
+       "syrup"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "prescription",
+     "keywords": {
+      "id": [
+       "resep-dokter",
+       "resep-obat"
+      ],
+      "en": [
+       "prescription",
+       "doctor-note"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pharmacy",
+     "keywords": {
+      "id": [
+       "apotek",
+       "farmasi"
+      ],
+      "en": [
+       "pharmacy",
+       "drugstore"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "medical-cross",
+     "keywords": {
+      "id": [
+       "palang-medis",
+       "lambang-kesehatan"
+      ],
+      "en": [
+       "medical-cross",
+       "health-emblem"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "medical-record",
+     "keywords": {
+      "id": [
+       "rekam-medis",
+       "berkas-pasien"
+      ],
+      "en": [
+       "medical-record",
+       "patient-file"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "patient",
+     "keywords": {
+      "id": [
+       "pasien",
+       "orang-sakit"
+      ],
+      "en": [
+       "patient",
+       "sick-person"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "doctor",
+     "keywords": {
+      "id": [
+       "dokter",
+       "tenaga-medis"
+      ],
+      "en": [
+       "doctor",
+       "physician"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "nurse",
+     "keywords": {
+      "id": [
+       "perawat",
+       "suster"
+      ],
+      "en": [
+       "nurse",
+       "caregiver"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dentist",
+     "keywords": {
+      "id": [
+       "dokter-gigi",
+       "perawatan-gigi"
+      ],
+      "en": [
+       "dentist",
+       "dental-care"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "baby",
+     "keywords": {
+      "id": [
+       "bayi",
+       "baru-lahir"
+      ],
+      "en": [
+       "baby",
+       "newborn"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pregnant",
+     "keywords": {
+      "id": [
+       "hamil",
+       "kehamilan"
+      ],
+      "en": [
+       "pregnant",
+       "pregnancy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "iv-drip",
+     "keywords": {
+      "id": [
+       "infus",
+       "cairan-infus"
+      ],
+      "en": [
+       "iv-drip",
+       "infusion"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "oxygen-mask",
+     "keywords": {
+      "id": [
+       "masker-oksigen",
+       "oksigen"
+      ],
+      "en": [
+       "oxygen-mask",
+       "breathing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "vital-monitor",
+     "keywords": {
+      "id": [
+       "monitor-vital",
+       "alat-medis"
+      ],
+      "en": [
+       "vital-monitor",
+       "monitor"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "health-insurance",
+     "keywords": {
+      "id": [
+       "asuransi-kesehatan",
+       "kartu-sehat"
+      ],
+      "en": [
+       "health-insurance",
+       "health-card"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "skin-care",
+     "keywords": {
+      "id": [
+       "perawatan-kulit",
+       "kulit"
+      ],
+      "en": [
+       "skin-care",
+       "skincare"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stomach",
+     "keywords": {
+      "id": [
+       "lambung",
+       "pencernaan"
+      ],
+      "en": [
+       "stomach",
+       "digestion"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kidney",
+     "keywords": {
+      "id": [
+       "ginjal",
+       "organ-tubuh"
+      ],
+      "en": [
+       "kidney",
+       "renal"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "spine",
+     "keywords": {
+      "id": [
+       "tulang-belakang",
+       "punggung"
+      ],
+      "en": [
+       "spine",
+       "backbone"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "joint",
+     "keywords": {
+      "id": [
+       "sendi",
+       "lutut"
+      ],
+      "en": [
+       "joint",
+       "knee"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "no-smoking",
+     "keywords": {
+      "id": [
+       "dilarang-merokok",
+       "tanpa-rokok"
+      ],
+      "en": [
+       "no-smoking",
+       "quit-smoking"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hospital-bed",
+     "keywords": {
+      "id": [
+       "ranjang-rumah-sakit",
+       "rawat-inap"
+      ],
+      "en": [
+       "hospital-bed",
+       "inpatient"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "education",
+   "quota": 50,
+   "icons": [
+    {
+     "name": "graduation-cap",
+     "keywords": {
+      "id": [
+       "topi-toga",
+       "wisuda"
+      ],
+      "en": [
+       "graduation-cap",
+       "graduation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "student",
+     "keywords": {
+      "id": [
+       "siswa",
+       "murid"
+      ],
+      "en": [
+       "student",
+       "pupil"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "teacher",
+     "keywords": {
+      "id": [
+       "guru",
+       "pengajar"
+      ],
+      "en": [
+       "teacher",
+       "instructor"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "school",
+     "keywords": {
+      "id": [
+       "sekolah",
+       "gedung-sekolah"
+      ],
+      "en": [
+       "school",
+       "building"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "university",
+     "keywords": {
+      "id": [
+       "universitas",
+       "kampus"
+      ],
+      "en": [
+       "university",
+       "campus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "classroom",
+     "keywords": {
+      "id": [
+       "ruang-kelas",
+       "kelas"
+      ],
+      "en": [
+       "classroom",
+       "class"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "blackboard",
+     "keywords": {
+      "id": [
+       "papan-tulis",
+       "kapur-tulis"
+      ],
+      "en": [
+       "blackboard",
+       "chalkboard"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "book",
+     "keywords": {
+      "id": [
+       "buku",
+       "bacaan"
+      ],
+      "en": [
+       "book",
+       "reading"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "open-book",
+     "keywords": {
+      "id": [
+       "buku-terbuka",
+       "belajar"
+      ],
+      "en": [
+       "open-book",
+       "study"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "notebook",
+     "keywords": {
+      "id": [
+       "buku-catatan",
+       "catatan"
+      ],
+      "en": [
+       "notebook",
+       "notes"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "backpack",
+     "keywords": {
+      "id": [
+       "tas-sekolah",
+       "ransel"
+      ],
+      "en": [
+       "backpack",
+       "school-bag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pencil",
+     "keywords": {
+      "id": [
+       "pensil",
+       "tulis"
+      ],
+      "en": [
+       "pencil",
+       "writing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pen",
+     "keywords": {
+      "id": [
+       "pulpen",
+       "pena"
+      ],
+      "en": [
+       "pen",
+       "ballpoint"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "eraser",
+     "keywords": {
+      "id": [
+       "penghapus",
+       "hapus-tulisan"
+      ],
+      "en": [
+       "eraser",
+       "rubber"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ruler",
+     "keywords": {
+      "id": [
+       "penggaris",
+       "ukur"
+      ],
+      "en": [
+       "ruler",
+       "measure"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "drawing-compass",
+     "keywords": {
+      "id": [
+       "jangka",
+       "gambar-teknik"
+      ],
+      "en": [
+       "compass",
+       "drafting"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "protractor",
+     "keywords": {
+      "id": [
+       "busur-derajat",
+       "sudut"
+      ],
+      "en": [
+       "protractor",
+       "angle"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "calculator",
+     "keywords": {
+      "id": [
+       "kalkulator",
+       "hitung"
+      ],
+      "en": [
+       "calculator",
+       "math"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "abacus",
+     "keywords": {
+      "id": [
+       "sempoa",
+       "berhitung"
+      ],
+      "en": [
+       "abacus",
+       "counting"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "geometry",
+     "keywords": {
+      "id": [
+       "geometri",
+       "bangun-ruang"
+      ],
+      "en": [
+       "geometry",
+       "shapes"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "magnet",
+     "keywords": {
+      "id": [
+       "magnet",
+       "gaya-magnet"
+      ],
+      "en": [
+       "magnet",
+       "magnetism"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "microscope",
+     "keywords": {
+      "id": [
+       "mikroskop",
+       "laboratorium"
+      ],
+      "en": [
+       "microscope",
+       "laboratory"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "telescope",
+     "keywords": {
+      "id": [
+       "teleskop",
+       "astronomi"
+      ],
+      "en": [
+       "telescope",
+       "astronomy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chemistry",
+     "keywords": {
+      "id": [
+       "kimia",
+       "reaksi"
+      ],
+      "en": [
+       "chemistry",
+       "chemical"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "test-tube",
+     "keywords": {
+      "id": [
+       "tabung-reaksi",
+       "percobaan"
+      ],
+      "en": [
+       "test-tube",
+       "experiment"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flask",
+     "keywords": {
+      "id": [
+       "labu-erlenmeyer",
+       "eksperimen"
+      ],
+      "en": [
+       "flask",
+       "erlenmeyer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "physics",
+     "keywords": {
+      "id": [
+       "fisika",
+       "ilmu-alam"
+      ],
+      "en": [
+       "physics",
+       "science"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "atom",
+     "keywords": {
+      "id": [
+       "atom",
+       "partikel"
+      ],
+      "en": [
+       "atom",
+       "particle"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cell",
+     "keywords": {
+      "id": [
+       "sel",
+       "biologi"
+      ],
+      "en": [
+       "cell",
+       "biology"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "school-globe",
+     "keywords": {
+      "id": [
+       "bola-dunia",
+       "geografi"
+      ],
+      "en": [
+       "globe",
+       "geography"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "geography",
+     "keywords": {
+      "id": [
+       "geografi",
+       "peta"
+      ],
+      "en": [
+       "geography",
+       "map"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "history-book",
+     "keywords": {
+      "id": [
+       "buku-sejarah",
+       "sejarah"
+      ],
+      "en": [
+       "history-book",
+       "history"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "diploma",
+     "keywords": {
+      "id": [
+       "ijazah",
+       "kelulusan"
+      ],
+      "en": [
+       "diploma",
+       "graduation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "certificate",
+     "keywords": {
+      "id": [
+       "sertifikat",
+       "piagam"
+      ],
+      "en": [
+       "certificate",
+       "award"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "library",
+     "keywords": {
+      "id": [
+       "perpustakaan",
+       "rak-buku"
+      ],
+      "en": [
+       "library",
+       "books"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bookshelf",
+     "keywords": {
+      "id": [
+       "rak-buku",
+       "lemari-buku"
+      ],
+      "en": [
+       "bookshelf",
+       "shelf"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dictionary",
+     "keywords": {
+      "id": [
+       "kamus",
+       "arti-kata"
+      ],
+      "en": [
+       "dictionary",
+       "wordbook"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "writing",
+     "keywords": {
+      "id": [
+       "menulis",
+       "tulisan"
+      ],
+      "en": [
+       "writing",
+       "handwriting"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "exam",
+     "keywords": {
+      "id": [
+       "ujian",
+       "tes"
+      ],
+      "en": [
+       "exam",
+       "test"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "homework",
+     "keywords": {
+      "id": [
+       "pekerjaan-rumah",
+       "tugas"
+      ],
+      "en": [
+       "homework",
+       "assignment"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "lecture",
+     "keywords": {
+      "id": [
+       "kuliah",
+       "ceramah"
+      ],
+      "en": [
+       "lecture",
+       "seminar"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "presentation",
+     "keywords": {
+      "id": [
+       "presentasi",
+       "paparan"
+      ],
+      "en": [
+       "presentation",
+       "slides"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "research",
+     "keywords": {
+      "id": [
+       "penelitian",
+       "riset"
+      ],
+      "en": [
+       "research",
+       "study"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "research-paper",
+     "keywords": {
+      "id": [
+       "makalah",
+       "karya-tulis"
+      ],
+      "en": [
+       "research-paper",
+       "thesis"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flashcard",
+     "keywords": {
+      "id": [
+       "kartu-belajar",
+       "hafalan"
+      ],
+      "en": [
+       "flashcard",
+       "memorize"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "online-course",
+     "keywords": {
+      "id": [
+       "kursus-daring",
+       "kelas-online"
+      ],
+      "en": [
+       "online-course",
+       "e-learning"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "robotics",
+     "keywords": {
+      "id": [
+       "robotika",
+       "robot"
+      ],
+      "en": [
+       "robotics",
+       "robot"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "school-bell",
+     "keywords": {
+      "id": [
+       "bel-sekolah",
+       "lonceng"
+      ],
+      "en": [
+       "school-bell",
+       "bell"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "school-desk",
+     "keywords": {
+      "id": [
+       "meja-sekolah",
+       "bangku"
+      ],
+      "en": [
+       "school-desk",
+       "desk"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "report-card",
+     "keywords": {
+      "id": [
+       "rapor",
+       "nilai"
+      ],
+      "en": [
+       "report-card",
+       "grades"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "food-drink",
+   "quota": 80,
+   "icons": [
+    {
+     "name": "apple",
+     "keywords": {
+      "id": [
+       "apel",
+       "buah"
+      ],
+      "en": [
+       "apple",
+       "fruit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "banana",
+     "keywords": {
+      "id": [
+       "pisang",
+       "buah"
+      ],
+      "en": [
+       "banana",
+       "fruit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "orange",
+     "keywords": {
+      "id": [
+       "jeruk",
+       "buah-sitrus"
+      ],
+      "en": [
+       "orange",
+       "citrus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "grapes",
+     "keywords": {
+      "id": [
+       "anggur",
+       "buah"
+      ],
+      "en": [
+       "grapes",
+       "fruit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "strawberry",
+     "keywords": {
+      "id": [
+       "stroberi",
+       "buah-beri"
+      ],
+      "en": [
+       "strawberry",
+       "berry"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "watermelon",
+     "keywords": {
+      "id": [
+       "semangka",
+       "buah"
+      ],
+      "en": [
+       "watermelon",
+       "melon"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mango",
+     "keywords": {
+      "id": [
+       "mangga",
+       "buah-tropis"
+      ],
+      "en": [
+       "mango",
+       "tropical-fruit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pineapple",
+     "keywords": {
+      "id": [
+       "nanas",
+       "buah-tropis"
+      ],
+      "en": [
+       "pineapple",
+       "tropical-fruit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "avocado",
+     "keywords": {
+      "id": [
+       "alpukat",
+       "buah"
+      ],
+      "en": [
+       "avocado",
+       "guacamole"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "lemon",
+     "keywords": {
+      "id": [
+       "lemon",
+       "jeruk-asam"
+      ],
+      "en": [
+       "lemon",
+       "citrus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dragon-fruit",
+     "keywords": {
+      "id": [
+       "buah-naga",
+       "buah-lokal"
+      ],
+      "en": [
+       "dragon-fruit",
+       "pitaya"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "durian",
+     "keywords": {
+      "id": [
+       "durian",
+       "buah-lokal"
+      ],
+      "en": [
+       "durian",
+       "tropical-fruit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tomato",
+     "keywords": {
+      "id": [
+       "tomat",
+       "sayur"
+      ],
+      "en": [
+       "tomato",
+       "vegetable"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "carrot",
+     "keywords": {
+      "id": [
+       "wortel",
+       "sayur"
+      ],
+      "en": [
+       "carrot",
+       "vegetable"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "broccoli",
+     "keywords": {
+      "id": [
+       "brokoli",
+       "sayur"
+      ],
+      "en": [
+       "broccoli",
+       "vegetable"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "corn",
+     "keywords": {
+      "id": [
+       "jagung",
+       "sayur"
+      ],
+      "en": [
+       "corn",
+       "maize"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mushroom",
+     "keywords": {
+      "id": [
+       "jamur",
+       "sayur"
+      ],
+      "en": [
+       "mushroom",
+       "fungi"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "potato",
+     "keywords": {
+      "id": [
+       "kentang",
+       "sayur"
+      ],
+      "en": [
+       "potato",
+       "tuber"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "onion",
+     "keywords": {
+      "id": [
+       "bawang-bombai",
+       "bumbu"
+      ],
+      "en": [
+       "onion",
+       "shallot"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "garlic",
+     "keywords": {
+      "id": [
+       "bawang-putih",
+       "bumbu"
+      ],
+      "en": [
+       "garlic",
+       "spice"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chili",
+     "keywords": {
+      "id": [
+       "cabai",
+       "pedas"
+      ],
+      "en": [
+       "chili",
+       "hot-pepper"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "lettuce",
+     "keywords": {
+      "id": [
+       "selada",
+       "sayur-daun"
+      ],
+      "en": [
+       "lettuce",
+       "salad-greens"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rice",
+     "keywords": {
+      "id": [
+       "beras",
+       "nasi"
+      ],
+      "en": [
+       "rice",
+       "grain"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bread",
+     "keywords": {
+      "id": [
+       "roti",
+       "panggang"
+      ],
+      "en": [
+       "bread",
+       "bakery"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "egg",
+     "keywords": {
+      "id": [
+       "telur",
+       "ceplok"
+      ],
+      "en": [
+       "egg",
+       "breakfast"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cheese",
+     "keywords": {
+      "id": [
+       "keju",
+       "susu-olahan"
+      ],
+      "en": [
+       "cheese",
+       "dairy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "butter",
+     "keywords": {
+      "id": [
+       "mentega",
+       "olesan"
+      ],
+      "en": [
+       "butter",
+       "spread"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tofu",
+     "keywords": {
+      "id": [
+       "tahu",
+       "protein-nabati"
+      ],
+      "en": [
+       "tofu",
+       "soybean"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tempe",
+     "keywords": {
+      "id": [
+       "tempe",
+       "fermentasi"
+      ],
+      "en": [
+       "tempeh",
+       "soybean"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fish",
+     "keywords": {
+      "id": [
+       "ikan",
+       "laut"
+      ],
+      "en": [
+       "fish",
+       "seafood"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shrimp",
+     "keywords": {
+      "id": [
+       "udang",
+       "seafood"
+      ],
+      "en": [
+       "shrimp",
+       "prawn"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chicken",
+     "keywords": {
+      "id": [
+       "ayam",
+       "unggas"
+      ],
+      "en": [
+       "chicken",
+       "poultry"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pizza",
+     "keywords": {
+      "id": [
+       "piza",
+       "makanan"
+      ],
+      "en": [
+       "pizza",
+       "slice"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "burger",
+     "keywords": {
+      "id": [
+       "burger",
+       "makanan-cepat"
+      ],
+      "en": [
+       "burger",
+       "fast-food"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sandwich",
+     "keywords": {
+      "id": [
+       "roti-isi",
+       "isian"
+      ],
+      "en": [
+       "sandwich",
+       "fillings"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hot-dog",
+     "keywords": {
+      "id": [
+       "sosis-roti",
+       "hotdog"
+      ],
+      "en": [
+       "hot-dog",
+       "sausage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "french-fries",
+     "keywords": {
+      "id": [
+       "kentang-goreng",
+       "gorengan"
+      ],
+      "en": [
+       "fries",
+       "potato"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fried-chicken",
+     "keywords": {
+      "id": [
+       "ayam-goreng",
+       "lauk"
+      ],
+      "en": [
+       "fried-chicken",
+       "crispy-chicken"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ramen",
+     "keywords": {
+      "id": [
+       "ramen",
+       "mie"
+      ],
+      "en": [
+       "ramen",
+       "noodle-soup"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "noodles",
+     "keywords": {
+      "id": [
+       "mie",
+       "mi-basah"
+      ],
+      "en": [
+       "noodles",
+       "pasta"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pasta",
+     "keywords": {
+      "id": [
+       "pasta",
+       "spageti"
+      ],
+      "en": [
+       "pasta",
+       "spaghetti"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "soup",
+     "keywords": {
+      "id": [
+       "sup",
+       "kuah"
+      ],
+      "en": [
+       "soup",
+       "broth"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "salad",
+     "keywords": {
+      "id": [
+       "salad",
+       "sayur-segar"
+      ],
+      "en": [
+       "salad",
+       "greens"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "steak",
+     "keywords": {
+      "id": [
+       "stik-daging",
+       "daging"
+      ],
+      "en": [
+       "steak",
+       "meat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sushi",
+     "keywords": {
+      "id": [
+       "sushi",
+       "jepang"
+      ],
+      "en": [
+       "sushi",
+       "japanese"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "taco",
+     "keywords": {
+      "id": [
+       "taco",
+       "meksiko"
+      ],
+      "en": [
+       "taco",
+       "mexican"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cake",
+     "keywords": {
+      "id": [
+       "kue",
+       "kue-ulang-tahun"
+      ],
+      "en": [
+       "cake",
+       "dessert"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cupcake",
+     "keywords": {
+      "id": [
+       "kue-mini",
+       "muffin"
+      ],
+      "en": [
+       "cupcake",
+       "muffin"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cookie",
+     "keywords": {
+      "id": [
+       "kue-kering",
+       "biskuit"
+      ],
+      "en": [
+       "cookie",
+       "biscuit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "doughnut",
+     "keywords": {
+      "id": [
+       "donat",
+       "kue-goreng"
+      ],
+      "en": [
+       "doughnut",
+       "donut"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ice-cream",
+     "keywords": {
+      "id": [
+       "es-krim",
+       "dingin"
+      ],
+      "en": [
+       "ice-cream",
+       "dessert"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chocolate",
+     "keywords": {
+      "id": [
+       "cokelat",
+       "manis"
+      ],
+      "en": [
+       "chocolate",
+       "candy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "candy",
+     "keywords": {
+      "id": [
+       "permen",
+       "manis"
+      ],
+      "en": [
+       "candy",
+       "sweet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "popcorn",
+     "keywords": {
+      "id": [
+       "berondong-jagung",
+       "camilan"
+      ],
+      "en": [
+       "popcorn",
+       "snack"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pancake",
+     "keywords": {
+      "id": [
+       "panekuk",
+       "kue-tebal"
+      ],
+      "en": [
+       "pancake",
+       "stack"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pudding",
+     "keywords": {
+      "id": [
+       "puding",
+       "hidangan-manis"
+      ],
+      "en": [
+       "pudding",
+       "dessert"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "coffee",
+     "keywords": {
+      "id": [
+       "kopi",
+       "minuman"
+      ],
+      "en": [
+       "coffee",
+       "drink"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tea",
+     "keywords": {
+      "id": [
+       "teh",
+       "minuman"
+      ],
+      "en": [
+       "tea",
+       "green-tea"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "latte",
+     "keywords": {
+      "id": [
+       "latte",
+       "kopi-susu"
+      ],
+      "en": [
+       "latte",
+       "espresso"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "espresso",
+     "keywords": {
+      "id": [
+       "espresso",
+       "kopi-pekat"
+      ],
+      "en": [
+       "espresso",
+       "coffee-shot"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "juice",
+     "keywords": {
+      "id": [
+       "jus",
+       "minuman-buah"
+      ],
+      "en": [
+       "juice",
+       "fruit-drink"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "smoothie",
+     "keywords": {
+      "id": [
+       "smoothie",
+       "jus-kental"
+      ],
+      "en": [
+       "smoothie",
+       "blended"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "soda",
+     "keywords": {
+      "id": [
+       "soda",
+       "minuman-ringan"
+      ],
+      "en": [
+       "soda",
+       "fizzy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "water",
+     "keywords": {
+      "id": [
+       "air",
+       "minum"
+      ],
+      "en": [
+       "water",
+       "drinking"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "milk",
+     "keywords": {
+      "id": [
+       "susu",
+       "minuman"
+      ],
+      "en": [
+       "milk",
+       "dairy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "milkshake",
+     "keywords": {
+      "id": [
+       "susu-kocok",
+       "minuman-dingin"
+      ],
+      "en": [
+       "milkshake",
+       "shake"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "beer",
+     "keywords": {
+      "id": [
+       "bir",
+       "minuman"
+      ],
+      "en": [
+       "beer",
+       "alcohol"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wine",
+     "keywords": {
+      "id": [
+       "anggur-merah",
+       "minuman"
+      ],
+      "en": [
+       "wine",
+       "glass"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fork",
+     "keywords": {
+      "id": [
+       "garpu",
+       "alat-makan"
+      ],
+      "en": [
+       "fork",
+       "utensil"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "spoon",
+     "keywords": {
+      "id": [
+       "sendok",
+       "alat-makan"
+      ],
+      "en": [
+       "spoon",
+       "utensil"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "knife",
+     "keywords": {
+      "id": [
+       "pisau",
+       "potong"
+      ],
+      "en": [
+       "knife",
+       "cutlery"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "plate",
+     "keywords": {
+      "id": [
+       "piring",
+       "hidangan"
+      ],
+      "en": [
+       "plate",
+       "dish"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bowl",
+     "keywords": {
+      "id": [
+       "mangkuk",
+       "wadah"
+      ],
+      "en": [
+       "bowl",
+       "dish"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chopsticks",
+     "keywords": {
+      "id": [
+       "sumpit",
+       "alat-makan-id"
+      ],
+      "en": [
+       "chopsticks",
+       "asian"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mug",
+     "keywords": {
+      "id": [
+       "mug",
+       "cangkir"
+      ],
+      "en": [
+       "mug",
+       "cup"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kettle",
+     "keywords": {
+      "id": [
+       "cerek",
+       "rebus"
+      ],
+      "en": [
+       "kettle",
+       "boil"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pan",
+     "keywords": {
+      "id": [
+       "wajan",
+       "masak"
+      ],
+      "en": [
+       "pan",
+       "cookware"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "blender",
+     "keywords": {
+      "id": [
+       "blender",
+       "penghalus"
+      ],
+      "en": [
+       "blender",
+       "mix"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chef-hat",
+     "keywords": {
+      "id": [
+       "topi-koki",
+       "koki"
+      ],
+      "en": [
+       "chef-hat",
+       "cook"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "apron",
+     "keywords": {
+      "id": [
+       "celemek",
+       "masak"
+      ],
+      "en": [
+       "apron",
+       "cooking"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "home-building",
+   "quota": 70,
+   "icons": [
+    {
+     "name": "sofa",
+     "keywords": {
+      "id": [
+       "sofa",
+       "dudukan"
+      ],
+      "en": [
+       "sofa",
+       "couch"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "armchair",
+     "keywords": {
+      "id": [
+       "kursi-tangan",
+       "kursi-santai"
+      ],
+      "en": [
+       "armchair",
+       "lounge-chair"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chair",
+     "keywords": {
+      "id": [
+       "kursi",
+       "duduk"
+      ],
+      "en": [
+       "chair",
+       "seat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "table",
+     "keywords": {
+      "id": [
+       "meja",
+       "perabot"
+      ],
+      "en": [
+       "table",
+       "furniture"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bed",
+     "keywords": {
+      "id": [
+       "ranjang",
+       "tidur"
+      ],
+      "en": [
+       "bed",
+       "sleeping"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wardrobe",
+     "keywords": {
+      "id": [
+       "lemari-pakaian",
+       "pakaian"
+      ],
+      "en": [
+       "wardrobe",
+       "closet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dresser",
+     "keywords": {
+      "id": [
+       "lemari-laci",
+       "laci"
+      ],
+      "en": [
+       "dresser",
+       "drawers"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cabinet",
+     "keywords": {
+      "id": [
+       "kabinet",
+       "lemari"
+      ],
+      "en": [
+       "cabinet",
+       "cupboard"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "lamp",
+     "keywords": {
+      "id": [
+       "lampu",
+       "penerangan"
+      ],
+      "en": [
+       "lamp",
+       "lighting"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rug",
+     "keywords": {
+      "id": [
+       "karpet",
+       "permadani"
+      ],
+      "en": [
+       "rug",
+       "carpet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "curtain",
+     "keywords": {
+      "id": [
+       "tirai",
+       "jendela"
+      ],
+      "en": [
+       "curtain",
+       "drape"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mirror",
+     "keywords": {
+      "id": [
+       "cermin",
+       "pantulan"
+      ],
+      "en": [
+       "mirror",
+       "reflection"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pillow",
+     "keywords": {
+      "id": [
+       "bantal",
+       "tidur"
+      ],
+      "en": [
+       "pillow",
+       "bedding"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "blanket",
+     "keywords": {
+      "id": [
+       "selimut",
+       "hangat"
+      ],
+      "en": [
+       "blanket",
+       "quilt"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "door",
+     "keywords": {
+      "id": [
+       "pintu",
+       "jalan-masuk"
+      ],
+      "en": [
+       "door",
+       "entrance"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "window",
+     "keywords": {
+      "id": [
+       "jendela",
+       "kaca-jendela"
+      ],
+      "en": [
+       "window",
+       "glass-pane"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "house",
+     "keywords": {
+      "id": [
+       "rumah",
+       "tempat-tinggal"
+      ],
+      "en": [
+       "house",
+       "dwelling"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stairs",
+     "keywords": {
+      "id": [
+       "tangga-naik",
+       "anak-tangga"
+      ],
+      "en": [
+       "stairs",
+       "steps"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "elevator",
+     "keywords": {
+      "id": [
+       "lift",
+       "angkat"
+      ],
+      "en": [
+       "lift",
+       "vertical-transport"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "escalator",
+     "keywords": {
+      "id": [
+       "eskalator",
+       "tangga-berjalan"
+      ],
+      "en": [
+       "escalator",
+       "moving-stairs"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "roof",
+     "keywords": {
+      "id": [
+       "atap",
+       "genteng"
+      ],
+      "en": [
+       "roof",
+       "rooftop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chimney",
+     "keywords": {
+      "id": [
+       "cerobong-asap",
+       "asap"
+      ],
+      "en": [
+       "chimney",
+       "smokestack"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "garage",
+     "keywords": {
+      "id": [
+       "garasi",
+       "mobil"
+      ],
+      "en": [
+       "garage",
+       "carport"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fence",
+     "keywords": {
+      "id": [
+       "pagar",
+       "pekarangan"
+      ],
+      "en": [
+       "fence",
+       "yard"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gate",
+     "keywords": {
+      "id": [
+       "gerbang",
+       "pintu-halaman"
+      ],
+      "en": [
+       "gate",
+       "entrance-gate"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "balcony",
+     "keywords": {
+      "id": [
+       "balkon",
+       "teras"
+      ],
+      "en": [
+       "balcony",
+       "porch"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "floor-plan",
+     "keywords": {
+      "id": [
+       "denah-rumah",
+       "denah"
+      ],
+      "en": [
+       "floor-plan",
+       "layout"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "apartment",
+     "keywords": {
+      "id": [
+       "apartemen",
+       "hunian"
+      ],
+      "en": [
+       "apartment",
+       "flat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "building",
+     "keywords": {
+      "id": [
+       "gedung",
+       "bangunan"
+      ],
+      "en": [
+       "building",
+       "structure"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "skyscraper",
+     "keywords": {
+      "id": [
+       "pencakar-langit",
+       "gedung-tinggi"
+      ],
+      "en": [
+       "skyscraper",
+       "tower"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "brick",
+     "keywords": {
+      "id": [
+       "bata",
+       "tembok"
+      ],
+      "en": [
+       "brick",
+       "masonry"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "paint-roller",
+     "keywords": {
+      "id": [
+       "rol-cat",
+       "mengecat"
+      ],
+      "en": [
+       "paint-roller",
+       "roller"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "paint-bucket",
+     "keywords": {
+      "id": [
+       "kaleng-cat",
+       "cat-tembok"
+      ],
+      "en": [
+       "paint-bucket",
+       "paint-can"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "trowel",
+     "keywords": {
+      "id": [
+       "cetok",
+       "adukan"
+      ],
+      "en": [
+       "trowel",
+       "plastering"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hammer",
+     "keywords": {
+      "id": [
+       "palu",
+       "perkakas"
+      ],
+      "en": [
+       "hammer",
+       "tool"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "screwdriver",
+     "keywords": {
+      "id": [
+       "obeng",
+       "perkakas"
+      ],
+      "en": [
+       "screwdriver",
+       "tool"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wrench",
+     "keywords": {
+      "id": [
+       "kunci-inggris",
+       "perkakas"
+      ],
+      "en": [
+       "wrench",
+       "spanner"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pliers",
+     "keywords": {
+      "id": [
+       "tang",
+       "penjepit"
+      ],
+      "en": [
+       "pliers",
+       "pincers"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "drill",
+     "keywords": {
+      "id": [
+       "bor",
+       "mesin-bor"
+      ],
+      "en": [
+       "drill",
+       "power-drill"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "saw",
+     "keywords": {
+      "id": [
+       "gergaji",
+       "potong-kayu"
+      ],
+      "en": [
+       "saw",
+       "handsaw"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "nail",
+     "keywords": {
+      "id": [
+       "paku",
+       "alat-bangunan"
+      ],
+      "en": [
+       "nail",
+       "fastener"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "screw",
+     "keywords": {
+      "id": [
+       "sekrup",
+       "ulir"
+      ],
+      "en": [
+       "screw",
+       "fastener"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bolt",
+     "keywords": {
+      "id": [
+       "baut",
+       "mur"
+      ],
+      "en": [
+       "bolt",
+       "threaded"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ladder",
+     "keywords": {
+      "id": [
+       "tangga-lipat",
+       "memanjat"
+      ],
+      "en": [
+       "ladder",
+       "step-ladder"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "toolbox",
+     "keywords": {
+      "id": [
+       "kotak-perkakas",
+       "alat"
+      ],
+      "en": [
+       "toolbox",
+       "tool-kit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tape-measure",
+     "keywords": {
+      "id": [
+       "meteran",
+       "pita-ukur"
+      ],
+      "en": [
+       "tape-measure",
+       "measuring"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "spirit-level",
+     "keywords": {
+      "id": [
+       "waterpass",
+       "kerataan"
+      ],
+      "en": [
+       "spirit-level",
+       "level"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shovel",
+     "keywords": {
+      "id": [
+       "sekop",
+       "gali"
+      ],
+      "en": [
+       "shovel",
+       "digging"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wheelbarrow",
+     "keywords": {
+      "id": [
+       "gerobak-dorong",
+       "angkut"
+      ],
+      "en": [
+       "wheelbarrow",
+       "barrow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cement-mixer",
+     "keywords": {
+      "id": [
+       "molen",
+       "semen"
+      ],
+      "en": [
+       "cement-mixer",
+       "concrete"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hard-hat",
+     "keywords": {
+      "id": [
+       "helm-proyek",
+       "proyek"
+      ],
+      "en": [
+       "hard-hat",
+       "safety-helmet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "crane",
+     "keywords": {
+      "id": [
+       "derek",
+       "proyek"
+      ],
+      "en": [
+       "crane",
+       "hoist"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "excavator",
+     "keywords": {
+      "id": [
+       "ekskavator",
+       "bego"
+      ],
+      "en": [
+       "excavator",
+       "digger"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pipe",
+     "keywords": {
+      "id": [
+       "pipa",
+       "saluran"
+      ],
+      "en": [
+       "pipe",
+       "tube"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "faucet",
+     "keywords": {
+      "id": [
+       "keran",
+       "air"
+      ],
+      "en": [
+       "faucet",
+       "tap"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sink",
+     "keywords": {
+      "id": [
+       "wastafel",
+       "bak-cuci"
+      ],
+      "en": [
+       "sink",
+       "basin"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bathtub",
+     "keywords": {
+      "id": [
+       "bak-mandi",
+       "berendam"
+      ],
+      "en": [
+       "bathtub",
+       "bath"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shower",
+     "keywords": {
+      "id": [
+       "pancuran",
+       "mandi"
+      ],
+      "en": [
+       "shower",
+       "showerhead"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "toilet",
+     "keywords": {
+      "id": [
+       "toilet",
+       "kamar-kecil"
+      ],
+      "en": [
+       "toilet",
+       "restroom"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "towel",
+     "keywords": {
+      "id": [
+       "handuk",
+       "pengering"
+      ],
+      "en": [
+       "towel",
+       "drying"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "washing-machine",
+     "keywords": {
+      "id": [
+       "mesin-cuci",
+       "laundry"
+      ],
+      "en": [
+       "washing-machine",
+       "laundry"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "air-conditioner",
+     "keywords": {
+      "id": [
+       "ac",
+       "pendingin-ruangan"
+      ],
+      "en": [
+       "air-conditioner",
+       "cooling"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "water-heater",
+     "keywords": {
+      "id": [
+       "pemanas-air",
+       "air-panas"
+      ],
+      "en": [
+       "water-heater",
+       "boiler"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fan",
+     "keywords": {
+      "id": [
+       "kipas-angin",
+       "angin"
+      ],
+      "en": [
+       "fan",
+       "cooling-fan"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "vacuum-cleaner",
+     "keywords": {
+      "id": [
+       "penyedot-debu",
+       "bersih"
+      ],
+      "en": [
+       "vacuum-cleaner",
+       "vacuum"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "broom",
+     "keywords": {
+      "id": [
+       "sapu",
+       "menyapu"
+      ],
+      "en": [
+       "broom",
+       "sweeping"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "mop",
+     "keywords": {
+      "id": [
+       "pel-pembersih",
+       "lantai"
+      ],
+      "en": [
+       "mop",
+       "floor-cleaning"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bucket",
+     "keywords": {
+      "id": [
+       "ember",
+       "wadah-air"
+      ],
+      "en": [
+       "bucket",
+       "container"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "trash-bin",
+     "keywords": {
+      "id": [
+       "tempat-sampah",
+       "bak-sampah"
+      ],
+      "en": [
+       "trash-bin",
+       "waste-bin"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "light-switch",
+     "keywords": {
+      "id": [
+       "saklar",
+       "lampu"
+      ],
+      "en": [
+       "light-switch",
+       "switch"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "sport-hobby",
+   "quota": 60,
+   "icons": [
+    {
+     "name": "soccer",
+     "keywords": {
+      "id": [
+       "sepak-bola",
+       "bola"
+      ],
+      "en": [
+       "soccer",
+       "football"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "basketball",
+     "keywords": {
+      "id": [
+       "bola-basket",
+       "basket"
+      ],
+      "en": [
+       "basketball",
+       "hoop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "volleyball",
+     "keywords": {
+      "id": [
+       "bola-voli",
+       "voli"
+      ],
+      "en": [
+       "volleyball",
+       "net-game"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tennis",
+     "keywords": {
+      "id": [
+       "tenis",
+       "raket"
+      ],
+      "en": [
+       "tennis",
+       "racket"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "badminton",
+     "keywords": {
+      "id": [
+       "bulu-tangkis",
+       "raket"
+      ],
+      "en": [
+       "badminton",
+       "shuttlecock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "table-tennis",
+     "keywords": {
+      "id": [
+       "tenis-meja",
+       "bet"
+      ],
+      "en": [
+       "table-tennis",
+       "ping-pong"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "baseball",
+     "keywords": {
+      "id": [
+       "bisbol",
+       "pemukul"
+      ],
+      "en": [
+       "baseball",
+       "bat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "golf",
+     "keywords": {
+      "id": [
+       "golf",
+       "stik-golf"
+      ],
+      "en": [
+       "golf",
+       "club"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "boxing",
+     "keywords": {
+      "id": [
+       "tinju",
+       "sarung-tangan"
+      ],
+      "en": [
+       "boxing",
+       "gloves"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "martial-arts",
+     "keywords": {
+      "id": [
+       "bela-diri",
+       "silat"
+      ],
+      "en": [
+       "martial-arts",
+       "self-defense"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cycling",
+     "keywords": {
+      "id": [
+       "bersepeda",
+       "sepeda"
+      ],
+      "en": [
+       "cycling",
+       "bicycling"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "running",
+     "keywords": {
+      "id": [
+       "lari",
+       "joging"
+      ],
+      "en": [
+       "running",
+       "jogging"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "swimming",
+     "keywords": {
+      "id": [
+       "berenang",
+       "renang"
+      ],
+      "en": [
+       "swimming",
+       "pool"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "diving",
+     "keywords": {
+      "id": [
+       "menyelam",
+       "selam"
+      ],
+      "en": [
+       "diving",
+       "scuba"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "surfing",
+     "keywords": {
+      "id": [
+       "selancar",
+       "ombak"
+      ],
+      "en": [
+       "surfing",
+       "wave"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "skiing",
+     "keywords": {
+      "id": [
+       "ski",
+       "salju"
+      ],
+      "en": [
+       "skiing",
+       "snow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "skating",
+     "keywords": {
+      "id": [
+       "sepatu-roda",
+       "luncur"
+      ],
+      "en": [
+       "skating",
+       "roller"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "skateboard",
+     "keywords": {
+      "id": [
+       "papan-luncur",
+       "skate"
+      ],
+      "en": [
+       "skateboard",
+       "skater"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "archery",
+     "keywords": {
+      "id": [
+       "panahan",
+       "busur"
+      ],
+      "en": [
+       "archery",
+       "bow"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "horse-riding",
+     "keywords": {
+      "id": [
+       "berkuda",
+       "tunggangan"
+      ],
+      "en": [
+       "horseback",
+       "riding"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gymnastics",
+     "keywords": {
+      "id": [
+       "senam",
+       "kelenturan"
+      ],
+      "en": [
+       "gymnastics",
+       "flexibility"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "yoga",
+     "keywords": {
+      "id": [
+       "yoga",
+       "peregangan"
+      ],
+      "en": [
+       "yoga",
+       "stretching"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fitness",
+     "keywords": {
+      "id": [
+       "kebugaran",
+       "olahraga"
+      ],
+      "en": [
+       "fitness",
+       "exercise"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dumbbell",
+     "keywords": {
+      "id": [
+       "dumbbel",
+       "beban"
+      ],
+      "en": [
+       "dumbbell",
+       "weights"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "treadmill",
+     "keywords": {
+      "id": [
+       "treadmill",
+       "alat-lari"
+      ],
+      "en": [
+       "treadmill",
+       "running-machine"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "medal",
+     "keywords": {
+      "id": [
+       "medali",
+       "penghargaan"
+      ],
+      "en": [
+       "medal",
+       "award"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "trophy",
+     "keywords": {
+      "id": [
+       "piala",
+       "juara"
+      ],
+      "en": [
+       "trophy",
+       "champion"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stopwatch",
+     "keywords": {
+      "id": [
+       "stopwatch",
+       "penghitung-waktu"
+      ],
+      "en": [
+       "stopwatch",
+       "timer"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "whistle",
+     "keywords": {
+      "id": [
+       "peluit",
+       "wasit"
+      ],
+      "en": [
+       "whistle",
+       "referee"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "goal",
+     "keywords": {
+      "id": [
+       "gawang",
+       "gol"
+      ],
+      "en": [
+       "goal",
+       "net"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "water-bottle",
+     "keywords": {
+      "id": [
+       "botol-minum",
+       "hidrasi"
+      ],
+      "en": [
+       "water-bottle",
+       "hydration"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "jersey",
+     "keywords": {
+      "id": [
+       "jersey",
+       "kaos-olahraga"
+      ],
+      "en": [
+       "jersey",
+       "sportshirt"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sneakers",
+     "keywords": {
+      "id": [
+       "sepatu-olahraga",
+       "sepatu-lari"
+      ],
+      "en": [
+       "sneakers",
+       "running-shoes"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "helmet",
+     "keywords": {
+      "id": [
+       "helm",
+       "pelindung-kepala"
+      ],
+      "en": [
+       "helmet",
+       "head-protection"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "billiard",
+     "keywords": {
+      "id": [
+       "biliar",
+       "bola-biliar"
+      ],
+      "en": [
+       "billiards",
+       "pool-table"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bowling",
+     "keywords": {
+      "id": [
+       "boling",
+       "pin-boling"
+      ],
+      "en": [
+       "bowling",
+       "pins"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "darts",
+     "keywords": {
+      "id": [
+       "panah-dart",
+       "papan-dart"
+      ],
+      "en": [
+       "darts",
+       "dartboard"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "chess",
+     "keywords": {
+      "id": [
+       "catur",
+       "pion"
+      ],
+      "en": [
+       "chess",
+       "chessboard"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "puzzle",
+     "keywords": {
+      "id": [
+       "teka-teki",
+       "keping-puzzle"
+      ],
+      "en": [
+       "puzzle",
+       "jigsaw"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dice",
+     "keywords": {
+      "id": [
+       "dadu",
+       "permainan"
+      ],
+      "en": [
+       "dice",
+       "game"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "playing-cards",
+     "keywords": {
+      "id": [
+       "kartu-remi",
+       "remi"
+      ],
+      "en": [
+       "playing-cards",
+       "poker"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gamepad",
+     "keywords": {
+      "id": [
+       "stik-gim",
+       "kontroler"
+      ],
+      "en": [
+       "gamepad",
+       "controller"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kite",
+     "keywords": {
+      "id": [
+       "layang-layang",
+       "terbang"
+      ],
+      "en": [
+       "kite",
+       "flying-kite"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "fishing",
+     "keywords": {
+      "id": [
+       "memancing",
+       "pancing"
+      ],
+      "en": [
+       "fishing",
+       "angler"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "camping",
+     "keywords": {
+      "id": [
+       "berkemah",
+       "tenda"
+      ],
+      "en": [
+       "camping",
+       "tent"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hiking",
+     "keywords": {
+      "id": [
+       "mendaki",
+       "gunung"
+      ],
+      "en": [
+       "hiking",
+       "trekking"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "climbing",
+     "keywords": {
+      "id": [
+       "panjat-tebing",
+       "dinding-panjat"
+      ],
+      "en": [
+       "climbing",
+       "bouldering"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "binoculars",
+     "keywords": {
+      "id": [
+       "teropong",
+       "pengamatan"
+      ],
+      "en": [
+       "binoculars",
+       "observation"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "paintbrush",
+     "keywords": {
+      "id": [
+       "kuas-lukis",
+       "melukis"
+      ],
+      "en": [
+       "paintbrush",
+       "art-brush"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "palette",
+     "keywords": {
+      "id": [
+       "palet-lukis",
+       "warna"
+      ],
+      "en": [
+       "palette",
+       "color-mixing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "easel",
+     "keywords": {
+      "id": [
+       "kuda-kuda-lukis",
+       "kanvas"
+      ],
+      "en": [
+       "easel",
+       "canvas-stand"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "origami",
+     "keywords": {
+      "id": [
+       "origami",
+       "lipat-kertas"
+      ],
+      "en": [
+       "origami",
+       "paper-folding"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "knitting",
+     "keywords": {
+      "id": [
+       "merajut",
+       "rajutan"
+      ],
+      "en": [
+       "knitting",
+       "yarn"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sewing",
+     "keywords": {
+      "id": [
+       "menjahit",
+       "jahit"
+      ],
+      "en": [
+       "sewing",
+       "needlework"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gardening",
+     "keywords": {
+      "id": [
+       "berkebun",
+       "tanaman"
+      ],
+      "en": [
+       "gardening",
+       "plants"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "flower-pot",
+     "keywords": {
+      "id": [
+       "pot-bunga",
+       "taman"
+      ],
+      "en": [
+       "flower-pot",
+       "planter"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "guitar",
+     "keywords": {
+      "id": [
+       "gitar",
+       "alat-musik"
+      ],
+      "en": [
+       "guitar",
+       "music"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "piano",
+     "keywords": {
+      "id": [
+       "piano",
+       "keyboard"
+      ],
+      "en": [
+       "piano",
+       "keyboard"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "drums",
+     "keywords": {
+      "id": [
+       "drum",
+       "perkusi"
+      ],
+      "en": [
+       "drums",
+       "percussion"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "violin",
+     "keywords": {
+      "id": [
+       "biola",
+       "gesek"
+      ],
+      "en": [
+       "violin",
+       "strings"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "shapes-symbols",
+   "quota": 60,
+   "icons": [
+    {
+     "name": "settings",
+     "keywords": {
+      "id": [
+       "pengaturan",
+       "konfigurasi"
+      ],
+      "en": [
+       "settings",
+       "configuration"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "circle",
+     "keywords": {
+      "id": [
+       "lingkaran",
+       "bulat"
+      ],
+      "en": [
+       "circle",
+       "round"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "square",
+     "keywords": {
+      "id": [
+       "persegi",
+       "kotak"
+      ],
+      "en": [
+       "square",
+       "block"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "triangle",
+     "keywords": {
+      "id": [
+       "segitiga",
+       "tiga-sisi"
+      ],
+      "en": [
+       "triangle",
+       "three-sided"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rectangle",
+     "keywords": {
+      "id": [
+       "persegi-panjang",
+       "segi-empat"
+      ],
+      "en": [
+       "rectangle",
+       "oblong"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "diamond",
+     "keywords": {
+      "id": [
+       "belah-ketupat",
+       "intan"
+      ],
+      "en": [
+       "diamond",
+       "rhombus"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "star",
+     "keywords": {
+      "id": [
+       "bintang",
+       "favorit"
+      ],
+      "en": [
+       "star",
+       "favorite"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "heart",
+     "keywords": {
+      "id": [
+       "hati",
+       "cinta"
+      ],
+      "en": [
+       "heart",
+       "love"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hexagon",
+     "keywords": {
+      "id": [
+       "segi-enam",
+       "heksagon"
+      ],
+      "en": [
+       "hexagon",
+       "six-sided"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pentagon",
+     "keywords": {
+      "id": [
+       "segi-lima",
+       "lima-sisi"
+      ],
+      "en": [
+       "pentagon",
+       "five-sided"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "octagon",
+     "keywords": {
+      "id": [
+       "segi-delapan",
+       "delapan-sisi"
+      ],
+      "en": [
+       "octagon",
+       "eight-sided"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "oval",
+     "keywords": {
+      "id": [
+       "lonjong",
+       "elips"
+      ],
+      "en": [
+       "oval",
+       "ellipse"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "crescent",
+     "keywords": {
+      "id": [
+       "bulan-sabit",
+       "sabit"
+      ],
+      "en": [
+       "crescent",
+       "moon-shape"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "semicircle",
+     "keywords": {
+      "id": [
+       "setengah-lingkaran",
+       "separuh-lingkaran"
+      ],
+      "en": [
+       "semicircle",
+       "half-circle"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cube",
+     "keywords": {
+      "id": [
+       "kubus",
+       "tiga-dimensi"
+      ],
+      "en": [
+       "cube",
+       "3d-box"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sphere",
+     "keywords": {
+      "id": [
+       "bola-tiga-dimensi",
+       "ruang-bola"
+      ],
+      "en": [
+       "sphere",
+       "globe-shape"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cylinder",
+     "keywords": {
+      "id": [
+       "tabung",
+       "silinder"
+      ],
+      "en": [
+       "cylinder",
+       "drum-shape"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pyramid",
+     "keywords": {
+      "id": [
+       "piramida",
+       "limas"
+      ],
+      "en": [
+       "pyramid",
+       "monument"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cone",
+     "keywords": {
+      "id": [
+       "kerucut",
+       "runcing"
+      ],
+      "en": [
+       "cone",
+       "conical"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "cross",
+     "keywords": {
+      "id": [
+       "salib",
+       "tanda-silang"
+      ],
+      "en": [
+       "cross",
+       "x-symbol"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "badge-check",
+     "keywords": {
+      "id": [
+       "lencana-centang",
+       "terverifikasi"
+      ],
+      "en": [
+       "badge-check",
+       "verified"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "percent",
+     "keywords": {
+      "id": [
+       "persen",
+       "diskon"
+      ],
+      "en": [
+       "percent",
+       "percentage"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "hash",
+     "keywords": {
+      "id": [
+       "tagar",
+       "pagar-hashtag"
+      ],
+      "en": [
+       "hash",
+       "hashtag"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ampersand",
+     "keywords": {
+      "id": [
+       "simbol-dan",
+       "hubung-dan"
+      ],
+      "en": [
+       "ampersand",
+       "and-sign"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "copyright",
+     "keywords": {
+      "id": [
+       "hak-cipta",
+       "cipta"
+      ],
+      "en": [
+       "copyright",
+       "legal"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "registered",
+     "keywords": {
+      "id": [
+       "merek-terdaftar",
+       "terdaftar"
+      ],
+      "en": [
+       "registered",
+       "trademark-r"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "trademark",
+     "keywords": {
+      "id": [
+       "merek-dagang",
+       "perdagangan"
+      ],
+      "en": [
+       "trademark",
+       "brand-mark"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "degree",
+     "keywords": {
+      "id": [
+       "derajat",
+       "tanda-derajat"
+      ],
+      "en": [
+       "degree",
+       "temperature-symbol"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "toggle-on",
+     "keywords": {
+      "id": [
+       "sakelar-hidup",
+       "tombol-aktif"
+      ],
+      "en": [
+       "toggle-on",
+       "switch-on"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "toggle-off",
+     "keywords": {
+      "id": [
+       "sakelar-mati",
+       "tombol-nonaktif"
+      ],
+      "en": [
+       "toggle-off",
+       "switch-off"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "radio-button",
+     "keywords": {
+      "id": [
+       "tombol-radio",
+       "pilihan"
+      ],
+      "en": [
+       "radio-button",
+       "radio-option"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "checkbox",
+     "keywords": {
+      "id": [
+       "kotak-centang",
+       "pilih-kotak"
+      ],
+      "en": [
+       "checkbox",
+       "tick-box"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "infinity",
+     "keywords": {
+      "id": [
+       "tak-hingga",
+       "tak-terbatas"
+      ],
+      "en": [
+       "infinity",
+       "endless"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "asterisk",
+     "keywords": {
+      "id": [
+       "bintang-kecil",
+       "tanda-bintang"
+      ],
+      "en": [
+       "asterisk",
+       "star-symbol"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sparkle",
+     "keywords": {
+      "id": [
+       "kilau",
+       "berkilau"
+      ],
+      "en": [
+       "sparkle",
+       "shine"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "shapes",
+     "keywords": {
+      "id": [
+       "bentuk-geometri",
+       "kumpulan-bentuk"
+      ],
+      "en": [
+       "shapes",
+       "geometric-forms"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "layers",
+     "keywords": {
+      "id": [
+       "lapisan",
+       "tumpukan"
+      ],
+      "en": [
+       "layers",
+       "stacked"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "grid",
+     "keywords": {
+      "id": [
+       "kisi",
+       "kotak-kisi"
+      ],
+      "en": [
+       "grid",
+       "mesh"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pattern",
+     "keywords": {
+      "id": [
+       "pola",
+       "motif"
+      ],
+      "en": [
+       "pattern",
+       "design"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "spiral",
+     "keywords": {
+      "id": [
+       "spiral",
+       "pilin"
+      ],
+      "en": [
+       "spiral",
+       "coil"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "target",
+     "keywords": {
+      "id": [
+       "sasaran",
+       "bidikan"
+      ],
+      "en": [
+       "target",
+       "bullseye"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rounded-square",
+     "keywords": {
+      "id": [
+       "persegi-tumpul",
+       "kotak-tumpul"
+      ],
+      "en": [
+       "rounded-square",
+       "soft-box"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "polygon",
+     "keywords": {
+      "id": [
+       "poligon",
+       "banyak-sisi"
+      ],
+      "en": [
+       "polygon",
+       "many-sided"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "squiggle",
+     "keywords": {
+      "id": [
+       "coretan",
+       "garis-lengkung"
+      ],
+      "en": [
+       "squiggle",
+       "wavy-line"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "loop",
+     "keywords": {
+      "id": [
+       "putaran",
+       "pengulangan"
+      ],
+      "en": [
+       "loop",
+       "repeat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "badge",
+     "keywords": {
+      "id": [
+       "lencana",
+       "emblem"
+      ],
+      "en": [
+       "badge",
+       "emblem"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ribbon",
+     "keywords": {
+      "id": [
+       "pita",
+       "penghargaan"
+      ],
+      "en": [
+       "ribbon",
+       "award-ribbon"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rosette",
+     "keywords": {
+      "id": [
+       "roset",
+       "medali-kecil"
+      ],
+      "en": [
+       "rosette",
+       "merit"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dot-grid",
+     "keywords": {
+      "id": [
+       "titik-kisi",
+       "pola-titik"
+      ],
+      "en": [
+       "dot-grid",
+       "dots-pattern"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "divide",
+     "keywords": {
+      "id": [
+       "bagi",
+       "pembagian"
+      ],
+      "en": [
+       "divide",
+       "division"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "multiply",
+     "keywords": {
+      "id": [
+       "kali",
+       "perkalian"
+      ],
+      "en": [
+       "multiply",
+       "multiplication"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "equal",
+     "keywords": {
+      "id": [
+       "sama-dengan",
+       "kesetaraan"
+      ],
+      "en": [
+       "equal",
+       "equality"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "plus-minus",
+     "keywords": {
+      "id": [
+       "tambah-kurang",
+       "rentang-nilai"
+      ],
+      "en": [
+       "plus-minus",
+       "range-symbol"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "not-equal",
+     "keywords": {
+      "id": [
+       "tidak-sama-dengan",
+       "beda"
+      ],
+      "en": [
+       "not-equal",
+       "inequality"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "slash",
+     "keywords": {
+      "id": [
+       "garis-miring",
+       "miring"
+      ],
+      "en": [
+       "slash",
+       "forward-slash"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "backslash",
+     "keywords": {
+      "id": [
+       "garis-miring-balik",
+       "miring-balik"
+      ],
+      "en": [
+       "backslash",
+       "reverse-slash"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tilde",
+     "keywords": {
+      "id": [
+       "tanda-gelombang",
+       "perkiraan"
+      ],
+      "en": [
+       "tilde",
+       "approximate"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "underscore",
+     "keywords": {
+      "id": [
+       "garis-bawah",
+       "bawah"
+      ],
+      "en": [
+       "underscore",
+       "underline"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "brackets",
+     "keywords": {
+      "id": [
+       "kurung-siku",
+       "tanda-kurung"
+      ],
+      "en": [
+       "brackets",
+       "square-brackets"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "braces",
+     "keywords": {
+      "id": [
+       "kurung-kurawal",
+       "kurawal"
+      ],
+      "en": [
+       "braces",
+       "curly-brackets"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  },
+  {
+   "category": "indonesia-daily",
+   "quota": 70,
+   "icons": [
+    {
+     "name": "angkot",
+     "keywords": {
+      "id": [
+       "angkutan-kota",
+       "mikrolet"
+      ],
+      "en": [
+       "angkot",
+       "public-van"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "becak",
+     "keywords": {
+      "id": [
+       "becak",
+       "dayung"
+      ],
+      "en": [
+       "becak",
+       "pedicab"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bajaj",
+     "keywords": {
+      "id": [
+       "bajaj",
+       "tiga-roda"
+      ],
+      "en": [
+       "bajaj",
+       "three-wheeler"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ojek-online",
+     "keywords": {
+      "id": [
+       "ojek-daring",
+       "ojek"
+      ],
+      "en": [
+       "ride-hailing",
+       "motorcycle-taxi"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "delman",
+     "keywords": {
+      "id": [
+       "delman",
+       "kereta-kuda"
+      ],
+      "en": [
+       "delman",
+       "horse-cart"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "perahu",
+     "keywords": {
+      "id": [
+       "perahu-kayu",
+       "sampan"
+      ],
+      "en": [
+       "boat",
+       "wooden-boat"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pinisi",
+     "keywords": {
+      "id": [
+       "kapal-pinisi",
+       "kapal-layar"
+      ],
+      "en": [
+       "pinisi",
+       "sailing-ship"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kereta-api",
+     "keywords": {
+      "id": [
+       "kereta",
+       "stasiun"
+      ],
+      "en": [
+       "train",
+       "railway"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "halte-bus",
+     "keywords": {
+      "id": [
+       "halte",
+       "tempat-henti"
+      ],
+      "en": [
+       "bus-stop",
+       "shelter"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gerobak",
+     "keywords": {
+      "id": [
+       "gerobak-dorong",
+       "pedagang"
+      ],
+      "en": [
+       "cart",
+       "street-vendor"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "warung",
+     "keywords": {
+      "id": [
+       "warung",
+       "kedai"
+      ],
+      "en": [
+       "warung",
+       "stall"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "nasi",
+     "keywords": {
+      "id": [
+       "nasi",
+       "hidangan"
+      ],
+      "en": [
+       "rice",
+       "rice-bowl"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "nasi-goreng",
+     "keywords": {
+      "id": [
+       "nasi-goreng",
+       "gorengan"
+      ],
+      "en": [
+       "fried-rice",
+       "nasi-goreng"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "nasi-padang",
+     "keywords": {
+      "id": [
+       "nasi-padang",
+       "rumah-makan"
+      ],
+      "en": [
+       "nasi-padang",
+       "padang-food"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sate",
+     "keywords": {
+      "id": [
+       "sate",
+       "tusuk"
+      ],
+      "en": [
+       "satay",
+       "skewers"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bakso",
+     "keywords": {
+      "id": [
+       "bakso",
+       "kuah"
+      ],
+      "en": [
+       "meatball-soup",
+       "bakso"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "soto",
+     "keywords": {
+      "id": [
+       "soto",
+       "sup-nusantara"
+      ],
+      "en": [
+       "soto",
+       "indonesian-soup"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gado-gado",
+     "keywords": {
+      "id": [
+       "gado-gado",
+       "sayur-rebus"
+      ],
+      "en": [
+       "gado-gado",
+       "vegetable-salad"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rendang",
+     "keywords": {
+      "id": [
+       "rendang",
+       "masakan"
+      ],
+      "en": [
+       "rendang",
+       "beef-dish"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sambal",
+     "keywords": {
+      "id": [
+       "sambal",
+       "ulekan"
+      ],
+      "en": [
+       "sambal",
+       "chili-paste"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kerupuk",
+     "keywords": {
+      "id": [
+       "kerupuk",
+       "camilan"
+      ],
+      "en": [
+       "kerupuk",
+       "crackers"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tumpeng",
+     "keywords": {
+      "id": [
+       "tumpeng",
+       "kenduri"
+      ],
+      "en": [
+       "tumpeng",
+       "ceremonial-rice"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "es-campur",
+     "keywords": {
+      "id": [
+       "es-campur",
+       "es-manis"
+      ],
+      "en": [
+       "es-campur",
+       "shaved-ice"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wedang-jahe",
+     "keywords": {
+      "id": [
+       "wedang-jahe",
+       "jahe"
+      ],
+      "en": [
+       "ginger-drink",
+       "warm-drink"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kopi-tubruk",
+     "keywords": {
+      "id": [
+       "kopi-tubruk",
+       "warung-kopi"
+      ],
+      "en": [
+       "kopi-tubruk",
+       "traditional-coffee"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "batik",
+     "keywords": {
+      "id": [
+       "batik",
+       "kain-batik"
+      ],
+      "en": [
+       "batik",
+       "fabric"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kebaya",
+     "keywords": {
+      "id": [
+       "kebaya",
+       "baju-adat"
+      ],
+      "en": [
+       "kebaya",
+       "traditional-blouse"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "peci",
+     "keywords": {
+      "id": [
+       "peci",
+       "kopiah"
+      ],
+      "en": [
+       "peci",
+       "cap"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sarung",
+     "keywords": {
+      "id": [
+       "sarung",
+       "kain"
+      ],
+      "en": [
+       "sarong",
+       "wrap"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "keris",
+     "keywords": {
+      "id": [
+       "keris",
+       "pusaka"
+      ],
+      "en": [
+       "keris",
+       "kris"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "wayang",
+     "keywords": {
+      "id": [
+       "wayang",
+       "wayang-kulit"
+      ],
+      "en": [
+       "wayang",
+       "puppet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "angklung",
+     "keywords": {
+      "id": [
+       "angklung",
+       "bambu"
+      ],
+      "en": [
+       "angklung",
+       "bamboo-instrument"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gamelan",
+     "keywords": {
+      "id": [
+       "gamelan",
+       "musik-tradisional"
+      ],
+      "en": [
+       "gamelan",
+       "traditional-ensemble"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "penari",
+     "keywords": {
+      "id": [
+       "penari",
+       "tarian"
+      ],
+      "en": [
+       "dancer",
+       "traditional-dance"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "topeng",
+     "keywords": {
+      "id": [
+       "topeng",
+       "topeng-tari"
+      ],
+      "en": [
+       "mask",
+       "traditional-mask"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "congklak",
+     "keywords": {
+      "id": [
+       "congklak",
+       "permainan"
+      ],
+      "en": [
+       "congklak",
+       "traditional-game"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pencak-silat",
+     "keywords": {
+      "id": [
+       "pencak-silat",
+       "bela-diri"
+      ],
+      "en": [
+       "pencak-silat",
+       "martial-arts"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ondel-ondel",
+     "keywords": {
+      "id": [
+       "ondel-ondel",
+       "betawi"
+      ],
+      "en": [
+       "ondel-ondel",
+       "betawi-puppet"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "reog",
+     "keywords": {
+      "id": [
+       "reog",
+       "ponorogo"
+      ],
+      "en": [
+       "reog",
+       "mask-dance"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tenun",
+     "keywords": {
+      "id": [
+       "tenun",
+       "kain-tenun"
+      ],
+      "en": [
+       "weaving",
+       "woven-cloth"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "masjid",
+     "keywords": {
+      "id": [
+       "masjid",
+       "musala"
+      ],
+      "en": [
+       "mosque",
+       "masjid"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "candi",
+     "keywords": {
+      "id": [
+       "candi",
+       "candi-borobudur"
+      ],
+      "en": [
+       "candi",
+       "temple"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pura",
+     "keywords": {
+      "id": [
+       "pura",
+       "pura-bali"
+      ],
+      "en": [
+       "pura",
+       "balinese-temple"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "monas",
+     "keywords": {
+      "id": [
+       "monas",
+       "monumen-nasional"
+      ],
+      "en": [
+       "monas",
+       "national-monument"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rumah-gadang",
+     "keywords": {
+      "id": [
+       "rumah-gadang",
+       "rumah-adat"
+      ],
+      "en": [
+       "rumah-gadang",
+       "traditional-house"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rumah-joglo",
+     "keywords": {
+      "id": [
+       "rumah-joglo",
+       "joglo"
+      ],
+      "en": [
+       "joglo",
+       "traditional-house"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "kraton",
+     "keywords": {
+      "id": [
+       "kraton",
+       "keraton"
+      ],
+      "en": [
+       "kraton",
+       "palace"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gapura",
+     "keywords": {
+      "id": [
+       "gapura",
+       "gerbang-tradisional"
+      ],
+      "en": [
+       "gapura",
+       "traditional-gate"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "balai-desa",
+     "keywords": {
+      "id": [
+       "balai-desa",
+       "kantor-desa"
+      ],
+      "en": [
+       "village-hall",
+       "community-building"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pasar",
+     "keywords": {
+      "id": [
+       "pasar",
+       "pasar-tradisional"
+      ],
+      "en": [
+       "market",
+       "traditional-market"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "dermaga",
+     "keywords": {
+      "id": [
+       "dermaga",
+       "tambatan"
+      ],
+      "en": [
+       "pier",
+       "dock"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "stasiun",
+     "keywords": {
+      "id": [
+       "stasiun",
+       "stasiun-kereta"
+      ],
+      "en": [
+       "station",
+       "train-station"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "spbu",
+     "keywords": {
+      "id": [
+       "spbu",
+       "pompa-bensin"
+      ],
+      "en": [
+       "gas-station",
+       "fuel-pump"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pos-ronda",
+     "keywords": {
+      "id": [
+       "pos-ronda",
+       "ronda"
+      ],
+      "en": [
+       "night-watch-post",
+       "neighborhood-watch"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "juru-parkir",
+     "keywords": {
+      "id": [
+       "juru-parkir",
+       "parkir"
+      ],
+      "en": [
+       "parking-attendant",
+       "parking"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gunung-berapi",
+     "keywords": {
+      "id": [
+       "gunung-berapi",
+       "vulkanik"
+      ],
+      "en": [
+       "volcano",
+       "active-volcano"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "sawah",
+     "keywords": {
+      "id": [
+       "sawah",
+       "pematang"
+      ],
+      "en": [
+       "rice-field",
+       "paddy"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "terasering",
+     "keywords": {
+      "id": [
+       "terasering",
+       "sengkedan"
+      ],
+      "en": [
+       "rice-terrace",
+       "terracing"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pantai",
+     "keywords": {
+      "id": [
+       "pantai",
+       "pesisir"
+      ],
+      "en": [
+       "beach",
+       "coast"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "pulau",
+     "keywords": {
+      "id": [
+       "pulau",
+       "kepulauan"
+      ],
+      "en": [
+       "island",
+       "archipelago"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "terumbu-karang",
+     "keywords": {
+      "id": [
+       "terumbu-karang",
+       "bawah-laut"
+      ],
+      "en": [
+       "coral-reef",
+       "reef"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "rupiah",
+     "keywords": {
+      "id": [
+       "rupiah",
+       "uang"
+      ],
+      "en": [
+       "rupiah",
+       "money"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "ktp",
+     "keywords": {
+      "id": [
+       "ktp",
+       "kartu-identitas"
+      ],
+      "en": [
+       "id-card",
+       "ktp"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "koperasi",
+     "keywords": {
+      "id": [
+       "koperasi",
+       "simpan-pinjam"
+      ],
+      "en": [
+       "cooperative",
+       "credit-union"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "tambal-ban",
+     "keywords": {
+      "id": [
+       "tambal-ban",
+       "bengkel"
+      ],
+      "en": [
+       "tire-repair",
+       "puncture-repair"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "bengkel",
+     "keywords": {
+      "id": [
+       "bengkel",
+       "montir"
+      ],
+      "en": [
+       "workshop",
+       "repair-shop"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "indonesian-flag",
+     "keywords": {
+      "id": [
+       "bendera-merah-putih",
+       "bendera"
+      ],
+      "en": [
+       "flag",
+       "red-and-white"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "jamu",
+     "keywords": {
+      "id": [
+       "jamu",
+       "obat-tradisional"
+      ],
+      "en": [
+       "jamu",
+       "herbal-medicine"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "arisan",
+     "keywords": {
+      "id": [
+       "arisan",
+       "pertemuan-warga"
+      ],
+      "en": [
+       "arisan",
+       "community-gathering"
+      ]
+     },
+     "aliases": []
+    },
+    {
+     "name": "gotong-royong",
+     "keywords": {
+      "id": [
+       "gotong-royong",
+       "kerja-bakti"
+      ],
+      "en": [
+       "mutual-aid",
+       "community-work"
+      ]
+     },
+     "aliases": []
+    }
+   ]
+  }
+ ]
+}

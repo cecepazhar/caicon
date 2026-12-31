@@ -1,0 +1,86 @@
+T011 — Generator tema garis, 7 gaya: scripts/generators/garis.mjs + scripts/lib/garis-core.mjs
+Repo: C:/Product/caicon | Node v26.13.0 | bash MSYS | 2026-12-31
+Master uji: fixtures/test-master/home.svg (salinan kontrak master 03-Spesifikasi-Desain.md)
+
+# 1) Uji otomatis (7 gaya beda nyata string+piksel, kontrak SVG, determinisme, cache, gerbang Pro, master rusak).
+$ node --test tests/build.test.mjs
+✔ T011: 7 gaya garis berbeda nyata (string dan piksel) (776.9966ms)
+✔ T011: kontrak SVG tiap gaya (viewBox, data-role, data-eye, tanpa transform/style/id) (2.1386ms)
+✔ T003: build default = garis regular+solid, jumlah berkas = master x gaya (291.4049ms)
+✔ T003: determinisme dua build + hapus dist, hash identik; cache melewati yang sama (413.4825ms)
+✔ T003: varian Pro tanpa folder generator -> exit 2 dengan pesan jelas (307.8994ms)
+✔ T003: master yang tidak lolos parse diabaikan; nama tak ada dihitung gagal (167.1113ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2072.416
+
+# 2) Tabel 7 gaya: ukuran berkas, sha256, dan beda piksel hasil render (resvg 96x96) dibanding regular.
+$ node --input-type=module -e "import fs from 'node:fs'; import crypto from 'node:crypto'; import { Resvg } from '@resvg/resvg-js'; import { generate, STYLES, GENERATOR_VERSION } from './scripts/generators/garis.mjs'; const master = fs.readFileSync('fixtures/test-master/home.svg','utf8'); const size = 96; const sha = (s) => crypto.createHash('sha256').update(s).digest('hex'); const pix = (svg) => new Resvg(svg, { fitTo: { mode: 'width', value: size } }).render().pixels; const base = pix(generate(master, 'regular')); console.log('generator garis versi ' + GENERATOR_VERSION + ', master fixtures/test-master/home.svg'); console.log('gaya      bytes  sha256[0..12]  beda piksel vs regular (96x96, total ' + size*size + ')'); for (const s of STYLES) { const svg = generate(master, s); const p = pix(svg); let d = 0; for (let i = 0; i < p.length; i += 4) if (p[i]!==base[i]||p[i+1]!==base[i+1]||p[i+2]!==base[i+2]||p[i+3]!==base[i+3]) d++; console.log(s.padEnd(9), String(svg.length).padStart(5), ' ', sha(svg).slice(0,12), '  ', String(d).padStart(5), '(' + (100*d/(size*size)).toFixed(2) + '%)'); } console.log(); for (const s of STYLES) { const svg = generate(master, s); console.log('--- ' + s + ' ---'); console.log(svg.trimEnd()); }"
+generator garis versi 1.0.0, master fixtures/test-master/home.svg
+gaya      bytes  sha256[0..12]  beda piksel vs regular (96x96, total 9216)
+thin        309   c9c2a7373d51     1840 (19.97%)
+light       311   471cc1c1661b     1244 (13.50%)
+regular     289   ec4e3907a48f        0 (0.00%)
+bold        307   ef0576592483     1350 (14.65%)
+solid       646   7a3f0cdc33bb     3618 (39.26%)
+duotone     367   94c61338b973     2080 (22.57%)
+sharp       307   b315ed2d27f3      124 (1.35%)
+
+--- thin ---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" data-style="thin" data-eye="12,11">
+  <path data-role="body" d="M3 11 12 3l9 8h-2v10H5V11z"/>
+  <path data-role="detail" d="M9.5 21v-6h5v6"/>
+</svg>
+--- light ---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" data-style="light" data-eye="12,11">
+  <path data-role="body" d="M3 11 12 3l9 8h-2v10H5V11z"/>
+  <path data-role="detail" d="M9.5 21v-6h5v6"/>
+</svg>
+--- regular ---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-eye="12,11">
+  <path data-role="body" d="M3 11 12 3l9 8h-2v10H5V11z"/>
+  <path data-role="detail" d="M9.5 21v-6h5v6"/>
+</svg>
+--- bold ---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" data-style="bold" data-eye="12,11">
+  <path data-role="body" d="M3 11 12 3l9 8h-2v10H5V11z"/>
+  <path data-role="detail" d="M9.5 21v-6h5v6"/>
+</svg>
+--- solid ---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="none" data-style="solid" data-eye="12,11">
+  <defs>
+    <mask id="ca-solid-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+      <g fill="#ffffff" stroke="none">
+        <path data-role="body" d="M3 11 12 3l9 8h-2v10H5V11z"/>
+      </g>
+      <g fill="#000000" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path data-role="detail" d="M9.5 21v-6h5v6"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#ca-solid-mask)">
+    <path data-role="body" d="M3 11 12 3l9 8h-2v10H5V11z"/>
+  </g>
+</svg>
+--- duotone ---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-style="duotone" data-eye="12,11">
+  <path data-role="body" d="M3 11 12 3l9 8h-2v10H5V11z" fill="var(--ca-accent,currentColor)" fill-opacity="0.25"/>
+  <path data-role="detail" d="M9.5 21v-6h5v6"/>
+</svg>
+--- sharp ---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter" data-style="sharp" data-eye="12,11">
+  <path data-role="body" d="M3 11 12 3l9 8h-2v10H5V11z"/>
+  <path data-role="detail" d="M9.5 21v-6h5v6"/>
+</svg>
+
+# Catatan implementasi:
+# - Atribut data-style="<gaya>" ditambahkan di root hasil generate (kecuali regular yang identik dengan master)
+#   agar 7 keluaran tidak pernah hanya berbeda 1 karakter; data-role/data-eye/master dipertahankan.
+# - solid memakai <mask id="ca-solid-mask"> (putih=body, hitam=detail); id hanya ada pada mask karena
+#   diwajibkan elemen <mask>, tidak ada transform/style dan tidak ada id lain.
+# - 350 berkas dist/garis dari 50 master pilot batch 1 juga sudah dibangun dan lolos (lihat bukti/T003.txt).

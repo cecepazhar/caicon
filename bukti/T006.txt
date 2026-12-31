@@ -1,0 +1,43 @@
+# T006 - uji kemiripan path (originality)
+# tanggal: 2026-12-31 10:11:50 SEAST  repo: C:/Product/caicon  node: v26.13.0
+# catatan: icons/master berisi 30 master saat perintah ini dijalankan (T010 berjalan paralel)
+
+$ node --test tests/originality.test.mjs
+✔ normalisasi: abaikan spasi, format angka, huruf besar perintah, urutan elemen (5.5972ms)
+✔ normalisasi: toleransi relatif 1e-3 diterima, selisih besar ditolak (0.9841ms)
+✔ ekstraksi bentuk: path, circle, rect, line, ellipse, polygon (1.4031ms)
+✔ (a) master sintetis yang jelas berbeda -> tidak ada identical (1556.6483ms)
+✔ (b) deteksi: path lucide diekstrak SAAT RUNTIME ke direktori sementara -> identical (1286.3007ms)
+✔ tahan bila icons/master kosong (732.3475ms)
+✔ tahan bila direktori master belum ada sama sekali (716.5489ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4531.1295
+exit=0
+
+$ node scripts/originality.mjs
+{"checked":30,"lucide":2540,"identical":[],"suspect":[]}
+exit=0
+
+$ cat build/originality.json
+{
+  "checked": 30,
+  "lucide": 2540,
+  "identical": [],
+  "suspect": []
+}
+
+# Probe suspect: direktori sementara di luar repo (os.tmpdir()), lucide dibaca saat runtime,
+# satu angka pada satu path diubah +0.75 -> bukan identical, harus suspect.
+$ node "C:/Users/Cecep Azhar/AppData/Local/hermes/profiles/dev/cache/scratch/t006-probe.mjs"
+sumber lucide diverifikasi saat runtime: airplay
+{"checked":1,"identical":[],"suspect":[{"name":"probe","lucide":"airplay","score":0.933}]}
+
+Status: LULUS. 7/7 tes lulus. Identical: 0 pada icons/master; deteksi identical
+terbukti oleh tes (b) yang mengekstrak path lucide saat runtime ke os.tmpdir(). Tidak ada path lucide
+yang disimpan di repo, fixture, maupun bukti ini. Suspect terdeteksi (score 0.933) untuk salinan yang diubah.

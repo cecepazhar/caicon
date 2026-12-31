@@ -1,0 +1,15 @@
+{
+  "name": "few-keywords",
+  "category": "navigation",
+  "keywords": {
+    "id": [
+      "rumah"
+    ],
+    "en": [
+      "house",
+      "main"
+    ]
+  },
+  "aliases": [],
+  "batch": 1
+}

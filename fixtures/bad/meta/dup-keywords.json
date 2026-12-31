@@ -1,0 +1,16 @@
+{
+  "name": "dup-keywords",
+  "category": "navigation",
+  "keywords": {
+    "id": [
+      "rumah",
+      "beranda"
+    ],
+    "en": [
+      "house",
+      "house"
+    ]
+  },
+  "aliases": [],
+  "batch": 1
+}

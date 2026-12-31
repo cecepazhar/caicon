@@ -1,0 +1,6 @@
+T009 - Daftar 2.000+ nama sesuai kuota, tanpa duplikat
+$ node scripts/merge-catalog.mjs
+{"total":2450,"categories":24,"batches":49,"lastBatch":49}
+$ node -e (per kategori)
+{"navigation":80,"arrows":140,"actions":160,"status-security":110,"account-people":100,"communication":100,"files-folders":140,"time-calendar":60,"data-chart":90,"business-commerce":150,"finance":90,"shapes-symbols":60,"editor-text":130,"media-audio-video":140,"device-hardware":130,"development-server":140,"maps-transport":140,"weather-nature":100,"health":60,"education":50,"food-drink":80,"home-building":70,"sport-hobby":60,"indonesia-daily":70}
+total 2450 unik 2450 batch 49

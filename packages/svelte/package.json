@@ -1,0 +1,31 @@
+{
+  "name": "@caicon/svelte",
+  "version": "0.1.0",
+  "description": "CAIcon Svelte 5 icons — theme garis (per-icon import, tree-shakeable)",
+  "license": "MIT",
+  "author": "Cecep Saeful Azhar Hidayat, ST",
+  "type": "module",
+  "svelte": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./garis": "./src/garis/index.js",
+    "./icons/*": "./src/icons/*.svelte"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/"
+  },
+  "peerDependencies": {
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "svelte": "^5.64.0",
+    "vite": "^8.4.6"
+  }
+}

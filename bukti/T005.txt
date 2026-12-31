@@ -1,0 +1,142 @@
+# T005 — Validator master SVG + contoh SVG rusak sebagai uji
+# Bukti: perintah nyata + output asli. Repo: C:/Product/caicon (bash MSYS, node v26.13.0).
+# File: scripts/validate.mjs, scripts/lib/svgrules.mjs, scripts/lib/svgmini.mjs,
+#       tests/validate.test.mjs, fixtures/bad/*.svg, fixtures/bad/meta/*.json, fixtures/good/*.svg
+
+## 1. Uji otomatis (node --test)
+
+$ cd /c/Product/caicon && node --test tests/validate.test.mjs
+✔ fixtures/good: semua SVG bagus lolos validateSvg (5.9599ms)
+✔ fixtures/bad: semua SVG rusak ditolak dengan alasan yang diharapkan (5.211ms)
+✔ aturan tiap kategori terbukti oleh minimal satu fixture rusak (5.2851ms)
+✔ batas: 12 elemen bentuk masih lolos, 13 ditolak; data-eye di 2 dan 22 lolos (0.9394ms)
+✔ path lengkung dan busur boleh 3 desimal; garis lurus wajib kelipatan 0.5 (0.7051ms)
+✔ fill="none" dan fill-rule/clip-rule di anak diizinkan; atribut terlarang lain ditolak (0.8772ms)
+✔ parsing: komentar, deklarasi XML, dan <title> tidak mengganggu; tag rusak ditolak (0.3631ms)
+✔ fixtures/bad/meta: semua meta rusak ditolak dengan alasan yang diharapkan (2.4116ms)
+✔ meta valid lolos untuk semua 24 kategori (0.4277ms)
+✔ meta: nama file harus sama dengan name; keywords minimal 2 unik; batch bilangan bulat positif (0.3129ms)
+✔ validateAll: direktori kosong atau tidak ada -> passed kosong, failed kosong (1.4375ms)
+✔ validateAll: pasangan valid lolos; master tanpa meta dan meta tanpa master dilaporkan (3.1927ms)
+✔ CLI: build/validate.json berisi {passed, failed}; stdout JSON; exit 1 bila gagal, 0 bila kosong (136.8669ms)
+✔ CLI: argumen tidak dikenal -> exit 2 (tidak crash diam-diam) (59.3892ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 318.704
+
+$ npm test   (seluruh repo, termasuk suite T003/T006/T008/T011)
+✔ ... (17 uji komponen lain lolos)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3616.6919
+
+## 2. Kontrak CLI default: `node scripts/validate.mjs` menulis build/validate.json + ringkasan JSON, exit 1 bila gagal
+# Snapshot 2026-12-31: icons/master berisi 50 master (dari lane B), icons/meta masih 0 berkas,
+# jadi ke-50 nama gagal HANYA karena meta belum ada (aturan SVG-nya lolos semua).
+
+$ ls icons/master | wc -l && ls icons/meta | wc -l
+50
+0
+
+$ node scripts/validate.mjs; echo "exit=$?"
+{"total":50,"passed":0,"failed":50,"ok":false}
+exit=1
+
+$ head -12 build/validate.json
+{
+  "passed": [],
+  "failed": {
+    "arrow-down": [
+      "meta tidak ditemukan: icons/meta/arrow-down.json"
+    ],
+    "arrow-left": [
+      "meta tidak ditemukan: icons/meta/arrow-left.json"
+    ],
+    "arrow-right": [
+      "meta tidak ditemukan: icons/meta/arrow-right.json"
+    ],
+
+$ node -e "const r=require('./build/validate.json');const other=Object.entries(r.failed).filter(([n,rs])=>rs.some(x=>!/^meta tidak ditemukan/.test(x)));console.log('nama gagal:',Object.keys(r.failed).length,'dengan alasan selain meta hilang:',other.length);console.log(JSON.stringify(other.slice(0,10),null,1))"
+nama gagal: 50 dengan alasan selain meta hilang: 0
+[]
+
+## 3. Semua fixture rusak ditolak lewat CLI (--master/--meta/--out diarahkan ke fixtures, bukan icons/)
+
+$ tmp=$(mktemp -d) && w=$(cygpath -m "$tmp") && node scripts/validate.mjs --master fixtures/bad --meta fixtures/bad/meta --out "$w/validate-bad.json"; echo "exit=$?"
+{"total":50,"passed":0,"failed":50,"ok":false}
+exit=1
+
+$ node -e "..." "$w/validate-bad.json"   (ringkasan alasan per nama; dipotong)
+passed: 0 failed: 50
+bad-viewbox -> ["viewBox harus \"0 0 24 24\", ditemukan \"0 0 20 20\"","meta tidak ditemukan: fixtures/bad/meta/bad-viewbox.json"]
+bad-g -> ["elemen tidak diizinkan: <g> (dilarang)","jumlah elemen bentuk 0 (minimal 1 elemen bentuk)","tidak ada elemen bentuk dengan data-role=\"body\"","meta tidak ditemukan: fixtures/bad/meta/bad-g.json"]
+bad-transform -> ["atribut terlarang di <path>: transform","meta tidak ditemukan: fixtures/bad/meta/bad-transform.json"]
+bad-out-of-bounds -> ["path d: titik M di (1,4) di luar area aman [2,22]","path d: titik H di (1,20) di luar area aman [2,22]","meta tidak ditemukan: ..."]
+bad-precision -> ["presisi berlebih di path d: angka \"0.1255\" (maksimal 3 desimal)","meta tidak ditemukan: ..."]
+bad-half-step -> ["path d: koordinat y=6.25 pada perintah v bukan kelipatan 0.5","meta tidak ditemukan: ..."]
+bad-too-many -> ["jumlah elemen bentuk 13 melebihi maksimal 12","meta tidak ditemukan: ..."]
+bad-no-body -> ["tidak ada elemen bentuk dengan data-role=\"body\"","meta tidak ditemukan: ..."]
+bad-stroke-width -> ["stroke-width harus \"2\", ditemukan \"1.5\"","meta tidak ditemukan: ..."]
+bad-style -> ["atribut terlarang di <path>: style","meta tidak ditemukan: ..."]
+bad-child-fill -> ["atribut terlarang di <path>: fill (hanya fill=\"none\" yang boleh)","meta tidak ditemukan: ..."]
+bad-text -> ["elemen tidak diizinkan: <text> (dilarang)","meta tidak ditemukan: ..."]
+bad-script -> ["elemen tidak diizinkan: <script> (dilarang)","meta tidak ditemukan: ..."]
+bad-defs -> ["elemen tidak diizinkan: <defs> (dilarang)","meta tidak ditemukan: ..."]
+bad-eye-range -> ["data-eye di luar area aman [2,22]: \"12,23\"","meta tidak ditemukan: ..."]
+bad-eye-format -> ["data-eye harus dua angka \"x,y\", ditemukan \"12\"","meta tidak ditemukan: ..."]
+bad-role -> ["data-role tidak valid di <path>: \"decor\" (hanya body|detail)","meta tidak ditemukan: ..."]
+bad-root-attr -> ["atribut root tidak diizinkan: version","meta tidak ditemukan: ..."]
+bad-root-fill -> ["fill harus \"none\", ditemukan \"red\"","meta tidak ditemukan: ..."]
+bad-root-transform -> ["atribut terlarang di root: transform","meta tidak ditemukan: ..."]
+bad-circle-out -> ["<circle> cx-r=1.5 di luar area aman [2,22]","<circle> cx+r=22.5 di luar area aman [2,22]","<circle> cy-r=1.5 di luar area aman [2,22]","<circle> cy+r=22.5 di luar area aman [2,22]","meta tidak ditemukan: ..."]
+bad-malformed -> ["SVG tidak bisa diparse: tag penutup </svg> tidak cocok dengan <path> (posisi 107)","meta tidak ditemukan: ..."]
+bad-multi-root -> ["SVG tidak bisa diparse: lebih dari satu elemen root (posisi 403)","meta tidak ditemukan: ..."]
+bad-no-shapes -> ["jumlah elemen bentuk 0 (minimal 1 elemen bentuk)","tidak ada elemen bentuk dengan data-role=\"body\"","meta tidak ditemukan: ..."]
+few-keywords -> ["master tidak ditemukan: fixtures/bad/few-keywords.svg","keywords.id butuh minimal 2 kata kunci unik non-kosong (ditemukan 1)"]
+dup-keywords -> ["master tidak ditemukan: fixtures/bad/dup-keywords.svg","keywords.en mengandung duplikat: \"house\"","keywords.en butuh minimal 2 kata kunci unik non-kosong (ditemukan 1)"]
+empty-keyword -> ["master tidak ditemukan: fixtures/bad/empty-keyword.svg","keywords.id mengandung string kosong/bukan string","keywords.id butuh minimal 2 kata kunci unik non-kosong (ditemukan 1)"]
+bad-category -> ["master tidak ditemukan: fixtures/bad/bad-category.svg","category tidak dikenal: \"misc\" (harus salah satu dari 24 kategori 12-Katalog-2000.md)"]
+bad-batch -> ["master tidak ditemukan: fixtures/bad/bad-batch.svg","batch harus bilangan bulat positif, ditemukan 0"]
+bad-name -> ["master tidak ditemukan: fixtures/bad/bad-name.svg","name bukan kebab-case: \"Home Icon\"","name \"Home Icon\" tidak sama dengan nama berkas \"bad-name\""]
+mismatch-name -> ["master tidak ditemukan: fixtures/bad/mismatch-name.svg","name \"rumah\" tidak sama dengan nama berkas \"mismatch-name\""]
+bad-json -> ["master tidak ditemukan: fixtures/bad/bad-json.svg","meta JSON tidak valid: Expected double-quoted property name in JSON at position 47 (line 2 column 1)"]
+not-object -> ["master tidak ditemukan: fixtures/bad/not-object.svg","meta harus objek JSON"]
+
+## 4. Direktori kosong -> exit 0, build/validate.json = {"passed":[],"failed":{}}
+
+$ e=$(mktemp -d); ew=$(cygpath -m "$e"); mkdir "$e/m" "$e/e"; node scripts/validate.mjs --master "$ew/m" --meta "$ew/e" --out "$w/validate-empty.json"; echo "exit=$?"; cat "$tmp/validate-empty.json"
+{"total":0,"passed":0,"failed":0,"ok":true}
+exit=0
+{
+  "passed": [],
+  "failed": {}
+}
+
+## 5. Orphan master/meta (dibuktikan di tests, fixture sementara di OS temp)
+# - master tanpa meta  -> failed[name] berisi "meta tidak ditemukan: icons/meta/<name>.json"
+# - meta tanpa master  -> failed[name] berisi "master tidak ditemukan: icons/master/<name>.svg"
+# - master rusak + meta benar -> failed[name] berisi alasan SVG
+# Output nyata (tests/validate.test.mjs):
+$ node --test --test-name-pattern="validateAll|CLI" tests/validate.test.mjs
+✔ validateAll: direktori kosong atau tidak ada -> passed kosong, failed kosong (3.2227ms)
+✔ validateAll: pasangan valid lolos; master tanpa meta dan meta tanpa master dilaporkan (6.6758ms)
+✔ CLI: build/validate.json berisi {passed, failed}; stdout JSON; exit 1 bila gagal, 0 bila kosong (153.2002ms)
+✔ CLI: argumen tidak dikenal -> exit 2 (tidak crash diam-diam) (52.5157ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 319.7475

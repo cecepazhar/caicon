@@ -1,0 +1,7125 @@
+{
+  "part": 1,
+  "categories": [
+    {
+      "category": "navigation",
+      "quota": 80,
+      "icons": [
+        {
+          "name": "home",
+          "keywords": {
+            "id": [
+              "rumah",
+              "beranda"
+            ],
+            "en": [
+              "house",
+              "home",
+              "main"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "menu",
+          "keywords": {
+            "id": [
+              "menu",
+              "daftar"
+            ],
+            "en": [
+              "menu",
+              "hamburger"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "search",
+          "keywords": {
+            "id": [
+              "cari",
+              "pencarian"
+            ],
+            "en": [
+              "search",
+              "find"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "close",
+          "keywords": {
+            "id": [
+              "tutup",
+              "silang"
+            ],
+            "en": [
+              "close",
+              "dismiss"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "more",
+          "keywords": {
+            "id": [
+              "lainnya",
+              "opsi"
+            ],
+            "en": [
+              "more",
+              "options"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "more-horizontal",
+          "keywords": {
+            "id": [
+              "lainnya",
+              "horizontal"
+            ],
+            "en": [
+              "more",
+              "horizontal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "more-vertical",
+          "keywords": {
+            "id": [
+              "lainnya",
+              "vertikal"
+            ],
+            "en": [
+              "more",
+              "vertical"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "close-circle",
+          "keywords": {
+            "id": [
+              "tutup",
+              "lingkaran"
+            ],
+            "en": [
+              "close",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "close-square",
+          "keywords": {
+            "id": [
+              "tutup",
+              "kotak"
+            ],
+            "en": [
+              "close",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tile-grid",
+          "keywords": {
+            "id": [
+              "ubin",
+              "kisi"
+            ],
+            "en": [
+              "tile",
+              "grid"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "grid-2",
+          "keywords": {
+            "id": [
+              "kisi",
+              "dua"
+            ],
+            "en": [
+              "grid",
+              "two"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "grid-3",
+          "keywords": {
+            "id": [
+              "kisi",
+              "tiga"
+            ],
+            "en": [
+              "grid",
+              "three"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "list-view",
+          "keywords": {
+            "id": [
+              "daftar",
+              "tampilan"
+            ],
+            "en": [
+              "list",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "list-bullet",
+          "keywords": {
+            "id": [
+              "daftar",
+              "peluru"
+            ],
+            "en": [
+              "list",
+              "bullet"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "list-numbered",
+          "keywords": {
+            "id": [
+              "daftar",
+              "nomor"
+            ],
+            "en": [
+              "list",
+              "numbered"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "checklist",
+          "keywords": {
+            "id": [
+              "daftar-periksa",
+              "centang"
+            ],
+            "en": [
+              "checklist",
+              "todo"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "layout",
+          "keywords": {
+            "id": [
+              "tata-letak",
+              "susunan"
+            ],
+            "en": [
+              "layout",
+              "arrangement"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "layout-grid",
+          "keywords": {
+            "id": [
+              "tata-letak",
+              "kisi"
+            ],
+            "en": [
+              "layout",
+              "grid"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "layout-list",
+          "keywords": {
+            "id": [
+              "tata-letak",
+              "daftar"
+            ],
+            "en": [
+              "layout",
+              "list"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "layout-columns",
+          "keywords": {
+            "id": [
+              "tata-letak",
+              "kolom"
+            ],
+            "en": [
+              "layout",
+              "columns"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "layout-rows",
+          "keywords": {
+            "id": [
+              "tata-letak",
+              "baris"
+            ],
+            "en": [
+              "layout",
+              "rows"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "layout-dashboard",
+          "keywords": {
+            "id": [
+              "tata-letak",
+              "dasbor"
+            ],
+            "en": [
+              "layout",
+              "dashboard"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "layout-sidebar",
+          "keywords": {
+            "id": [
+              "tata-letak",
+              "samping"
+            ],
+            "en": [
+              "layout",
+              "sidebar"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "dashboard-view",
+          "keywords": {
+            "id": [
+              "dasbor",
+              "tampilan"
+            ],
+            "en": [
+              "dashboard",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sidebar",
+          "keywords": {
+            "id": [
+              "samping",
+              "panel-samping"
+            ],
+            "en": [
+              "sidebar",
+              "side-panel"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sidebar-left",
+          "keywords": {
+            "id": [
+              "samping",
+              "kiri"
+            ],
+            "en": [
+              "sidebar",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sidebar-right",
+          "keywords": {
+            "id": [
+              "samping",
+              "kanan"
+            ],
+            "en": [
+              "sidebar",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sidebar-open",
+          "keywords": {
+            "id": [
+              "samping",
+              "buka"
+            ],
+            "en": [
+              "sidebar",
+              "open"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sidebar-close",
+          "keywords": {
+            "id": [
+              "samping",
+              "tutup"
+            ],
+            "en": [
+              "sidebar",
+              "close"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "panel-left",
+          "keywords": {
+            "id": [
+              "panel",
+              "kiri"
+            ],
+            "en": [
+              "panel",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "panel-right",
+          "keywords": {
+            "id": [
+              "panel",
+              "kanan"
+            ],
+            "en": [
+              "panel",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "panel-top",
+          "keywords": {
+            "id": [
+              "panel",
+              "atas"
+            ],
+            "en": [
+              "panel",
+              "top"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "panel-bottom",
+          "keywords": {
+            "id": [
+              "panel",
+              "bawah"
+            ],
+            "en": [
+              "panel",
+              "bottom"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "panel-left-open",
+          "keywords": {
+            "id": [
+              "panel",
+              "kiri",
+              "buka"
+            ],
+            "en": [
+              "panel",
+              "left",
+              "open"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "panel-left-close",
+          "keywords": {
+            "id": [
+              "panel",
+              "kiri",
+              "tutup"
+            ],
+            "en": [
+              "panel",
+              "left",
+              "close"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "panel-right-open",
+          "keywords": {
+            "id": [
+              "panel",
+              "kanan",
+              "buka"
+            ],
+            "en": [
+              "panel",
+              "right",
+              "open"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "panel-right-close",
+          "keywords": {
+            "id": [
+              "panel",
+              "kanan",
+              "tutup"
+            ],
+            "en": [
+              "panel",
+              "right",
+              "close"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "window-frame",
+          "keywords": {
+            "id": [
+              "jendela",
+              "bingkai"
+            ],
+            "en": [
+              "window",
+              "frame"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "window-minimize",
+          "keywords": {
+            "id": [
+              "jendela",
+              "perkecil"
+            ],
+            "en": [
+              "window",
+              "minimize"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "window-maximize",
+          "keywords": {
+            "id": [
+              "jendela",
+              "perbesar"
+            ],
+            "en": [
+              "window",
+              "maximize"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "window-close",
+          "keywords": {
+            "id": [
+              "jendela",
+              "tutup"
+            ],
+            "en": [
+              "window",
+              "close"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "window-restore",
+          "keywords": {
+            "id": [
+              "jendela",
+              "pulihkan"
+            ],
+            "en": [
+              "window",
+              "restore"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tab",
+          "keywords": {
+            "id": [
+              "tab",
+              "judul"
+            ],
+            "en": [
+              "tab",
+              "header"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tabs",
+          "keywords": {
+            "id": [
+              "tab",
+              "banyak"
+            ],
+            "en": [
+              "tabs",
+              "multiple"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tab-close",
+          "keywords": {
+            "id": [
+              "tab",
+              "tutup"
+            ],
+            "en": [
+              "tab",
+              "close"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tab-new",
+          "keywords": {
+            "id": [
+              "tab",
+              "baru"
+            ],
+            "en": [
+              "tab",
+              "new"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "expand",
+          "keywords": {
+            "id": [
+              "perluas",
+              "lebarkan"
+            ],
+            "en": [
+              "expand",
+              "enlarge"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "collapse",
+          "keywords": {
+            "id": [
+              "ciutkan",
+              "lipat"
+            ],
+            "en": [
+              "collapse",
+              "shrink"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "expand-all",
+          "keywords": {
+            "id": [
+              "perluas",
+              "semua"
+            ],
+            "en": [
+              "expand",
+              "all"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "collapse-all",
+          "keywords": {
+            "id": [
+              "ciutkan",
+              "semua"
+            ],
+            "en": [
+              "collapse",
+              "all"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "enter-fullscreen",
+          "keywords": {
+            "id": [
+              "masuk",
+              "layar-penuh"
+            ],
+            "en": [
+              "enter",
+              "fullscreen"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "fullscreen-exit",
+          "keywords": {
+            "id": [
+              "layar-penuh",
+              "keluar"
+            ],
+            "en": [
+              "fullscreen",
+              "exit"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "zoom-in",
+          "keywords": {
+            "id": [
+              "zoom",
+              "masuk"
+            ],
+            "en": [
+              "zoom",
+              "in"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "zoom-out",
+          "keywords": {
+            "id": [
+              "zoom",
+              "keluar"
+            ],
+            "en": [
+              "zoom",
+              "out"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "zoom-reset",
+          "keywords": {
+            "id": [
+              "zoom",
+              "reset"
+            ],
+            "en": [
+              "zoom",
+              "reset"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "zoom-fit",
+          "keywords": {
+            "id": [
+              "zoom",
+              "sesuai"
+            ],
+            "en": [
+              "zoom",
+              "fit"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "back",
+          "keywords": {
+            "id": [
+              "kembali",
+              "mundur"
+            ],
+            "en": [
+              "back",
+              "previous"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "forward",
+          "keywords": {
+            "id": [
+              "maju",
+              "lanjut"
+            ],
+            "en": [
+              "forward",
+              "next"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "external-link",
+          "keywords": {
+            "id": [
+              "luar",
+              "tautan"
+            ],
+            "en": [
+              "external",
+              "link"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "compass-needle",
+          "keywords": {
+            "id": [
+              "kompas",
+              "jarum"
+            ],
+            "en": [
+              "compass",
+              "needle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "navigate",
+          "keywords": {
+            "id": [
+              "navigasi",
+              "arahkan"
+            ],
+            "en": [
+              "navigate",
+              "direction"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "breadcrumb",
+          "keywords": {
+            "id": [
+              "remah",
+              "jejak"
+            ],
+            "en": [
+              "breadcrumb",
+              "path"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "first-page",
+          "keywords": {
+            "id": [
+              "awal",
+              "halaman"
+            ],
+            "en": [
+              "first",
+              "page"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "last-page",
+          "keywords": {
+            "id": [
+              "akhir",
+              "halaman"
+            ],
+            "en": [
+              "last",
+              "page"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "prev-page",
+          "keywords": {
+            "id": [
+              "sebelum",
+              "halaman"
+            ],
+            "en": [
+              "previous",
+              "page"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "next-page",
+          "keywords": {
+            "id": [
+              "sesudah",
+              "halaman"
+            ],
+            "en": [
+              "next",
+              "page"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "launch",
+          "keywords": {
+            "id": [
+              "luncurkan",
+              "mulai"
+            ],
+            "en": [
+              "launch",
+              "start"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "scroll-top",
+          "keywords": {
+            "id": [
+              "gulir",
+              "atas"
+            ],
+            "en": [
+              "scroll",
+              "top"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "scroll-bottom",
+          "keywords": {
+            "id": [
+              "gulir",
+              "bawah"
+            ],
+            "en": [
+              "scroll",
+              "bottom"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "split-view",
+          "keywords": {
+            "id": [
+              "pisah",
+              "tampilan"
+            ],
+            "en": [
+              "split",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "single-view",
+          "keywords": {
+            "id": [
+              "tunggal",
+              "tampilan"
+            ],
+            "en": [
+              "single",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "grid-view",
+          "keywords": {
+            "id": [
+              "kisi",
+              "tampilan"
+            ],
+            "en": [
+              "grid",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "gallery-view",
+          "keywords": {
+            "id": [
+              "galeri",
+              "tampilan"
+            ],
+            "en": [
+              "gallery",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "table-view",
+          "keywords": {
+            "id": [
+              "tabel",
+              "tampilan"
+            ],
+            "en": [
+              "table",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "card-view",
+          "keywords": {
+            "id": [
+              "kartu",
+              "tampilan"
+            ],
+            "en": [
+              "card",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "compact-view",
+          "keywords": {
+            "id": [
+              "padat",
+              "tampilan"
+            ],
+            "en": [
+              "compact",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "menu-open",
+          "keywords": {
+            "id": [
+              "menu",
+              "buka"
+            ],
+            "en": [
+              "menu",
+              "open"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "menu-close",
+          "keywords": {
+            "id": [
+              "menu",
+              "tutup"
+            ],
+            "en": [
+              "menu",
+              "close"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "cursor",
+          "keywords": {
+            "id": [
+              "kursor",
+              "penunjuk"
+            ],
+            "en": [
+              "cursor",
+              "pointer"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "hand-pointer",
+          "keywords": {
+            "id": [
+              "tangan",
+              "penunjuk"
+            ],
+            "en": [
+              "hand",
+              "pointer"
+            ]
+          },
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "category": "arrows",
+      "quota": 140,
+      "icons": [
+        {
+          "name": "arrow-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri"
+            ],
+            "en": [
+              "arrow",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan"
+            ],
+            "en": [
+              "arrow",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas"
+            ],
+            "en": [
+              "arrow",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down",
+          "keywords": {
+            "id": [
+              "panah",
+              "bawah"
+            ],
+            "en": [
+              "arrow",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri-atas"
+            ],
+            "en": [
+              "arrow",
+              "up-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan-atas"
+            ],
+            "en": [
+              "arrow",
+              "up-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri-bawah"
+            ],
+            "en": [
+              "arrow",
+              "down-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan-bawah"
+            ],
+            "en": [
+              "arrow",
+              "down-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-left-circle",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri",
+              "lingkaran"
+            ],
+            "en": [
+              "arrow",
+              "left",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-right-circle",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan",
+              "lingkaran"
+            ],
+            "en": [
+              "arrow",
+              "right",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-circle",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas",
+              "lingkaran"
+            ],
+            "en": [
+              "arrow",
+              "up",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-circle",
+          "keywords": {
+            "id": [
+              "panah",
+              "bawah",
+              "lingkaran"
+            ],
+            "en": [
+              "arrow",
+              "down",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-left-square",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri",
+              "kotak"
+            ],
+            "en": [
+              "arrow",
+              "left",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-right-square",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan",
+              "kotak"
+            ],
+            "en": [
+              "arrow",
+              "right",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-square",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas",
+              "kotak"
+            ],
+            "en": [
+              "arrow",
+              "up",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-square",
+          "keywords": {
+            "id": [
+              "panah",
+              "bawah",
+              "kotak"
+            ],
+            "en": [
+              "arrow",
+              "down",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-left-circle",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri-atas",
+              "lingkaran"
+            ],
+            "en": [
+              "arrow",
+              "up-left",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-right-circle",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan-atas",
+              "lingkaran"
+            ],
+            "en": [
+              "arrow",
+              "up-right",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-left-circle",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri-bawah",
+              "lingkaran"
+            ],
+            "en": [
+              "arrow",
+              "down-left",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-right-circle",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan-bawah",
+              "lingkaran"
+            ],
+            "en": [
+              "arrow",
+              "down-right",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-left-square",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri-atas",
+              "kotak"
+            ],
+            "en": [
+              "arrow",
+              "up-left",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-right-square",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan-atas",
+              "kotak"
+            ],
+            "en": [
+              "arrow",
+              "up-right",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-left-square",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri-bawah",
+              "kotak"
+            ],
+            "en": [
+              "arrow",
+              "down-left",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-right-square",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan-bawah",
+              "kotak"
+            ],
+            "en": [
+              "arrow",
+              "down-right",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "kiri"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "kanan"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-up",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "atas"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-down",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "bawah"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-up-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "kiri-atas"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "up-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-up-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "kanan-atas"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "up-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-down-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "kiri-bawah"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "down-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-down-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "kanan-bawah"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "down-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-left-dash",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "kiri",
+              "putus"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "left",
+              "dash"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-right-dash",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "kanan",
+              "putus"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "right",
+              "dash"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-up-dash",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "atas",
+              "putus"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "up",
+              "dash"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-big-down-dash",
+          "keywords": {
+            "id": [
+              "panah",
+              "besar",
+              "bawah",
+              "putus"
+            ],
+            "en": [
+              "arrow",
+              "big",
+              "down",
+              "dash"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-long-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "panjang",
+              "kiri"
+            ],
+            "en": [
+              "arrow",
+              "long",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-long-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "panjang",
+              "kanan"
+            ],
+            "en": [
+              "arrow",
+              "long",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-long-up",
+          "keywords": {
+            "id": [
+              "panah",
+              "panjang",
+              "atas"
+            ],
+            "en": [
+              "arrow",
+              "long",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-long-down",
+          "keywords": {
+            "id": [
+              "panah",
+              "panjang",
+              "bawah"
+            ],
+            "en": [
+              "arrow",
+              "long",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-long-up-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "panjang",
+              "kiri-atas"
+            ],
+            "en": [
+              "arrow",
+              "long",
+              "up-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-long-up-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "panjang",
+              "kanan-atas"
+            ],
+            "en": [
+              "arrow",
+              "long",
+              "up-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-long-down-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "panjang",
+              "kiri-bawah"
+            ],
+            "en": [
+              "arrow",
+              "long",
+              "down-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-long-down-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "panjang",
+              "kanan-bawah"
+            ],
+            "en": [
+              "arrow",
+              "long",
+              "down-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-narrow-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "sempit",
+              "kiri"
+            ],
+            "en": [
+              "arrow",
+              "narrow",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-narrow-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "sempit",
+              "kanan"
+            ],
+            "en": [
+              "arrow",
+              "narrow",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-narrow-up",
+          "keywords": {
+            "id": [
+              "panah",
+              "sempit",
+              "atas"
+            ],
+            "en": [
+              "arrow",
+              "narrow",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-narrow-down",
+          "keywords": {
+            "id": [
+              "panah",
+              "sempit",
+              "bawah"
+            ],
+            "en": [
+              "arrow",
+              "narrow",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-narrow-up-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "sempit",
+              "kiri-atas"
+            ],
+            "en": [
+              "arrow",
+              "narrow",
+              "up-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-narrow-up-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "sempit",
+              "kanan-atas"
+            ],
+            "en": [
+              "arrow",
+              "narrow",
+              "up-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-narrow-down-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "sempit",
+              "kiri-bawah"
+            ],
+            "en": [
+              "arrow",
+              "narrow",
+              "down-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-narrow-down-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "sempit",
+              "kanan-bawah"
+            ],
+            "en": [
+              "arrow",
+              "narrow",
+              "down-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-to-line",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas",
+              "ke-garis"
+            ],
+            "en": [
+              "arrow",
+              "up",
+              "to-line"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-to-line",
+          "keywords": {
+            "id": [
+              "panah",
+              "bawah",
+              "ke-garis"
+            ],
+            "en": [
+              "arrow",
+              "down",
+              "to-line"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-left-to-line",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri",
+              "ke-garis"
+            ],
+            "en": [
+              "arrow",
+              "left",
+              "to-line"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-right-to-line",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan",
+              "ke-garis"
+            ],
+            "en": [
+              "arrow",
+              "right",
+              "to-line"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-from-line",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas",
+              "dari-garis"
+            ],
+            "en": [
+              "arrow",
+              "up",
+              "from-line"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-from-line",
+          "keywords": {
+            "id": [
+              "panah",
+              "bawah",
+              "dari-garis"
+            ],
+            "en": [
+              "arrow",
+              "down",
+              "from-line"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-left-from-line",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri",
+              "dari-garis"
+            ],
+            "en": [
+              "arrow",
+              "left",
+              "from-line"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-right-from-line",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan",
+              "dari-garis"
+            ],
+            "en": [
+              "arrow",
+              "right",
+              "from-line"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-dashed",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas",
+              "putus-putus"
+            ],
+            "en": [
+              "arrow",
+              "up",
+              "dashed"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-dashed",
+          "keywords": {
+            "id": [
+              "panah",
+              "bawah",
+              "putus-putus"
+            ],
+            "en": [
+              "arrow",
+              "down",
+              "dashed"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-left-dashed",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri",
+              "putus-putus"
+            ],
+            "en": [
+              "arrow",
+              "left",
+              "dashed"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-right-dashed",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan",
+              "putus-putus"
+            ],
+            "en": [
+              "arrow",
+              "right",
+              "dashed"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-left-tail",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri",
+              "ekor"
+            ],
+            "en": [
+              "arrow",
+              "left",
+              "tail"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-right-tail",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan",
+              "ekor"
+            ],
+            "en": [
+              "arrow",
+              "right",
+              "tail"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-tail",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas",
+              "ekor"
+            ],
+            "en": [
+              "arrow",
+              "up",
+              "tail"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-down-tail",
+          "keywords": {
+            "id": [
+              "panah",
+              "bawah",
+              "ekor"
+            ],
+            "en": [
+              "arrow",
+              "down",
+              "tail"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-left-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri-kanan"
+            ],
+            "en": [
+              "arrow",
+              "left-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-up-down",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas-bawah"
+            ],
+            "en": [
+              "arrow",
+              "up-down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-loop-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "putar",
+              "kiri"
+            ],
+            "en": [
+              "arrow",
+              "loop",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-loop-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "putar",
+              "kanan"
+            ],
+            "en": [
+              "arrow",
+              "loop",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-loop-up",
+          "keywords": {
+            "id": [
+              "panah",
+              "putar",
+              "atas"
+            ],
+            "en": [
+              "arrow",
+              "loop",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-loop-down",
+          "keywords": {
+            "id": [
+              "panah",
+              "putar",
+              "bawah"
+            ],
+            "en": [
+              "arrow",
+              "loop",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-merge",
+          "keywords": {
+            "id": [
+              "panah",
+              "gabung"
+            ],
+            "en": [
+              "arrow",
+              "merge"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-split",
+          "keywords": {
+            "id": [
+              "panah",
+              "pisah"
+            ],
+            "en": [
+              "arrow",
+              "split"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-curve-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "lengkung",
+              "kiri"
+            ],
+            "en": [
+              "arrow",
+              "curve",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-curve-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "lengkung",
+              "kanan"
+            ],
+            "en": [
+              "arrow",
+              "curve",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-turn-up",
+          "keywords": {
+            "id": [
+              "panah",
+              "belok",
+              "atas"
+            ],
+            "en": [
+              "arrow",
+              "turn",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-turn-down",
+          "keywords": {
+            "id": [
+              "panah",
+              "belok",
+              "bawah"
+            ],
+            "en": [
+              "arrow",
+              "turn",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-turn-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "belok",
+              "kiri"
+            ],
+            "en": [
+              "arrow",
+              "turn",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrow-turn-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "belok",
+              "kanan"
+            ],
+            "en": [
+              "arrow",
+              "turn",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "u-turn-left",
+          "keywords": {
+            "id": [
+              "putar-balik",
+              "kiri"
+            ],
+            "en": [
+              "u-turn",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "u-turn-right",
+          "keywords": {
+            "id": [
+              "putar-balik",
+              "kanan"
+            ],
+            "en": [
+              "u-turn",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "u-turn-up",
+          "keywords": {
+            "id": [
+              "putar-balik",
+              "atas"
+            ],
+            "en": [
+              "u-turn",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "u-turn-down",
+          "keywords": {
+            "id": [
+              "putar-balik",
+              "bawah"
+            ],
+            "en": [
+              "u-turn",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "corner-up-left",
+          "keywords": {
+            "id": [
+              "sudut",
+              "kiri-atas"
+            ],
+            "en": [
+              "corner",
+              "up-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "corner-up-right",
+          "keywords": {
+            "id": [
+              "sudut",
+              "kanan-atas"
+            ],
+            "en": [
+              "corner",
+              "up-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "corner-down-left",
+          "keywords": {
+            "id": [
+              "sudut",
+              "kiri-bawah"
+            ],
+            "en": [
+              "corner",
+              "down-left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "corner-down-right",
+          "keywords": {
+            "id": [
+              "sudut",
+              "kanan-bawah"
+            ],
+            "en": [
+              "corner",
+              "down-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "corner-left-up",
+          "keywords": {
+            "id": [
+              "sudut",
+              "kiri",
+              "atas"
+            ],
+            "en": [
+              "corner",
+              "left",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "corner-left-down",
+          "keywords": {
+            "id": [
+              "sudut",
+              "kiri",
+              "bawah"
+            ],
+            "en": [
+              "corner",
+              "left",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "corner-right-up",
+          "keywords": {
+            "id": [
+              "sudut",
+              "kanan",
+              "atas"
+            ],
+            "en": [
+              "corner",
+              "right",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "corner-right-down",
+          "keywords": {
+            "id": [
+              "sudut",
+              "kanan",
+              "bawah"
+            ],
+            "en": [
+              "corner",
+              "right",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-left",
+          "keywords": {
+            "id": [
+              "siku",
+              "kiri"
+            ],
+            "en": [
+              "chevron",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-right",
+          "keywords": {
+            "id": [
+              "siku",
+              "kanan"
+            ],
+            "en": [
+              "chevron",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-up",
+          "keywords": {
+            "id": [
+              "siku",
+              "atas"
+            ],
+            "en": [
+              "chevron",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-down",
+          "keywords": {
+            "id": [
+              "siku",
+              "bawah"
+            ],
+            "en": [
+              "chevron",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-double-left",
+          "keywords": {
+            "id": [
+              "siku",
+              "ganda",
+              "kiri"
+            ],
+            "en": [
+              "chevron",
+              "double",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-double-right",
+          "keywords": {
+            "id": [
+              "siku",
+              "ganda",
+              "kanan"
+            ],
+            "en": [
+              "chevron",
+              "double",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-double-up",
+          "keywords": {
+            "id": [
+              "siku",
+              "ganda",
+              "atas"
+            ],
+            "en": [
+              "chevron",
+              "double",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-double-down",
+          "keywords": {
+            "id": [
+              "siku",
+              "ganda",
+              "bawah"
+            ],
+            "en": [
+              "chevron",
+              "double",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-left-circle",
+          "keywords": {
+            "id": [
+              "siku",
+              "kiri",
+              "lingkaran"
+            ],
+            "en": [
+              "chevron",
+              "left",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-right-circle",
+          "keywords": {
+            "id": [
+              "siku",
+              "kanan",
+              "lingkaran"
+            ],
+            "en": [
+              "chevron",
+              "right",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-up-circle",
+          "keywords": {
+            "id": [
+              "siku",
+              "atas",
+              "lingkaran"
+            ],
+            "en": [
+              "chevron",
+              "up",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-down-circle",
+          "keywords": {
+            "id": [
+              "siku",
+              "bawah",
+              "lingkaran"
+            ],
+            "en": [
+              "chevron",
+              "down",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-left-square",
+          "keywords": {
+            "id": [
+              "siku",
+              "kiri",
+              "kotak"
+            ],
+            "en": [
+              "chevron",
+              "left",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-right-square",
+          "keywords": {
+            "id": [
+              "siku",
+              "kanan",
+              "kotak"
+            ],
+            "en": [
+              "chevron",
+              "right",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-up-square",
+          "keywords": {
+            "id": [
+              "siku",
+              "atas",
+              "kotak"
+            ],
+            "en": [
+              "chevron",
+              "up",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-down-square",
+          "keywords": {
+            "id": [
+              "siku",
+              "bawah",
+              "kotak"
+            ],
+            "en": [
+              "chevron",
+              "down",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-left-right",
+          "keywords": {
+            "id": [
+              "siku",
+              "kiri-kanan"
+            ],
+            "en": [
+              "chevron",
+              "left-right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-up-down",
+          "keywords": {
+            "id": [
+              "siku",
+              "atas-bawah"
+            ],
+            "en": [
+              "chevron",
+              "up-down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-first",
+          "keywords": {
+            "id": [
+              "siku",
+              "awal"
+            ],
+            "en": [
+              "chevron",
+              "first"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "chevron-last",
+          "keywords": {
+            "id": [
+              "siku",
+              "akhir"
+            ],
+            "en": [
+              "chevron",
+              "last"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "caret-up",
+          "keywords": {
+            "id": [
+              "segitiga",
+              "atas"
+            ],
+            "en": [
+              "caret",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "caret-down",
+          "keywords": {
+            "id": [
+              "segitiga",
+              "bawah"
+            ],
+            "en": [
+              "caret",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "caret-left",
+          "keywords": {
+            "id": [
+              "segitiga",
+              "kiri"
+            ],
+            "en": [
+              "caret",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "caret-right",
+          "keywords": {
+            "id": [
+              "segitiga",
+              "kanan"
+            ],
+            "en": [
+              "caret",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-up",
+          "keywords": {
+            "id": [
+              "panah",
+              "atas"
+            ],
+            "en": [
+              "arrows",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-down",
+          "keywords": {
+            "id": [
+              "panah",
+              "bawah"
+            ],
+            "en": [
+              "arrows",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-left",
+          "keywords": {
+            "id": [
+              "panah",
+              "kiri"
+            ],
+            "en": [
+              "arrows",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-right",
+          "keywords": {
+            "id": [
+              "panah",
+              "kanan"
+            ],
+            "en": [
+              "arrows",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-in",
+          "keywords": {
+            "id": [
+              "panah",
+              "masuk"
+            ],
+            "en": [
+              "arrows",
+              "in"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-out",
+          "keywords": {
+            "id": [
+              "panah",
+              "keluar"
+            ],
+            "en": [
+              "arrows",
+              "out"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-maximize",
+          "keywords": {
+            "id": [
+              "panah",
+              "perbesar"
+            ],
+            "en": [
+              "arrows",
+              "maximize"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-minimize",
+          "keywords": {
+            "id": [
+              "panah",
+              "perkecil"
+            ],
+            "en": [
+              "arrows",
+              "minimize"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-cross",
+          "keywords": {
+            "id": [
+              "panah",
+              "silang"
+            ],
+            "en": [
+              "arrows",
+              "cross"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-exchange",
+          "keywords": {
+            "id": [
+              "panah",
+              "tukar"
+            ],
+            "en": [
+              "arrows",
+              "exchange"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-horizontal",
+          "keywords": {
+            "id": [
+              "panah",
+              "horizontal"
+            ],
+            "en": [
+              "arrows",
+              "horizontal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-vertical",
+          "keywords": {
+            "id": [
+              "panah",
+              "vertikal"
+            ],
+            "en": [
+              "arrows",
+              "vertical"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrows-diagonal",
+          "keywords": {
+            "id": [
+              "panah",
+              "diagonal"
+            ],
+            "en": [
+              "arrows",
+              "diagonal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "move",
+          "keywords": {
+            "id": [
+              "geser",
+              "pindah"
+            ],
+            "en": [
+              "move",
+              "drag"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "move-horizontal",
+          "keywords": {
+            "id": [
+              "geser",
+              "horizontal"
+            ],
+            "en": [
+              "move",
+              "horizontal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "move-vertical",
+          "keywords": {
+            "id": [
+              "geser",
+              "vertikal"
+            ],
+            "en": [
+              "move",
+              "vertical"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "move-diagonal",
+          "keywords": {
+            "id": [
+              "geser",
+              "diagonal"
+            ],
+            "en": [
+              "move",
+              "diagonal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "resize-horizontal",
+          "keywords": {
+            "id": [
+              "ubah-ukuran",
+              "horizontal"
+            ],
+            "en": [
+              "resize",
+              "horizontal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "resize-vertical",
+          "keywords": {
+            "id": [
+              "ubah-ukuran",
+              "vertikal"
+            ],
+            "en": [
+              "resize",
+              "vertical"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "resize-diagonal",
+          "keywords": {
+            "id": [
+              "ubah-ukuran",
+              "diagonal"
+            ],
+            "en": [
+              "resize",
+              "diagonal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "swap-horizontal",
+          "keywords": {
+            "id": [
+              "tukar",
+              "horizontal"
+            ],
+            "en": [
+              "swap",
+              "horizontal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "swap-vertical",
+          "keywords": {
+            "id": [
+              "tukar",
+              "vertikal"
+            ],
+            "en": [
+              "swap",
+              "vertical"
+            ]
+          },
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "category": "actions",
+      "quota": 160,
+      "icons": [
+        {
+          "name": "plus",
+          "keywords": {
+            "id": [
+              "tambah",
+              "plus"
+            ],
+            "en": [
+              "plus",
+              "add"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "minus",
+          "keywords": {
+            "id": [
+              "kurang",
+              "minus"
+            ],
+            "en": [
+              "minus",
+              "subtract"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "edit",
+          "keywords": {
+            "id": [
+              "ubah",
+              "edit"
+            ],
+            "en": [
+              "edit",
+              "modify"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "trash",
+          "keywords": {
+            "id": [
+              "sampah",
+              "hapus"
+            ],
+            "en": [
+              "trash",
+              "delete"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "save",
+          "keywords": {
+            "id": [
+              "simpan",
+              "rekam"
+            ],
+            "en": [
+              "save",
+              "store"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "copy",
+          "keywords": {
+            "id": [
+              "salin",
+              "salinan"
+            ],
+            "en": [
+              "copy",
+              "duplicate"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "download",
+          "keywords": {
+            "id": [
+              "unduh",
+              "unduhan"
+            ],
+            "en": [
+              "download",
+              "fetch"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "upload",
+          "keywords": {
+            "id": [
+              "unggah",
+              "unggahan"
+            ],
+            "en": [
+              "upload",
+              "push"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "share",
+          "keywords": {
+            "id": [
+              "bagikan",
+              "berbagi"
+            ],
+            "en": [
+              "share",
+              "send"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "refresh",
+          "keywords": {
+            "id": [
+              "muat-ulang",
+              "segarkan"
+            ],
+            "en": [
+              "refresh",
+              "reload"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "filter",
+          "keywords": {
+            "id": [
+              "saring",
+              "filter"
+            ],
+            "en": [
+              "filter",
+              "funnel"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sort",
+          "keywords": {
+            "id": [
+              "urutkan",
+              "sortir"
+            ],
+            "en": [
+              "sort",
+              "order"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "print",
+          "keywords": {
+            "id": [
+              "cetak",
+              "printer"
+            ],
+            "en": [
+              "print",
+              "printer"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "link",
+          "keywords": {
+            "id": [
+              "tautan",
+              "hubungkan"
+            ],
+            "en": [
+              "link",
+              "url"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "plus-circle",
+          "keywords": {
+            "id": [
+              "tambah",
+              "lingkaran"
+            ],
+            "en": [
+              "plus",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "minus-circle",
+          "keywords": {
+            "id": [
+              "kurang",
+              "lingkaran"
+            ],
+            "en": [
+              "minus",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "plus-square",
+          "keywords": {
+            "id": [
+              "tambah",
+              "kotak"
+            ],
+            "en": [
+              "plus",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "minus-square",
+          "keywords": {
+            "id": [
+              "kurang",
+              "kotak"
+            ],
+            "en": [
+              "minus",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clipboard",
+          "keywords": {
+            "id": [
+              "papan-klip",
+              "klip"
+            ],
+            "en": [
+              "clipboard",
+              "board"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clipboard-check",
+          "keywords": {
+            "id": [
+              "papan-klip",
+              "centang"
+            ],
+            "en": [
+              "clipboard",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clipboard-copy",
+          "keywords": {
+            "id": [
+              "papan-klip",
+              "salin"
+            ],
+            "en": [
+              "clipboard",
+              "copy"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clipboard-paste",
+          "keywords": {
+            "id": [
+              "papan-klip",
+              "tempel"
+            ],
+            "en": [
+              "clipboard",
+              "paste"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clipboard-list",
+          "keywords": {
+            "id": [
+              "papan-klip",
+              "daftar"
+            ],
+            "en": [
+              "clipboard",
+              "list"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clipboard-x",
+          "keywords": {
+            "id": [
+              "papan-klip",
+              "silang"
+            ],
+            "en": [
+              "clipboard",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clipboard-plus",
+          "keywords": {
+            "id": [
+              "papan-klip",
+              "tambah"
+            ],
+            "en": [
+              "clipboard",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clipboard-minus",
+          "keywords": {
+            "id": [
+              "papan-klip",
+              "kurang"
+            ],
+            "en": [
+              "clipboard",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "copy-check",
+          "keywords": {
+            "id": [
+              "salin",
+              "centang"
+            ],
+            "en": [
+              "copy",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "copy-plus",
+          "keywords": {
+            "id": [
+              "salin",
+              "tambah"
+            ],
+            "en": [
+              "copy",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "copy-minus",
+          "keywords": {
+            "id": [
+              "salin",
+              "kurang"
+            ],
+            "en": [
+              "copy",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "save-all",
+          "keywords": {
+            "id": [
+              "simpan",
+              "semua"
+            ],
+            "en": [
+              "save",
+              "all"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "save-as",
+          "keywords": {
+            "id": [
+              "simpan",
+              "sebagai"
+            ],
+            "en": [
+              "save",
+              "as"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "trash-open",
+          "keywords": {
+            "id": [
+              "sampah",
+              "buka"
+            ],
+            "en": [
+              "trash",
+              "open"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "trash-x",
+          "keywords": {
+            "id": [
+              "sampah",
+              "silang"
+            ],
+            "en": [
+              "trash",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "trash-restore",
+          "keywords": {
+            "id": [
+              "sampah",
+              "pulihkan"
+            ],
+            "en": [
+              "trash",
+              "restore"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "link-off",
+          "keywords": {
+            "id": [
+              "tautan",
+              "mati"
+            ],
+            "en": [
+              "link",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "link-plus",
+          "keywords": {
+            "id": [
+              "tautan",
+              "tambah"
+            ],
+            "en": [
+              "link",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "download-cloud",
+          "keywords": {
+            "id": [
+              "unduh",
+              "awan"
+            ],
+            "en": [
+              "download",
+              "cloud"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "upload-cloud",
+          "keywords": {
+            "id": [
+              "unggah",
+              "awan"
+            ],
+            "en": [
+              "upload",
+              "cloud"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "import-data",
+          "keywords": {
+            "id": [
+              "impor",
+              "data"
+            ],
+            "en": [
+              "import",
+              "data"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "export-data",
+          "keywords": {
+            "id": [
+              "ekspor",
+              "data"
+            ],
+            "en": [
+              "export",
+              "data"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sync",
+          "keywords": {
+            "id": [
+              "sinkron",
+              "selaraskan"
+            ],
+            "en": [
+              "sync",
+              "synchronize"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sync-off",
+          "keywords": {
+            "id": [
+              "sinkron",
+              "mati"
+            ],
+            "en": [
+              "sync",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "reset",
+          "keywords": {
+            "id": [
+              "reset",
+              "atur-ulang"
+            ],
+            "en": [
+              "reset",
+              "restore-defaults"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "rotate-left",
+          "keywords": {
+            "id": [
+              "putar",
+              "kiri"
+            ],
+            "en": [
+              "rotate",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "rotate-right",
+          "keywords": {
+            "id": [
+              "putar",
+              "kanan"
+            ],
+            "en": [
+              "rotate",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "flip-horizontal",
+          "keywords": {
+            "id": [
+              "balik",
+              "horizontal"
+            ],
+            "en": [
+              "flip",
+              "horizontal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "flip-vertical",
+          "keywords": {
+            "id": [
+              "balik",
+              "vertikal"
+            ],
+            "en": [
+              "flip",
+              "vertical"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "filter-plus",
+          "keywords": {
+            "id": [
+              "saring",
+              "tambah"
+            ],
+            "en": [
+              "filter",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "filter-x",
+          "keywords": {
+            "id": [
+              "saring",
+              "silang"
+            ],
+            "en": [
+              "filter",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "filter-off",
+          "keywords": {
+            "id": [
+              "saring",
+              "mati"
+            ],
+            "en": [
+              "filter",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "filter-check",
+          "keywords": {
+            "id": [
+              "saring",
+              "centang"
+            ],
+            "en": [
+              "filter",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sort-asc",
+          "keywords": {
+            "id": [
+              "urutkan",
+              "naik"
+            ],
+            "en": [
+              "sort",
+              "ascending"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sort-desc",
+          "keywords": {
+            "id": [
+              "urutkan",
+              "turun"
+            ],
+            "en": [
+              "sort",
+              "descending"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sort-az",
+          "keywords": {
+            "id": [
+              "urutkan",
+              "abjad"
+            ],
+            "en": [
+              "sort",
+              "a-z"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sort-za",
+          "keywords": {
+            "id": [
+              "urutkan",
+              "abjad-balik"
+            ],
+            "en": [
+              "sort",
+              "z-a"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "undo",
+          "keywords": {
+            "id": [
+              "urungkan",
+              "kembali"
+            ],
+            "en": [
+              "undo",
+              "revert"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "redo",
+          "keywords": {
+            "id": [
+              "ulangi",
+              "maju"
+            ],
+            "en": [
+              "redo",
+              "repeat"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "scissors",
+          "keywords": {
+            "id": [
+              "gunting",
+              "potong"
+            ],
+            "en": [
+              "scissors",
+              "cut"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "duplicate",
+          "keywords": {
+            "id": [
+              "gandakan",
+              "duplikat"
+            ],
+            "en": [
+              "duplicate",
+              "clone"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "select",
+          "keywords": {
+            "id": [
+              "pilih",
+              "seleksi"
+            ],
+            "en": [
+              "select",
+              "choose"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "select-all",
+          "keywords": {
+            "id": [
+              "pilih",
+              "semua"
+            ],
+            "en": [
+              "select",
+              "all"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "deselect",
+          "keywords": {
+            "id": [
+              "batal-pilih",
+              "lepas-pilih"
+            ],
+            "en": [
+              "deselect",
+              "unselect"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sliders",
+          "keywords": {
+            "id": [
+              "penggeser",
+              "pengatur"
+            ],
+            "en": [
+              "sliders",
+              "controls"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sliders-horizontal",
+          "keywords": {
+            "id": [
+              "penggeser",
+              "horizontal"
+            ],
+            "en": [
+              "sliders",
+              "horizontal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "sliders-vertical",
+          "keywords": {
+            "id": [
+              "penggeser",
+              "vertikal"
+            ],
+            "en": [
+              "sliders",
+              "vertical"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "toggle-left",
+          "keywords": {
+            "id": [
+              "sakelar",
+              "kiri"
+            ],
+            "en": [
+              "toggle",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "toggle-right",
+          "keywords": {
+            "id": [
+              "sakelar",
+              "kanan"
+            ],
+            "en": [
+              "toggle",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bookmark",
+          "keywords": {
+            "id": [
+              "penanda",
+              "tanda"
+            ],
+            "en": [
+              "bookmark",
+              "favorite"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bookmark-plus",
+          "keywords": {
+            "id": [
+              "penanda",
+              "tambah"
+            ],
+            "en": [
+              "bookmark",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bookmark-minus",
+          "keywords": {
+            "id": [
+              "penanda",
+              "kurang"
+            ],
+            "en": [
+              "bookmark",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bookmark-check",
+          "keywords": {
+            "id": [
+              "penanda",
+              "centang"
+            ],
+            "en": [
+              "bookmark",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bookmark-x",
+          "keywords": {
+            "id": [
+              "penanda",
+              "silang"
+            ],
+            "en": [
+              "bookmark",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bookmark-off",
+          "keywords": {
+            "id": [
+              "penanda",
+              "mati"
+            ],
+            "en": [
+              "bookmark",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bookmark-edit",
+          "keywords": {
+            "id": [
+              "penanda",
+              "ubah"
+            ],
+            "en": [
+              "bookmark",
+              "edit"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "favorite-star",
+          "keywords": {
+            "id": [
+              "favorit",
+              "bintang"
+            ],
+            "en": [
+              "favorite",
+              "star"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "favorite-star-off",
+          "keywords": {
+            "id": [
+              "favorit",
+              "bintang",
+              "mati"
+            ],
+            "en": [
+              "favorite",
+              "star",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "favorite-star-half",
+          "keywords": {
+            "id": [
+              "favorit",
+              "bintang",
+              "setengah"
+            ],
+            "en": [
+              "favorite",
+              "star",
+              "half"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "flag-marker",
+          "keywords": {
+            "id": [
+              "bendera",
+              "penanda"
+            ],
+            "en": [
+              "flag",
+              "marker"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "flag-off",
+          "keywords": {
+            "id": [
+              "bendera",
+              "mati"
+            ],
+            "en": [
+              "flag",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "flag-plus",
+          "keywords": {
+            "id": [
+              "bendera",
+              "tambah"
+            ],
+            "en": [
+              "flag",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "flag-x",
+          "keywords": {
+            "id": [
+              "bendera",
+              "silang"
+            ],
+            "en": [
+              "flag",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "flag-check",
+          "keywords": {
+            "id": [
+              "bendera",
+              "centang"
+            ],
+            "en": [
+              "flag",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "flag-minus",
+          "keywords": {
+            "id": [
+              "bendera",
+              "kurang"
+            ],
+            "en": [
+              "flag",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tag-label",
+          "keywords": {
+            "id": [
+              "label",
+              "tanda"
+            ],
+            "en": [
+              "tag",
+              "label"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tag-label-plus",
+          "keywords": {
+            "id": [
+              "label",
+              "tanda",
+              "tambah"
+            ],
+            "en": [
+              "tag",
+              "label",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tag-label-x",
+          "keywords": {
+            "id": [
+              "label",
+              "tanda",
+              "silang"
+            ],
+            "en": [
+              "tag",
+              "label",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tag-label-off",
+          "keywords": {
+            "id": [
+              "label",
+              "tanda",
+              "mati"
+            ],
+            "en": [
+              "tag",
+              "label",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tag-label-check",
+          "keywords": {
+            "id": [
+              "label",
+              "tanda",
+              "centang"
+            ],
+            "en": [
+              "tag",
+              "label",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "tag-label-minus",
+          "keywords": {
+            "id": [
+              "label",
+              "tanda",
+              "kurang"
+            ],
+            "en": [
+              "tag",
+              "label",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "pushpin",
+          "keywords": {
+            "id": [
+              "jarum-pin",
+              "sematkan"
+            ],
+            "en": [
+              "pushpin",
+              "pin"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "unpin",
+          "keywords": {
+            "id": [
+              "lepas-pin",
+              "buka-semat"
+            ],
+            "en": [
+              "unpin",
+              "release"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "archive-tray",
+          "keywords": {
+            "id": [
+              "arsip",
+              "nampan"
+            ],
+            "en": [
+              "archive",
+              "tray"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "unarchive",
+          "keywords": {
+            "id": [
+              "buka-arsip",
+              "pulihkan"
+            ],
+            "en": [
+              "unarchive",
+              "restore"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "archive-x",
+          "keywords": {
+            "id": [
+              "arsip",
+              "silang"
+            ],
+            "en": [
+              "archive",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bring-to-front",
+          "keywords": {
+            "id": [
+              "bawa",
+              "ke",
+              "depan"
+            ],
+            "en": [
+              "bring",
+              "to",
+              "front"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "send-to-back",
+          "keywords": {
+            "id": [
+              "kirim",
+              "ke",
+              "belakang"
+            ],
+            "en": [
+              "send",
+              "to",
+              "back"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "bring-forward",
+          "keywords": {
+            "id": [
+              "bawa",
+              "maju"
+            ],
+            "en": [
+              "bring",
+              "forward"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "send-backward",
+          "keywords": {
+            "id": [
+              "kirim",
+              "belakang"
+            ],
+            "en": [
+              "send",
+              "backward"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "backup",
+          "keywords": {
+            "id": [
+              "cadangan",
+              "pencadangan"
+            ],
+            "en": [
+              "backup",
+              "copy"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "restore",
+          "keywords": {
+            "id": [
+              "pulihkan",
+              "pemulihan"
+            ],
+            "en": [
+              "restore",
+              "recover"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "distribute-horizontal",
+          "keywords": {
+            "id": [
+              "sebar",
+              "horizontal"
+            ],
+            "en": [
+              "distribute",
+              "horizontal"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "distribute-vertical",
+          "keywords": {
+            "id": [
+              "sebar",
+              "vertikal"
+            ],
+            "en": [
+              "distribute",
+              "vertical"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "group",
+          "keywords": {
+            "id": [
+              "kelompok",
+              "grup"
+            ],
+            "en": [
+              "group",
+              "cluster"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "ungroup",
+          "keywords": {
+            "id": [
+              "urai-kelompok",
+              "pisah-kelompok"
+            ],
+            "en": [
+              "ungroup",
+              "split-group"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "erase",
+          "keywords": {
+            "id": [
+              "hapus",
+              "bersihkan"
+            ],
+            "en": [
+              "erase",
+              "clear"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "focus-target",
+          "keywords": {
+            "id": [
+              "fokus",
+              "target"
+            ],
+            "en": [
+              "focus",
+              "target"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "drag-handle",
+          "keywords": {
+            "id": [
+              "seret",
+              "pegangan"
+            ],
+            "en": [
+              "drag",
+              "handle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "paperclip",
+          "keywords": {
+            "id": [
+              "klip-kertas",
+              "lampiran"
+            ],
+            "en": [
+              "paperclip",
+              "attach"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "paperclip-off",
+          "keywords": {
+            "id": [
+              "klip-kertas",
+              "mati"
+            ],
+            "en": [
+              "paperclip",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "rename",
+          "keywords": {
+            "id": [
+              "ganti-nama",
+              "nama-baru"
+            ],
+            "en": [
+              "rename",
+              "edit-name"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "replace",
+          "keywords": {
+            "id": [
+              "ganti",
+              "tukar"
+            ],
+            "en": [
+              "replace",
+              "swap"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "recycle",
+          "keywords": {
+            "id": [
+              "daur-ulang",
+              "pakai-ulang"
+            ],
+            "en": [
+              "recycle",
+              "reuse"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "edit-off",
+          "keywords": {
+            "id": [
+              "ubah",
+              "mati"
+            ],
+            "en": [
+              "edit",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "edit-circle",
+          "keywords": {
+            "id": [
+              "ubah",
+              "lingkaran"
+            ],
+            "en": [
+              "edit",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "edit-square",
+          "keywords": {
+            "id": [
+              "ubah",
+              "kotak"
+            ],
+            "en": [
+              "edit",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "click",
+          "keywords": {
+            "id": [
+              "klik",
+              "ketuk"
+            ],
+            "en": [
+              "click",
+              "tap"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "crop",
+          "keywords": {
+            "id": [
+              "potong",
+              "pangkas"
+            ],
+            "en": [
+              "crop",
+              "trim"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "copy-link",
+          "keywords": {
+            "id": [
+              "salin",
+              "tautan"
+            ],
+            "en": [
+              "copy",
+              "link"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "compress",
+          "keywords": {
+            "id": [
+              "mampatkan",
+              "kompres"
+            ],
+            "en": [
+              "compress",
+              "zip"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "extract",
+          "keywords": {
+            "id": [
+              "ekstrak",
+              "buka-arsip"
+            ],
+            "en": [
+              "extract",
+              "unzip"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "convert",
+          "keywords": {
+            "id": [
+              "konversi",
+              "ubah-format"
+            ],
+            "en": [
+              "convert",
+              "transform"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "compare",
+          "keywords": {
+            "id": [
+              "bandingkan",
+              "perbandingan"
+            ],
+            "en": [
+              "compare",
+              "diff"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "share-off",
+          "keywords": {
+            "id": [
+              "bagikan",
+              "mati"
+            ],
+            "en": [
+              "share",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "print-off",
+          "keywords": {
+            "id": [
+              "cetak",
+              "mati"
+            ],
+            "en": [
+              "print",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "submit",
+          "keywords": {
+            "id": [
+              "ajukan",
+              "kirim"
+            ],
+            "en": [
+              "submit",
+              "send"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "approve",
+          "keywords": {
+            "id": [
+              "setujui",
+              "sahkan"
+            ],
+            "en": [
+              "approve",
+              "accept"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "reject",
+          "keywords": {
+            "id": [
+              "tolak",
+              "batal"
+            ],
+            "en": [
+              "reject",
+              "decline"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "install",
+          "keywords": {
+            "id": [
+              "pasang",
+              "instal"
+            ],
+            "en": [
+              "install",
+              "setup"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "uninstall",
+          "keywords": {
+            "id": [
+              "copot",
+              "hapus-pasang"
+            ],
+            "en": [
+              "uninstall",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "update",
+          "keywords": {
+            "id": [
+              "perbarui",
+              "pembaruan"
+            ],
+            "en": [
+              "update",
+              "refresh"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "upgrade",
+          "keywords": {
+            "id": [
+              "tingkatkan",
+              "naik-versi"
+            ],
+            "en": [
+              "upgrade",
+              "level-up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "downgrade",
+          "keywords": {
+            "id": [
+              "turunkan",
+              "turun-versi"
+            ],
+            "en": [
+              "downgrade",
+              "level-down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "retry",
+          "keywords": {
+            "id": [
+              "coba-lagi",
+              "coba-ulang"
+            ],
+            "en": [
+              "retry",
+              "try-again"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "restart",
+          "keywords": {
+            "id": [
+              "mulai-ulang",
+              "nyalakan-ulang"
+            ],
+            "en": [
+              "restart",
+              "reboot"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "encrypt",
+          "keywords": {
+            "id": [
+              "enkripsi",
+              "sandikan"
+            ],
+            "en": [
+              "encrypt",
+              "lock"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "decrypt",
+          "keywords": {
+            "id": [
+              "dekripsi",
+              "buka-sandi"
+            ],
+            "en": [
+              "decrypt",
+              "unlock"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "magic-wand",
+          "keywords": {
+            "id": [
+              "ajaib",
+              "tongkat"
+            ],
+            "en": [
+              "magic",
+              "wand"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "move-up",
+          "keywords": {
+            "id": [
+              "geser",
+              "atas"
+            ],
+            "en": [
+              "move",
+              "up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "move-down",
+          "keywords": {
+            "id": [
+              "geser",
+              "bawah"
+            ],
+            "en": [
+              "move",
+              "down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "move-left",
+          "keywords": {
+            "id": [
+              "geser",
+              "kiri"
+            ],
+            "en": [
+              "move",
+              "left"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "move-right",
+          "keywords": {
+            "id": [
+              "geser",
+              "kanan"
+            ],
+            "en": [
+              "move",
+              "right"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "download-off",
+          "keywords": {
+            "id": [
+              "unduh",
+              "mati"
+            ],
+            "en": [
+              "download",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "upload-off",
+          "keywords": {
+            "id": [
+              "unggah",
+              "mati"
+            ],
+            "en": [
+              "upload",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "refresh-off",
+          "keywords": {
+            "id": [
+              "muat-ulang",
+              "mati"
+            ],
+            "en": [
+              "refresh",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "drag",
+          "keywords": {
+            "id": [
+              "seret",
+              "tarik"
+            ],
+            "en": [
+              "drag",
+              "pull"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "scan",
+          "keywords": {
+            "id": [
+              "pindai",
+              "pemindaian"
+            ],
+            "en": [
+              "scan",
+              "scanner"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "like",
+          "keywords": {
+            "id": [
+              "suka",
+              "senang"
+            ],
+            "en": [
+              "like",
+              "thumbs-up"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "dislike",
+          "keywords": {
+            "id": [
+              "tidak-suka",
+              "benci"
+            ],
+            "en": [
+              "dislike",
+              "thumbs-down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "autosave",
+          "keywords": {
+            "id": [
+              "otomatis",
+              "simpan"
+            ],
+            "en": [
+              "auto",
+              "save"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "quick-edit",
+          "keywords": {
+            "id": [
+              "cepat",
+              "ubah"
+            ],
+            "en": [
+              "quick",
+              "edit"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "save-draft",
+          "keywords": {
+            "id": [
+              "simpan",
+              "draf"
+            ],
+            "en": [
+              "save",
+              "draft"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "fold",
+          "keywords": {
+            "id": [
+              "lipat",
+              "lipatan"
+            ],
+            "en": [
+              "fold",
+              "collapse"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "unfold",
+          "keywords": {
+            "id": [
+              "buka-lipatan",
+              "lepas-lipat"
+            ],
+            "en": [
+              "unfold",
+              "expand"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "reorder",
+          "keywords": {
+            "id": [
+              "urut-ulang",
+              "susun-ulang"
+            ],
+            "en": [
+              "reorder",
+              "rearrange"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "arrange",
+          "keywords": {
+            "id": [
+              "tata",
+              "susun"
+            ],
+            "en": [
+              "arrange",
+              "organize"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "undo-all",
+          "keywords": {
+            "id": [
+              "urungkan",
+              "semua"
+            ],
+            "en": [
+              "undo",
+              "all"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "redo-all",
+          "keywords": {
+            "id": [
+              "ulangi",
+              "semua"
+            ],
+            "en": [
+              "redo",
+              "all"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "repair",
+          "keywords": {
+            "id": [
+              "perbaiki",
+              "perbaikan"
+            ],
+            "en": [
+              "repair",
+              "fix"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "multi-select",
+          "keywords": {
+            "id": [
+              "banyak",
+              "pilih"
+            ],
+            "en": [
+              "multi",
+              "select"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "clear-all",
+          "keywords": {
+            "id": [
+              "bersihkan",
+              "semua"
+            ],
+            "en": [
+              "clear",
+              "all"
+            ]
+          },
+          "aliases": []
+        }
+      ]
+    },
+    {
+      "category": "status-security",
+      "quota": 110,
+      "icons": [
+        {
+          "name": "check",
+          "keywords": {
+            "id": [
+              "centang",
+              "cek"
+            ],
+            "en": [
+              "check",
+              "tick"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "info",
+          "keywords": {
+            "id": [
+              "info",
+              "informasi"
+            ],
+            "en": [
+              "info",
+              "information"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "warning",
+          "keywords": {
+            "id": [
+              "peringatan",
+              "awas"
+            ],
+            "en": [
+              "warning",
+              "alert"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "error",
+          "keywords": {
+            "id": [
+              "galat",
+              "kesalahan"
+            ],
+            "en": [
+              "error",
+              "mistake"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "help",
+          "keywords": {
+            "id": [
+              "bantuan",
+              "tolong"
+            ],
+            "en": [
+              "help",
+              "question"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock",
+          "keywords": {
+            "id": [
+              "kunci",
+              "gembok"
+            ],
+            "en": [
+              "lock",
+              "padlock"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "unlock",
+          "keywords": {
+            "id": [
+              "buka-kunci",
+              "buka-gembok"
+            ],
+            "en": [
+              "unlock",
+              "unlocked"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "eye",
+          "keywords": {
+            "id": [
+              "lihat",
+              "mata"
+            ],
+            "en": [
+              "eye",
+              "view"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "check-circle",
+          "keywords": {
+            "id": [
+              "centang",
+              "lingkaran"
+            ],
+            "en": [
+              "check",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "check-square",
+          "keywords": {
+            "id": [
+              "centang",
+              "kotak"
+            ],
+            "en": [
+              "check",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "check-double",
+          "keywords": {
+            "id": [
+              "centang",
+              "ganda"
+            ],
+            "en": [
+              "check",
+              "double"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield",
+          "keywords": {
+            "id": [
+              "tameng",
+              "perisai"
+            ],
+            "en": [
+              "shield",
+              "protection"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-check",
+          "keywords": {
+            "id": [
+              "tameng",
+              "centang"
+            ],
+            "en": [
+              "shield",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-x",
+          "keywords": {
+            "id": [
+              "tameng",
+              "silang"
+            ],
+            "en": [
+              "shield",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-alert",
+          "keywords": {
+            "id": [
+              "tameng",
+              "waspada"
+            ],
+            "en": [
+              "shield",
+              "alert"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-ban",
+          "keywords": {
+            "id": [
+              "tameng",
+              "larang"
+            ],
+            "en": [
+              "shield",
+              "ban"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-plus",
+          "keywords": {
+            "id": [
+              "tameng",
+              "tambah"
+            ],
+            "en": [
+              "shield",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-minus",
+          "keywords": {
+            "id": [
+              "tameng",
+              "kurang"
+            ],
+            "en": [
+              "shield",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-off",
+          "keywords": {
+            "id": [
+              "tameng",
+              "mati"
+            ],
+            "en": [
+              "shield",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-lock",
+          "keywords": {
+            "id": [
+              "tameng",
+              "kunci"
+            ],
+            "en": [
+              "shield",
+              "lock"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-key",
+          "keywords": {
+            "id": [
+              "tameng",
+              "kunci"
+            ],
+            "en": [
+              "shield",
+              "key"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-question",
+          "keywords": {
+            "id": [
+              "tameng",
+              "tanya"
+            ],
+            "en": [
+              "shield",
+              "question"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-search",
+          "keywords": {
+            "id": [
+              "tameng",
+              "cari"
+            ],
+            "en": [
+              "shield",
+              "search"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-info",
+          "keywords": {
+            "id": [
+              "tameng",
+              "info"
+            ],
+            "en": [
+              "shield",
+              "info"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-star",
+          "keywords": {
+            "id": [
+              "tameng",
+              "bintang"
+            ],
+            "en": [
+              "shield",
+              "star"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-user",
+          "keywords": {
+            "id": [
+              "tameng",
+              "pengguna"
+            ],
+            "en": [
+              "shield",
+              "user"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-code",
+          "keywords": {
+            "id": [
+              "tameng",
+              "kode"
+            ],
+            "en": [
+              "shield",
+              "code"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "shield-heart",
+          "keywords": {
+            "id": [
+              "tameng",
+              "hati"
+            ],
+            "en": [
+              "shield",
+              "heart"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-check",
+          "keywords": {
+            "id": [
+              "kunci",
+              "centang"
+            ],
+            "en": [
+              "lock",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-x",
+          "keywords": {
+            "id": [
+              "kunci",
+              "silang"
+            ],
+            "en": [
+              "lock",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-plus",
+          "keywords": {
+            "id": [
+              "kunci",
+              "tambah"
+            ],
+            "en": [
+              "lock",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-minus",
+          "keywords": {
+            "id": [
+              "kunci",
+              "kurang"
+            ],
+            "en": [
+              "lock",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-question",
+          "keywords": {
+            "id": [
+              "kunci",
+              "tanya"
+            ],
+            "en": [
+              "lock",
+              "question"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-search",
+          "keywords": {
+            "id": [
+              "kunci",
+              "cari"
+            ],
+            "en": [
+              "lock",
+              "search"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-star",
+          "keywords": {
+            "id": [
+              "kunci",
+              "bintang"
+            ],
+            "en": [
+              "lock",
+              "star"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-heart",
+          "keywords": {
+            "id": [
+              "kunci",
+              "hati"
+            ],
+            "en": [
+              "lock",
+              "heart"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-code",
+          "keywords": {
+            "id": [
+              "kunci",
+              "kode"
+            ],
+            "en": [
+              "lock",
+              "code"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-keyhole",
+          "keywords": {
+            "id": [
+              "kunci",
+              "lubang-kunci"
+            ],
+            "en": [
+              "lock",
+              "keyhole"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-circle",
+          "keywords": {
+            "id": [
+              "kunci",
+              "lingkaran"
+            ],
+            "en": [
+              "lock",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-square",
+          "keywords": {
+            "id": [
+              "kunci",
+              "kotak"
+            ],
+            "en": [
+              "lock",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-pin",
+          "keywords": {
+            "id": [
+              "kunci",
+              "sematkan"
+            ],
+            "en": [
+              "lock",
+              "pin"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-alert",
+          "keywords": {
+            "id": [
+              "kunci",
+              "waspada"
+            ],
+            "en": [
+              "lock",
+              "alert"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "key",
+          "keywords": {
+            "id": [
+              "kunci",
+              "akses"
+            ],
+            "en": [
+              "key",
+              "access"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "keys",
+          "keywords": {
+            "id": [
+              "kunci",
+              "banyak"
+            ],
+            "en": [
+              "keys",
+              "keyring"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "master-key",
+          "keywords": {
+            "id": [
+              "utama",
+              "kunci"
+            ],
+            "en": [
+              "master",
+              "key"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "key-round",
+          "keywords": {
+            "id": [
+              "kunci",
+              "bulat"
+            ],
+            "en": [
+              "key",
+              "round"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "key-square",
+          "keywords": {
+            "id": [
+              "kunci",
+              "kotak"
+            ],
+            "en": [
+              "key",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "key-off",
+          "keywords": {
+            "id": [
+              "kunci",
+              "mati"
+            ],
+            "en": [
+              "key",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "key-plus",
+          "keywords": {
+            "id": [
+              "kunci",
+              "tambah"
+            ],
+            "en": [
+              "key",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "key-minus",
+          "keywords": {
+            "id": [
+              "kunci",
+              "kurang"
+            ],
+            "en": [
+              "key",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "key-x",
+          "keywords": {
+            "id": [
+              "kunci",
+              "silang"
+            ],
+            "en": [
+              "key",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "key-check",
+          "keywords": {
+            "id": [
+              "kunci",
+              "centang"
+            ],
+            "en": [
+              "key",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "access-badge",
+          "keywords": {
+            "id": [
+              "akses",
+              "lencana"
+            ],
+            "en": [
+              "access",
+              "badge"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "access-badge-check",
+          "keywords": {
+            "id": [
+              "akses",
+              "lencana",
+              "centang"
+            ],
+            "en": [
+              "access",
+              "badge",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "access-badge-x",
+          "keywords": {
+            "id": [
+              "akses",
+              "lencana",
+              "silang"
+            ],
+            "en": [
+              "access",
+              "badge",
+              "x",
+              "remove"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "access-badge-alert",
+          "keywords": {
+            "id": [
+              "akses",
+              "lencana",
+              "waspada"
+            ],
+            "en": [
+              "access",
+              "badge",
+              "alert"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "access-badge-info",
+          "keywords": {
+            "id": [
+              "akses",
+              "lencana",
+              "info"
+            ],
+            "en": [
+              "access",
+              "badge",
+              "info"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "access-badge-help",
+          "keywords": {
+            "id": [
+              "akses",
+              "lencana",
+              "bantuan"
+            ],
+            "en": [
+              "access",
+              "badge",
+              "help"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "access-badge-plus",
+          "keywords": {
+            "id": [
+              "akses",
+              "lencana",
+              "tambah"
+            ],
+            "en": [
+              "access",
+              "badge",
+              "plus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "access-badge-minus",
+          "keywords": {
+            "id": [
+              "akses",
+              "lencana",
+              "kurang"
+            ],
+            "en": [
+              "access",
+              "badge",
+              "minus"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "ban",
+          "keywords": {
+            "id": [
+              "larang",
+              "terlarang"
+            ],
+            "en": [
+              "ban",
+              "prohibit"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "verified",
+          "keywords": {
+            "id": [
+              "terverifikasi",
+              "resmi"
+            ],
+            "en": [
+              "verified",
+              "valid"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "unverified",
+          "keywords": {
+            "id": [
+              "belum-terverifikasi",
+              "tidak-resmi"
+            ],
+            "en": [
+              "unverified",
+              "invalid"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "error-circle",
+          "keywords": {
+            "id": [
+              "galat",
+              "lingkaran"
+            ],
+            "en": [
+              "error",
+              "circle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "error-square",
+          "keywords": {
+            "id": [
+              "galat",
+              "kotak"
+            ],
+            "en": [
+              "error",
+              "square"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "eye-off",
+          "keywords": {
+            "id": [
+              "mata",
+              "mati"
+            ],
+            "en": [
+              "eye",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "eye-closed",
+          "keywords": {
+            "id": [
+              "mata",
+              "tertutup"
+            ],
+            "en": [
+              "eye",
+              "closed"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "scan-eye",
+          "keywords": {
+            "id": [
+              "pindai",
+              "mata"
+            ],
+            "en": [
+              "scan",
+              "eye"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "finger-scan",
+          "keywords": {
+            "id": [
+              "jari",
+              "pindai"
+            ],
+            "en": [
+              "finger",
+              "scan"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "finger-scan-off",
+          "keywords": {
+            "id": [
+              "jari",
+              "pindai",
+              "mati"
+            ],
+            "en": [
+              "finger",
+              "scan",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "face-id",
+          "keywords": {
+            "id": [
+              "wajah",
+              "identitas"
+            ],
+            "en": [
+              "face",
+              "id"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "passphrase",
+          "keywords": {
+            "id": [
+              "frasa-sandi",
+              "kata-sandi"
+            ],
+            "en": [
+              "passphrase",
+              "secret"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "passphrase-off",
+          "keywords": {
+            "id": [
+              "frasa-sandi",
+              "mati"
+            ],
+            "en": [
+              "passphrase",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "passphrase-check",
+          "keywords": {
+            "id": [
+              "frasa-sandi",
+              "centang"
+            ],
+            "en": [
+              "passphrase",
+              "check"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "passphrase-reset",
+          "keywords": {
+            "id": [
+              "frasa-sandi",
+              "reset"
+            ],
+            "en": [
+              "passphrase",
+              "reset"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "status-online",
+          "keywords": {
+            "id": [
+              "status",
+              "daring"
+            ],
+            "en": [
+              "status",
+              "online"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "status-offline",
+          "keywords": {
+            "id": [
+              "status",
+              "luring"
+            ],
+            "en": [
+              "status",
+              "offline"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "status-busy",
+          "keywords": {
+            "id": [
+              "status",
+              "sibuk"
+            ],
+            "en": [
+              "status",
+              "busy"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "status-away",
+          "keywords": {
+            "id": [
+              "status",
+              "pergi"
+            ],
+            "en": [
+              "status",
+              "away"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "status-idle",
+          "keywords": {
+            "id": [
+              "status",
+              "diam"
+            ],
+            "en": [
+              "status",
+              "idle"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "status-dnd",
+          "keywords": {
+            "id": [
+              "status",
+              "jangan-ganggu"
+            ],
+            "en": [
+              "status",
+              "dnd"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "loading-spinner",
+          "keywords": {
+            "id": [
+              "memuat",
+              "pemintal"
+            ],
+            "en": [
+              "loading",
+              "spinner"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "loading-dots",
+          "keywords": {
+            "id": [
+              "memuat",
+              "titik"
+            ],
+            "en": [
+              "loading",
+              "dots"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "progress",
+          "keywords": {
+            "id": [
+              "kemajuan",
+              "progres"
+            ],
+            "en": [
+              "progress",
+              "advance"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "progress-meter",
+          "keywords": {
+            "id": [
+              "kemajuan",
+              "meter"
+            ],
+            "en": [
+              "progress",
+              "meter"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "network-firewall",
+          "keywords": {
+            "id": [
+              "jaringan",
+              "tembok-api"
+            ],
+            "en": [
+              "network",
+              "firewall"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "firewall-off",
+          "keywords": {
+            "id": [
+              "tembok-api",
+              "mati"
+            ],
+            "en": [
+              "firewall",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "siren",
+          "keywords": {
+            "id": [
+              "sirine",
+              "alarm"
+            ],
+            "en": [
+              "siren",
+              "alarm"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "siren-off",
+          "keywords": {
+            "id": [
+              "sirine",
+              "mati"
+            ],
+            "en": [
+              "siren",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "radar",
+          "keywords": {
+            "id": [
+              "radar",
+              "pantau"
+            ],
+            "en": [
+              "radar",
+              "detect"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "radar-off",
+          "keywords": {
+            "id": [
+              "radar",
+              "mati"
+            ],
+            "en": [
+              "radar",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "cctv",
+          "keywords": {
+            "id": [
+              "kamera-pengawas",
+              "cctv"
+            ],
+            "en": [
+              "cctv",
+              "surveillance"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "cctv-off",
+          "keywords": {
+            "id": [
+              "kamera-pengawas",
+              "mati"
+            ],
+            "en": [
+              "cctv",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "security-bug",
+          "keywords": {
+            "id": [
+              "keamanan",
+              "celah"
+            ],
+            "en": [
+              "security",
+              "bug"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "security-bug-off",
+          "keywords": {
+            "id": [
+              "keamanan",
+              "celah",
+              "mati"
+            ],
+            "en": [
+              "security",
+              "bug",
+              "off"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "keyhole",
+          "keywords": {
+            "id": [
+              "lubang-kunci",
+              "kunci"
+            ],
+            "en": [
+              "keyhole",
+              "lock"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "security-key",
+          "keywords": {
+            "id": [
+              "keamanan",
+              "kunci"
+            ],
+            "en": [
+              "security",
+              "key"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "encrypted",
+          "keywords": {
+            "id": [
+              "terenkripsi",
+              "sandi"
+            ],
+            "en": [
+              "encrypted",
+              "cipher"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "decrypted",
+          "keywords": {
+            "id": [
+              "terdekripsi",
+              "buka-sandi"
+            ],
+            "en": [
+              "decrypted",
+              "plaintext"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "keycard",
+          "keywords": {
+            "id": [
+              "kartu-kunci",
+              "kartu-akses"
+            ],
+            "en": [
+              "keycard",
+              "access-card"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "lock-down",
+          "keywords": {
+            "id": [
+              "kunci-total",
+              "penguncian"
+            ],
+            "en": [
+              "lockdown",
+              "lock-down"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "status-pending",
+          "keywords": {
+            "id": [
+              "status",
+              "menunggu"
+            ],
+            "en": [
+              "status",
+              "pending"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "ssl-certificate",
+          "keywords": {
+            "id": [
+              "ssl",
+              "sertifikat"
+            ],
+            "en": [
+              "ssl",
+              "certificate"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "password-strength",
+          "keywords": {
+            "id": [
+              "kata-sandi",
+              "kekuatan"
+            ],
+            "en": [
+              "password",
+              "strength"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "alarm-light",
+          "keywords": {
+            "id": [
+              "alarm",
+              "lampu"
+            ],
+            "en": [
+              "alarm",
+              "light"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "smoke-alarm",
+          "keywords": {
+            "id": [
+              "asap",
+              "alarm"
+            ],
+            "en": [
+              "smoke",
+              "alarm"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "iris-scan",
+          "keywords": {
+            "id": [
+              "iris",
+              "pindai"
+            ],
+            "en": [
+              "iris",
+              "scan"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "voice-id",
+          "keywords": {
+            "id": [
+              "suara",
+              "identitas"
+            ],
+            "en": [
+              "voice",
+              "id"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "security-token",
+          "keywords": {
+            "id": [
+              "keamanan",
+              "token"
+            ],
+            "en": [
+              "security",
+              "token"
+            ]
+          },
+          "aliases": []
+        },
+        {
+          "name": "paper-shredder",
+          "keywords": {
+            "id": [
+              "kertas",
+              "penghancur"
+            ],
+            "en": [
+              "paper",
+              "shredder"
+            ]
+          },
+          "aliases": []
+        }
+      ]
+    }
+  ]
+}

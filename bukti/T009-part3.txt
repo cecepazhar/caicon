@@ -1,0 +1,11 @@
+# T009 part-3 - catalog/parts/part-3.json
+
+$ node -e '<cek part-3.json: jumlah, unik, regex nama, keywords, pilot, tabrakan part lain>'
+{"perCat":["media-audio-video=140","device-hardware=130","development-server=140","data-chart=90"],"total":500,"unique":500,"hasChart":true,"csvPilotOverlap":["chart"],"otherPartCollisions":["part-2.json:[]","part-5.json:[]"],"errs":[]}
+
+- Total 500 nama, 500 unik di bagian ini; kebab-case sesuai ^[a-z0-9]+(-[a-z0-9]+)*$.
+- Kuota persis: media-audio-video 140, device-hardware 130, development-server 140, data-chart 90.
+- Pilot data-chart "chart" ada; tidak ada nama pilot CSV lain, tanpa ikon merek/logo.
+- keywords.id dan keywords.en: >= 2, huruf kecil, unik dalam satu ikon.
+- Tanpa tabrakan nama dengan part-2 dan part-5 yang sudah ada di catalog/parts.
+- Status: LENGKAP.

@@ -2,19 +2,19 @@
 Centang hanya bila bukti tersimpan di `bukti/<ID>.txt` (perintah + output). Dashboard menandai centang tanpa bukti.
 
 ## Tahap 0 Fondasi
-- [ ] T001 Setujui PRD v2 dan keputusan terbuka yang menghalangi coding
+- [x] T001 Setujui PRD v2 dan keputusan terbuka yang menghalangi coding
 - [ ] T002 Buat repo caicon (publik) dan caicon-pro (privat)
-- [ ] T003 Kerangka monorepo dan perintah kontrak (04)
-- [ ] T004 Skema metadata dan aturan master (03)
-- [ ] T005 validate + contoh SVG rusak sebagai uji
-- [ ] T006 Uji kemiripan path (originality)
-- [ ] T007 Dashboard terhubung ke validate dan build
-- [ ] T008 Lembar review per batch (sheet)
-- [ ] T009 Daftar 2.000+ nama sesuai kuota, tanpa duplikat
+- [x] T003 Kerangka monorepo dan perintah kontrak (04)
+- [x] T004 Skema metadata dan aturan master (03)
+- [x] T005 validate + contoh SVG rusak sebagai uji
+- [x] T006 Uji kemiripan path (originality)
+- [x] T007 Dashboard terhubung ke validate dan build
+- [x] T008 Lembar review per batch (sheet)
+- [x] T009 Daftar 2.000+ nama sesuai kuota, tanpa duplikat
 
 ## Tahap 1 Pilot 50
 - [ ] T010 Master 50 ikon (batch 1)
-- [ ] T011 Generator garis 7 gaya
+- [x] T011 Generator garis 7 gaya
 - [ ] T012 Generator dot-bulat dan dot-kotak
 - [ ] T013 Generator neon
 - [ ] T014 Generator pensil dan krayon

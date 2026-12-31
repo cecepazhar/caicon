@@ -1,0 +1,16 @@
+{
+  "name": "bad-batch-string",
+  "category": "navigation",
+  "keywords": {
+    "id": [
+      "rumah",
+      "beranda"
+    ],
+    "en": [
+      "house",
+      "main"
+    ]
+  },
+  "aliases": [],
+  "batch": "1"
+}

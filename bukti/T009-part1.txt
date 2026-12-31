@@ -1,0 +1,47 @@
+T009 part-1 — catalog/parts/part-1.json
+Kategori: navigation 80, arrows 140, actions 160, status-security 110 (total 490 nama).
+Tanggal: 2026-12-31. Node v26 ESM. Tanpa npm install, tanpa git commit.
+File yang ditulis: catalog/parts/part-1.json dan bukti/T009-part1.txt saja.
+
+## Perintah verifikasi
+cd C:/Product/caicon && node -e "
+const fs=require('fs');const p='catalog/parts/part-1.json';const d=JSON.parse(fs.readFileSync(p,'utf8'));
+const re=/^[a-z0-9]+(-[a-z0-9]+)*$/;
+const names=d.categories.flatMap(c=>c.icons.map(i=>i.name));
+const dup=names.filter((n,i)=>names.indexOf(n)!==i);
+const kwBad=d.categories.flatMap(c=>c.icons).filter(i=>['id','en'].some(l=>i.keywords[l].length<2||new Set(i.keywords[l]).size!==i.keywords[l].length||i.keywords[l].some(w=>w!==w.toLowerCase()||w.trim()!==w)));
+console.log('part',d.part);
+for(const c of d.categories)console.log(c.category+':',c.icons.length,'/ kuota',c.quota,'unik',new Set(c.icons.map(i=>i.name)).size);
+console.log('total:',names.length,'unik:',new Set(names).size,'duplikat:',dup.length,'regex-invalid:',names.filter(n=>!re.test(n)).length,'keywords-invalid:',kwBad.length);
+const pilot={navigation:['home','menu','search','close','more'],arrows:['arrow-left','arrow-right','arrow-up','arrow-down','chevron-down'],actions:['plus','minus','edit','trash','save','copy','download','upload','share','refresh','filter','sort','print','link'],'status-security':['check','info','warning','error','help','lock','unlock','eye']};
+let miss=[];for(const c of d.categories){for(const p of pilot[c.category]) if(!c.icons.some(i=>i.name===p)) miss.push(p);}
+console.log('pilot-hilang:',miss.length?miss.join(','):'0');
+"
+
+## Output
+part 1
+navigation: 80 / kuota 80 unik 80
+arrows: 140 / kuota 140 unik 140
+actions: 160 / kuota 160 unik 160
+status-security: 110 / kuota 110 unik 110
+total: 490 unik: 490 duplikat: 0 regex-invalid: 0 keywords-invalid: 0
+pilot-hilang: 0
+
+## Cek bentrok lintas part (part-2..part-5 sudah ada di catalog/parts)
+cd C:/Product/caicon/catalog/parts && node -e "
+const fs=require('fs');
+const mine=JSON.parse(fs.readFileSync('part-1.json','utf8'));
+const my=new Set(mine.categories.flatMap(c=>c.icons.map(i=>i.name)));
+const others=new Set();
+for(const f of ['part-2.json','part-3.json','part-4.json','part-5.json']){const d=JSON.parse(fs.readFileSync(f,'utf8')); d.categories.forEach(c=>c.icons.forEach(i=>others.add(i.name)));}
+const col=[...my].filter(n=>others.has(n));
+console.log('part-1 total',my.size,'| bentrok dgn part-2..5:',col.length, col.join(', '));
+"
+## Output
+part-1 total 490 | bentrok dgn part-2..5: 0
+
+## Catatan
+- 32 nama pilot CSV untuk bagian ini ada persis: navigation (home, menu, search, close, more); arrows (arrow-left, arrow-right, arrow-up, arrow-down, chevron-down); actions (plus, minus, edit, trash, save, copy, download, upload, share, refresh, filter, sort, print, link); status-security (check, info, warning, error, help, lock, unlock, eye). Tidak ada nama pilot yang muncul di kategori lain pada file ini.
+- 18 nama pilot lain (user, users, login, logout, bell, mail, chat, phone, file, folder, image, calendar, clock, chart, cart, wallet, receipt, settings) milik kategori account-people/business-commerce (part lain) sesuai 07-Daftar-Ikon.csv, jadi tidak dimasukkan ke part-1.
+- Karena part-2..part-5 sudah menulis nama yang sama, 48 nama part-1 diganti nama/pengganti agar unik lintas bagian, contoh: list->list-view, list-check->checklist, grid->tile-grid, dashboard->dashboard-view, window->window-frame, fullscreen->enter-fullscreen, compass->compass-needle, navigation->navigate, cloud-download->download-cloud, cloud-upload->upload-cloud, import->import-data, export->export-data, pin->pushpin, archive->archive-tray, archive-restore->unarchive, eraser->erase, focus->focus-target, flag->flag-marker, star->favorite-star, tag->tag-label, password->passphrase, fingerprint->finger-scan, loading->loading-spinner, progress-bar->progress-meter, firewall->network-firewall, bug->security-bug, badge->access-badge. Nama yang jelas milik part lain (preview, repeat, shuffle, replace-all, wrench, hammer, screwdriver, pliers, saw, toolbox, tools, id-card, incognito, safe, vault, virus, certificate, motion-sensor, smoke-detector, plus-minus) diganti nama aksi/status lain (autosave, quick-edit, save-draft, fold, unfold, reorder, arrange, undo-all, redo-all, repair, multi-select, clear-all, ssl-certificate, password-strength, alarm-light, smoke-alarm, iris-scan, voice-id, security-token, paper-shredder).
+- Validasi tambahan: keywords.id >= 2 kata Indonesia, keywords.en >= 2 kata Inggris, huruf kecil, unik di dalam tiap daftar; aliases []; ukuran file 141 KB, JSON valid UTF-8.

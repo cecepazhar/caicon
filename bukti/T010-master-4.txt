@@ -1,0 +1,59 @@
+T010 master batch 1 grup 4 — 10 master SVG (unlock, eye, user, users, login, logout, bell, mail, chat, phone)
+Repo: C:/Product/caicon | icons/master/*.svg | sumber: docs/CONTRACTS.md (bagian Master SVG) + 03-Spesifikasi-Desain.md
+
+== File ditulis (10) ==
+icons/master/unlock.svg
+icons/master/eye.svg
+icons/master/user.svg
+icons/master/users.svg
+icons/master/login.svg
+icons/master/logout.svg
+icons/master/bell.svg
+icons/master/mail.svg
+icons/master/chat.svg
+icons/master/phone.svg
+
+== Perintah cek (node, tanpa dependensi repo) ==
+node .../scratch/check-master-4.mjs
+Cek: tag balance, root attr persis, elemen & atribut anak yang diizinkan, data-role body/detail,
+data-eye 2..22, jumlah elemen bentuk 1..12, semua koordinat [2,22], titik lurus kelipatan 0.5 (<=3 desimal).
+
+OK   unlock.svg | shapes=3 body=1 detail=2 eye=12,13.5
+OK   eye.svg | shapes=2 body=1 detail=1 eye=12,12
+OK   user.svg | shapes=2 body=2 detail=0 eye=12,7.5
+OK   users.svg | shapes=4 body=3 detail=1 eye=9,8
+OK   login.svg | shapes=2 body=1 detail=1 eye=8,8
+OK   logout.svg | shapes=2 body=1 detail=1 eye=8,8
+OK   bell.svg | shapes=2 body=1 detail=1 eye=12,11
+OK   mail.svg | shapes=2 body=1 detail=1 eye=12,9
+OK   chat.svg | shapes=4 body=1 detail=3 eye=12,8
+OK   phone.svg | shapes=3 body=2 detail=1 eye=12,11
+
+TOTAL 10 files, OK=10, FAIL=0 (exit 0)
+
+== Cek visual (render @resvg/resvg-js 192px, pemeriksaan gambar) ==
+Semua 10 ikon tergambar dan terbaca. Tidak ada garis putus/tumpang tindih.
+Perbaikan setelah cek visual:
+- eye: iris+pupil (menyatu jadi satu blok hitam) -> almond y4..20 (keyline 20x16) + cincin iris r=4 (celah 4px ke outline).
+- phone: pad 5x5 r=1.5 terlalu kotak -> pad 5x5 r=2, ujung tetap menempel di (5.5,8) dan (16,18.5).
+
+== Konsistensi keluarga ==
+- lock/unlock: badan rounded-rect sama (x5..19, y11..21, r2, keyhole circle r1.5 di (12,17)); beda hanya kait: unlock terbuka (kaki kanan berhenti y=8.5, celah 2.5 ke badan).
+- user/users: kepala lingkaran r3.5 + bahu lengkung C, datar di y=21; users = orang depan (cx9) + orang belakang (cx17.5, r3, bahu sebagian).
+- login/logout: bracket pintu identik "M14 3 H7 A2 2 0 0 0 5 5 V19 A2 2 0 0 0 7 21 H14"; panah sama panjang (x10.5..20, kepala 3x3) arah berlawanan.
+- bell: kubah simetris x4..20, rim y17.5, pemukul busur y19.5 (celah 2px).
+- mail: amplop rounded 18x14 (x3..21, y5..19) + tutup V dari (3,7) ke (12,12.5) ke (21,7), menempel di titik ujung lengkung sudut.
+- chat: gelembung rounded 20x12 (x2..22, y5..17) + ekor ke (6,20.5) + 3 titik r=1 (jarak antar lingkaran 2px).
+- phone: 2 pad 5x5 r=2 + konektor kurva; detail (terbuka) bukan body.
+
+== Jarak antar garis (manual, bukan dicek validator) ==
+Semua celah garis utama >= 2px (kepala-badan 2.5, iris-outline 4, rim-pemukul 2, titik chat 2, kait-badan 2.5).
+Catatan: bracket pintu login/logout sengaja path terbuka (tanpa Z) supaya panah tidak memotong garis pintu;
+pada style Solid fill akan menutup panel pintu secara implisit.
+
+== Validator repo (scripts/validate.mjs, read-only) ==
+node scripts/validate.mjs -> 10/10 gagal HANYA karena 'meta tidak ditemukan: icons/meta/<nama>.json' (di luar lingkup tugas ini, file meta tidak ditulis). Tidak ada alasan/validasi SVG yang dilaporkan untuk ke-10 file.
+
+== Batasan dipatuhi ==
+Tanpa git commit, tanpa npm install, tidak menyentuh scripts/ tests/ catalog/ docs/.
+Tidak membuka node_modules/lucide-static; semua path digambar sendiri dari makna nama.

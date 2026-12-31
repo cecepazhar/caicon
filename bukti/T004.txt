@@ -1,0 +1,175 @@
+# T004 — Skema metadata + aturan master (CAIcon)
+# Bukti: perintah nyata + output asli. Repo: C:/Product/caicon (bash MSYS, node v26.13.0).
+# Implementasi: scripts/lib/svgrules.mjs (aturan murni), scripts/lib/svgmini.mjs (parser XML minimal),
+#               scripts/validate.mjs (CLI + validateAll), tests/validate.test.mjs (uji).
+# Sumber aturan: docs/CONTRACTS.md bagian "Master SVG" + "Metadata", 03-Spesifikasi-Desain.md,
+#                12-Katalog-2000.md (24 kategori).
+
+## 1. Aturan master + skema meta yang diekspor
+
+$ cd /c/Product/caicon && node -e "import('./scripts/lib/svgrules.mjs').then(m=>{console.log(JSON.stringify({kategori:m.CATEGORIES.length,kategoriList:m.CATEGORIES,elemenDiizinkan:m.ALLOWED_ELEMENTS,elemenBentuk:m.SHAPE_ELEMENTS,maksElemenBentuk:m.MAX_SHAPES,areaAman:[m.SAFE_MIN,m.SAFE_MAX],kategoriTerlarangDikenal:m.KNOWN_FORBIDDEN_ELEMENTS.length},null,2))})"
+{
+  "kategori": 24,
+  "kategoriList": [
+    "navigation",
+    "arrows",
+    "actions",
+    "status-security",
+    "account-people",
+    "communication",
+    "files-folders",
+    "editor-text",
+    "media-audio-video",
+    "device-hardware",
+    "development-server",
+    "data-chart",
+    "business-commerce",
+    "finance",
+    "time-calendar",
+    "maps-transport",
+    "weather-nature",
+    "health",
+    "education",
+    "food-drink",
+    "home-building",
+    "sport-hobby",
+    "shapes-symbols",
+    "indonesia-daily"
+  ],
+  "elemenDiizinkan": [
+    "path",
+    "circle",
+    "rect",
+    "line",
+    "ellipse",
+    "title"
+  ],
+  "elemenBentuk": [
+    "path",
+    "circle",
+    "rect",
+    "line",
+    "ellipse"
+  ],
+  "maksElemenBentuk": 12,
+  "areaAman": [
+    2,
+    22
+  ],
+  "kategoriTerlarangDikenal": 21
+}
+
+## 2. Aturan master (validateSvg) — ringkasan implementasi
+- root <svg> wajib: xmlns=http://www.w3.org/2000/svg, viewBox="0 0 24 24", fill="none", stroke="currentColor",
+  stroke-width="2", stroke-linecap="round", stroke-linejoin="round", data-eye="x,y" (2 angka, 2..22).
+- atribut root hanya: xmlns, viewBox, fill, stroke, stroke-width, stroke-linecap, stroke-linejoin, data-eye,
+  width, height, class. Selain itu -> gagal.
+- elemen anak hanya: path, circle, rect, line, ellipse, title. Selain itu -> gagal (g, defs, gradient, text,
+  script, image, use, mask, clipPath, filter, style, dst).
+- atribut terlarang di mana pun: transform, style, id, class (anak), fill (anak kecuali fill="none"), stroke (anak),
+  stroke-width (anak), opacity, filter. fill-rule/clip-rule boleh. data-role hanya body|detail, data-depth back|front.
+- 1..12 elemen bentuk; minimal satu data-role="body".
+- semua koordinat di area aman [2,22] (termasuk cx±r, x+width, titik kontrol path, endpoint kurva/busur).
+- presisi: angka di atribut geometri <= 3 desimal; koordinat garis lurus (M/L/H/V/T, circle cx/cy/r,
+  rect x/y/width/height, line x1/y1/x2/y2, ellipse cx/cy/rx/ry) wajib kelipatan 0.5; titik kontrol kurva
+  dan radius busur boleh 3 desimal.
+
+## 3. Aturan metadata (validateMeta)
+- name kebab-case ^[a-z0-9]+(-[a-z0-9]+)*$ dan sama dengan nama berkas.
+- category salah satu dari 24 kategori 12-Katalog-2000.md.
+- keywords.id dan keywords.en masing-masing >= 2 string unik non-kosong (duplikat ditolak).
+- aliases array string (boleh kosong).
+- batch bilangan bulat positif.
+- master tanpa meta -> gagal; meta tanpa master -> gagal (keduanya dilaporkan validateAll/CLI).
+- Fixture meta rusak ada di fixtures/bad/meta/*.json dan diuji lewat validateMeta (tidak menyentuh icons/meta).
+
+## 4. Fixture yang tersedia (tidak ada yang ditaruh di icons/master atau icons/meta)
+
+$ ls fixtures/good
+arc.svg
+attrs-ok.svg
+clock.svg
+home.svg
+menu.svg
+search-curve.svg
+
+$ ls fixtures/bad
+bad-child-fill.svg
+bad-child-stroke.svg
+bad-child-stroke-width.svg
+bad-circle-out.svg
+bad-class.svg
+bad-defs.svg
+bad-depth.svg
+bad-eye-format.svg
+bad-eye-range.svg
+bad-g.svg
+bad-half-step.svg
+bad-id.svg
+bad-linecap.svg
+bad-malformed.svg
+bad-missing-data-eye.svg
+bad-missing-xmlns.svg
+bad-multi-root.svg
+bad-no-body.svg
+bad-no-role.svg
+bad-no-shapes.svg
+bad-opacity.svg
+bad-out-of-bounds.svg
+bad-path-missing-d.svg
+bad-precision.svg
+bad-rect-missing.svg
+bad-role.svg
+bad-root-attr.svg
+bad-root-fill.svg
+bad-root-transform.svg
+bad-script.svg
+bad-stroke-width.svg
+bad-style.svg
+bad-text.svg
+bad-too-many.svg
+bad-transform.svg
+bad-viewbox.svg
+meta
+
+$ ls fixtures/bad/meta
+bad-aliases-item.json
+bad-aliases.json
+bad-batch-string.json
+bad-batch.json
+bad-category.json
+bad-json.json
+bad-name.json
+dup-keywords.json
+empty-keyword.json
+few-keywords.json
+keywords-not-array.json
+mismatch-name.json
+missing-keywords.json
+not-object.json
+
+## 5. Uji otomatis T004 (node --test)
+
+$ node --test tests/validate.test.mjs
+✔ fixtures/good: semua SVG bagus lolos validateSvg (5.9599ms)
+✔ fixtures/bad: semua SVG rusak ditolak dengan alasan yang diharapkan (5.211ms)
+✔ aturan tiap kategori terbukti oleh minimal satu fixture rusak (5.2851ms)
+✔ batas: 12 elemen bentuk masih lolos, 13 ditolak; data-eye di 2 dan 22 lolos (0.9394ms)
+✔ path lengkung dan busur boleh 3 desimal; garis lurus wajib kelipatan 0.5 (0.7051ms)
+✔ fill="none" dan fill-rule/clip-rule di anak diizinkan; atribut terlarang lain ditolak (0.8772ms)
+✔ parsing: komentar, deklarasi XML, dan <title> tidak mengganggu; tag rusak ditolak (0.3631ms)
+✔ fixtures/bad/meta: semua meta rusak ditolak dengan alasan yang diharapkan (2.4116ms)
+✔ meta valid lolos untuk semua 24 kategori (0.4277ms)
+✔ meta: nama file harus sama dengan name; keywords minimal 2 unik; batch bilangan bulat positif (0.3129ms)
+✔ validateAll: direktori kosong atau tidak ada -> passed kosong, failed kosong (1.4375ms)
+✔ validateAll: pasangan valid lolos; master tanpa meta dan meta tanpa master dilaporkan (3.1927ms)
+✔ CLI: build/validate.json berisi {passed, failed}; stdout JSON; exit 1 bila gagal, 0 bila kosong (136.8669ms)
+✔ CLI: argumen tidak dikenal -> exit 2 (tidak crash diam-diam) (59.3892ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 318.704

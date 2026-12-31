@@ -1,0 +1,16 @@
+{
+  "name": "bad-category",
+  "category": "misc",
+  "keywords": {
+    "id": [
+      "rumah",
+      "beranda"
+    ],
+    "en": [
+      "house",
+      "main"
+    ]
+  },
+  "aliases": [],
+  "batch": 1
+}

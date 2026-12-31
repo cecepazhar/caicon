@@ -1,0 +1,11 @@
+# T009 part-5 bukti
+$ node verify (catalog/parts/part-5.json)
+file=catalog/parts/part-5.json
+part=5 categories=7 total=450
+per-kategori: health=60/60 education=50/50 food-drink=80/80 home-building=70/70 sport-hobby=60/60 shapes-symbols=60/60 indonesia-daily=70/70
+nama-unik-global=450 duplikat=0
+pilot shapes-symbols: settings=true
+errors=0
+RESULT: LULUS
+$ ls -l catalog/parts/part-5.json
+-rw-r--r-- 1 Cecep Azhar 197121 91522 Dec 31 10:14 catalog/parts/part-5.json

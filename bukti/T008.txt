@@ -1,0 +1,74 @@
+T008 - Lembar review per batch (scripts/sheet.mjs + scripts/lib/render.mjs)
+
+Berkas ditulis: scripts/sheet.mjs, scripts/lib/render.mjs, tests/sheet.test.mjs, bukti/T008.txt
+Perilaku:
+- node scripts/sheet.mjs --batch N -> review/batch-N.png (grid 10 kolom, sel 120px, ikon 84px, label 12px Segoe UI, latar putih, garis sel abu-abu, judul "CAIcon batch N - M ikon").
+- Sumber batch: icons/meta/<nama>.json (batch) -> fallback catalog/names.json (bila ada) -> fallback --names a,b. Urutan: urutan batch di catalog, lalu alfabetis.
+- SVG master digabung dalam satu SVG besar; currentColor diganti #111; dirender sekali dengan @resvg/resvg-js.
+- --themes -> review/batch-N-themes.png: per ikon (maks 6 ikon pertama) satu blok 10 tema x 7 gaya, sel 64px, label tema di kiri, header gaya di atas; dist/<tema>/<gaya>/<nama>.svg bila ada, selain itu sel kosong "-".
+- Batch tanpa ikon: tetap tulis PNG berisi "tidak ada ikon untuk batch N", exit 0.
+Tidak menulis approvals.json; tidak mencentang GERBANG; tidak git commit.
+
+# 1. Lingkungan
+$ node -v
+v26.13.0
+$ node -e "import('@resvg/resvg-js').then(m=>console.log('resvg exports:', Object.keys(m).join(',')))"
+resvg exports: Resvg,default,module.exports,render,renderAsync
+
+# 2. Tes otomatis (tests/sheet.test.mjs)
+$ node --test tests/sheet.test.mjs
+✔ batch grid renders review/batch-99.png from temporary masters (> 2KB) (171.0686ms)
+✔ batch with no icons writes a PNG message and exits 0 (100.3399ms)
+✔ falls back to --names when meta and catalog are absent (temp workspace) (279.7923ms)
+✔ --themes matrix reads dist/<tema>/<gaya>/<nama>.svg and marks missing cells (592.693ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1247.6411
+EXIT=0
+
+Tes 1 membuat 12 master valid sementara (icons/master/zzq-sheet-01..12.svg + meta batch 99), menjalankan sheet nyata, lalu menghapus berkas sementara di finally.
+Bukti berkas (setelah master sementara dihapus):
+review/batch-99.png bytes=17473 dims=1248x332 magic=PNG
+icons/master count 51 | zzq leftovers 0   (51 master asli dari lane B; tidak ada sisa ikon uji)
+($ ls icons/master | grep -c zzq -> 0 ; $ ls icons/meta | grep -c zzq -> 0)
+
+# 3. Batch tanpa ikon (repo belum punya meta batch 1 saat uji)
+$ node scripts/sheet.mjs --batch 1
+{"batch":1,"icons":0,"names":[],"main":{"file":"review/batch-1.png","bytes":8752}}
+EXIT=0
+PNG berisi: "tidak ada ikon untuk batch 1" (+ baris petunjuk kecil "letakkan master di icons/master dan icons/meta/<nama>.json dengan \"batch\": 1").
+Namun saat itu icons/master sudah berisi 50 master pilot (belum ada icons/meta), jadi uji nyata batch 1 memakai fallback --names dari catalog/07-Daftar-Ikon.csv:
+
+# 4. Uji nyata 50 master asli (fallback --names; meta belum ada)
+$ node scripts/sheet.mjs --batch 1 --names "home,menu,search,...(50 nama dari catalog/07-Daftar-Ikon.csv)" --themes
+{"batch":1,"icons":50,"names":["arrow-down","arrow-left",...,"wallet","warning"],"main":{"file":"review/batch-1.png","bytes":94603,"width":1248,"height":692},"themes":{"file":"review/batch-1-themes.png","bytes":134306,"width":596,"height":4322,"icons":6,"variants":0,"cells":420}}
+EXIT=0
+review/batch-1.png bytes=94603 dims=1248x692   (5 baris x 10 kolom = 50 ikon; 48 + 44 + 5*120 = 692)
+review/batch-1-themes.png bytes=134306 dims=596x4322   (6 blok; dist/ belum ada -> 420 sel "-", 0 varian)
+Nama urut alfabetis karena meta & catalog/names.json belum tersedia (urutan batch dipakai bila catalog ada).
+
+# 5. Uji nyata --themes dengan varian dist (workspace sementara $TMPDIR/caicon-demo)
+Setup: 8 master + meta batch=2; dist/garis/regular untuk 8 ikon; 9 varian tambahan (garis/bold, garis/solid, neon/regular, pensil/thin, piksel/regular, boneka/regular, dot-bulat/regular, isometrik/regular, garis/solid).
+$ cd "$TMPDIR/caicon-demo" && node C:/Product/caicon/scripts/sheet.mjs --batch 2 --themes
+{"batch":2,"icons":8,"names":["bell-demo","cart-demo","check-demo","clock-demo","file-demo","home-demo","lock-demo","search-demo"],"main":{"file":"review/batch-2.png","bytes":19672,"width":1248,"height":212},"themes":{"file":"review/batch-2-themes.png","bytes":142138,"width":596,"height":4322,"icons":6,"variants":12,"cells":420}}
+$ ls -l review/
+-rw-r--r-- 1 Cecep Azhar 197121  19672 Dec 31 10:18 batch-2.png
+-rw-r--r-- 1 Cecep Azhar 197121 142138 Dec 31 10:18 batch-2-themes.png
+review/batch-2.png bytes=19672 dims=1248x212
+review/batch-2-themes.png bytes=142138 dims=596x4322
+-> 6 ikon pertama (maks 6), blok 10 tema x 7 gaya per ikon, sel 64px; 12 sel terisi varian dist, sisanya "-".
+Pemeriksaan visual (crop blok bell-demo): header gaya (thin..sharp) di tengah kolom, label tema (garis..dot-kotak) rata kanan di kiri grid, sel garis/regular berisi ikon lonceng, 69 sel lain "-"; tanpa tumpang tindih/terpotong.
+Pemeriksaan visual batch-1.png (50 ikon asli): judul "CAIcon batch 1 - 50 ikon", 5 baris x 10 sel, semua 50 ikon hitam #111 dengan stroke bulat, label terbaca, tidak ada sel kosong/terpotong.
+Label panjang dipotong dengan elipsis di dalam sel (uji nama 33 karakter -> "zzq-super-dupe..." tetap di dalam batas sel).
+
+# 6. Catatan suite penuh
+$ node --test tests/
+17 tes: 16 lulus, 1 gagal di tests/build.test.mjs ("T011: kontrak SVG tiap gaya ... tanpa transform/style/id" -> regex /\bstyle=/ mencocokkan atribut data-style="thin" pada keluaran generator). Bukan bagian T008 dan bukan berkas T008; dilaporkan ke orkestrator, tidak diubah di sini.
+Tes T008 sendiri: 4/4 lulus (lihat bagian 2).
+
+Status: SELESAI. Bukti nyata tersimpan; review/batch-1.png, review/batch-99.png, review/batch-1-themes.png ada di review/ (git-ignored).

@@ -1,0 +1,100 @@
+T003 — Kerangka perintah build: scripts/build.mjs (pipeline, cache, filter)
+Repo: C:/Product/caicon | Node v26.13.0 | bash MSYS | 2026-12-31
+
+# Siapkan master uji sementara dari fixtures/test-master/home.svg (dihapus di akhir).
+# Master pilot batch 1 (50 ikon, agen T010) sudah ada di icons/master.
+$ cp fixtures/test-master/home.svg icons/master/_tmp-test.svg
+$ find icons/master -name "*.svg" | wc -l
+51
+
+# 1) Build default: tema garis, gaya regular+solid (gratis), semua master.
+$ rm -rf dist build/cache.json
+$ node scripts/build.mjs
+{"built":102,"skipped":0,"failed":0}
+$ find dist -type f | wc -l
+102
+$ find dist -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum
+f08be74c00e3e92dd0de2b5557b40bb5be5e5c2e19ea5ff7901af5f90c9d9d9b *-
+
+# 2) Determinisme: build kedua -> semua di-skip karena hash master+versi generator sama.
+$ node scripts/build.mjs
+{"built":0,"skipped":102,"failed":0}
+$ find dist -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum
+f08be74c00e3e92dd0de2b5557b40bb5be5e5c2e19ea5ff7901af5f90c9d9d9b *-
+
+# 3) Hapus dist lalu build lagi -> hash identik.
+$ rm -rf dist && node scripts/build.mjs
+{"built":102,"skipped":0,"failed":0}
+$ find dist -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum
+f08be74c00e3e92dd0de2b5557b40bb5be5e5c2e19ea5ff7901af5f90c9d9d9b *-
+
+# 4) Filter --names dan --style.
+$ node scripts/build.mjs --names _tmp-test --style regular
+{"built":0,"skipped":1,"failed":0}
+
+# 5) 7 gaya tema garis: 51 master x 7 = 357 berkas.
+$ node scripts/build.mjs --theme garis --style thin,light,regular,bold,solid,duotone,sharp
+{"built":255,"skipped":102,"failed":0}
+$ find dist -type f | wc -l
+357
+$ find dist/garis -mindepth 1 -maxdepth 1 -type d | sort
+dist/garis/bold
+dist/garis/duotone
+dist/garis/light
+dist/garis/regular
+dist/garis/sharp
+dist/garis/solid
+dist/garis/thin
+
+# 6) Gerbang Pro (exit 2). Folder ../caicon-pro/generators ada tetapi neon.mjs belum ada:
+$ node scripts/build.mjs --theme neon; echo "exit=$?"
+CAIcon build: generator untuk tema "neon" tidak ditemukan di C:\Product\caicon-pro\generators (berkas neon.mjs tidak ada). Varian Pro hanya tersedia bila repo privat caicon-pro terpasang.
+exit=2
+
+# Folder generator Pro tidak ada (CAICON_PRO_DIR diarahkan ke folder tak ada), gaya Pro diminta:
+$ CAICON_PRO_DIR=C:/Product/tidak-ada node scripts/build.mjs --style bold; echo "exit=$?"
+CAIcon build: varian Pro diminta (garis/bold), tetapi folder generator Pro
+  C:\Product\tidak-ada\generators
+tidak ditemukan. Build publik hanya mendukung garis/regular dan garis/solid.
+Pasang repo privat caicon-pro di sebelah repo ini (atau set CAICON_PRO_DIR) lalu ulangi.
+exit=2
+
+# Varian gratis tetap jalan tanpa folder Pro:
+$ CAICON_PRO_DIR=C:/Product/tidak-ada node scripts/build.mjs --names _tmp-test; echo "exit=$?"
+{"built":0,"skipped":2,"failed":0}
+exit=0
+
+# 7) Nama master yang tidak ada -> failed dan exit 1.
+$ node scripts/build.mjs --names tidak-ada; echo "exit=$?"
+CAIcon build: master tidak ditemukan atau tidak valid: tidak-ada
+{"built":0,"skipped":0,"failed":1}
+exit=1
+
+# 8) Uji otomatis T003+T011.
+$ node --test tests/build.test.mjs
+✔ T011: 7 gaya garis berbeda nyata (string dan piksel) (841.1633ms)
+✔ T011: kontrak SVG tiap gaya (viewBox, data-role, data-eye, tanpa transform/style/id) (1.5636ms)
+✔ T003: build default = garis regular+solid, jumlah berkas = master x gaya (276.0259ms)
+✔ T003: determinisme dua build + hapus dist, hash identik; cache melewati yang sama (376.0872ms)
+✔ T003: varian Pro tanpa folder generator -> exit 2 dengan pesan jelas (332.1221ms)
+✔ T003: master yang tidak lolos parse diabaikan; nama tak ada dihitung gagal (159.7766ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2097.1557
+
+# Pembersihan: master uji sementara dan hasilnya dihapus.
+$ rm -f icons/master/_tmp-test.svg dist/*/*/_tmp-test.svg && node scripts/build.mjs
+{"built":0,"skipped":100,"failed":0}
+$ find dist -type f | wc -l
+350
+$ find dist -name "_tmp-test*" | wc -l
+0
+$ ls icons/master | grep _tmp-test || echo "tidak ada _tmp-test di icons/master"
+tidak ada _tmp-test di icons/master
+$ node -e "const c=JSON.parse(require(\"fs\").readFileSync(\"build/cache.json\",\"utf8\")); console.log(\"entri cache:\", Object.keys(c.entries).length, \"| ada _tmp-test:\", Object.values(c.entries).some(e=>e.out.includes(\"_tmp-test\")))"
+entri cache: 350 | ada _tmp-test: false

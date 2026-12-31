@@ -1,0 +1,21 @@
+T009 part-4 - bukti verifikasi catalog/parts/part-4.json
+
+Node: v26.15.1
+Perintah: node verify_part4.mjs
+business-commerce: 150/150 ok, unique=150
+finance: 90/90 ok, unique=90
+time-calendar: 60/60 ok, unique=60
+maps-transport: 140/140 ok, unique=140
+weather-nature: 100/100 ok, unique=100
+TOTAL icons=540 uniqueNames=540 errors=0
+cart [business-commerce] id=keranjang|troli en=cart|trolley
+receipt [business-commerce] id=struk|kuitansi en=receipt|bill
+wallet [finance] id=dompet|tas en=wallet|purse
+calendar [time-calendar] id=kalender|tanggal en=calendar|schedule
+clock [time-calendar] id=jam|waktu en=clock|time
+PASS
+
+Ringkasan: business-commerce 150, finance 90, time-calendar 60, maps-transport 140, weather-nature 100 = 540 nama unik, 0 galat.
+Pilot: cart, receipt (business-commerce); wallet (finance); calendar, clock (time-calendar).
+Cek bentrok nama dengan part-1/2/3/5: 0 bentrok (32 nama diganti varian).
+Catatan: 12-Katalog-2000.md dan 03-Spesifikasi-Desain.md ada di root repo, bukan docs/.
